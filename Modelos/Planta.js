@@ -1,4 +1,4 @@
-class Planta{
+export class Planta{
     constructor(id, nome, tempo_para_regar, estado_rega, estado_luz, estado_fertilizante, foto){
         this.id = id;
         this.nome = nome;
