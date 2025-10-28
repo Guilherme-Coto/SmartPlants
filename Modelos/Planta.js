@@ -10,5 +10,7 @@ export class Planta{
         this.foto = foto;
     }
     
+    //retorna o nome da planta
+    nome(){ return this.nome; }
     
 }
