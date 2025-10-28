@@ -3,10 +3,10 @@ export class Planta{
         this.id = id;
         this.nome = nome;
         this.tempo_para_regar = tempo_para_regar;
-        //tempos de rega, luz e fertilizante
+        //tempos de rega,luz e fertilizante
         this.estado_rega = estado_rega;
         this.estado_luz = estado_luz;
-        this.estado_fertilizante = estado_fertilizante
+        this.estado_fertilizante = estado_fertilizante;
         this.foto = foto;
     }
     
