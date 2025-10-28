@@ -1,0 +1,47 @@
+
+body{
+    margin-top: 10vh;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+
+}
+
+nav{
+    position:fixed;
+    top: 0;
+    width: 100%;
+    z-index: 2;
+}
+
+nav ul{
+    background-color: rgb(225, 236, 216);
+    list-style-type: none;
+
+    overflow: hidden;
+    display:flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+
+    
+
+}
+
+nav li{
+    
+    font-weight: bold;
+    
+    padding: 1% 2%;
+    
+}
+
+nav a{
+    text-decoration: none;
+    display: block;
+    color:black;
+
+
+}
+
+nav li:hover{
+    background-color:rgb(177, 192, 165);
+}
