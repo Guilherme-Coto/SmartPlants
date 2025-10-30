@@ -6,6 +6,7 @@
 
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/definicoes.css">
+    <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
 
 
     <title>Definições</title>
@@ -24,7 +25,7 @@
             </div>
             <li><a href="tutorial.html"><i class="fa-solid fa-question"></i></a></li>
             <li><a><i class="fa-regular fa-bell"></i></a></li>
-            <li><a href="definicoes.html"><i class="fa-solid fa-gear"></i></a></li>
+            <li class="active"><a href="definicoes.html"><i class="fa-solid fa-gear"></i></a></li>
         </ul> 
     </nav>
     
@@ -32,14 +33,15 @@
         <section class="geral">
             <h2> Geral</h2>
             <hr>
-            <p>Tamanho de Letra</p>
-            <button> Grande </button> <button> Media </button> <button> Pequena </button>
-            <p> Lembretes </p>
-            <button> Sim </button> <button> Não </button>
-
-            <h3> Conta </h3>
-
-            <p> Email: __________________  <button> Editar </button> </p>
+            <span>Tamanho da letra</span>
+                <input type="radio" id="a_min" name="a_min" value="a_min"/>
+                <label for="a_min">A</label>
+                <input type="radio" id="a_normal" name="a_normal" value="a_normal" checked/>
+                <label for="a_normal">A</label>
+                <input type="radio" id="a_max" name="a_max" value="a_max"/>
+                <label for="a_max">A</label>
+                <p><label for="email">Email:</label></p>
+                <input type="text">
             <p> Palavra-Passe: ********* <button> Editar </button></p>
             <h4> Privacidade </h4>
             <p> Conta: <button> Privada </button> <button> Pública </button></p>
@@ -49,8 +51,11 @@
         <section class="rega">
             <h2> Rega Automática </h2>
             <hr>
-            <p> Deseja ter a Rega Automática Ligada? <button> Sim </button> <button> Não </button></p>
-
+                <input type="radio" id="rega_sim" name="sim" value="sim"/>
+                <label for="sim">Sim</label>
+                <input type="radio" id="rega_nao" name="nao" value="nao"/>
+                <label for="nao">Não</label>
+                <input type="date">
             <img src="../Imagens/Outros/RegaCalendario.png" alt="Calendário da Rega" height="30%">
             <p><button> Adicionar Nova Rega </button></p>
         </section>
