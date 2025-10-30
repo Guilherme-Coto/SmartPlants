@@ -27,6 +27,8 @@ async function carregarPlantas() {
 async function configuracoesInicias(){
     await carregarPlantas(); //espera que as plantas sejam carregadas
     
+    plantas.sort();
+
     let select_especies = document.getElementById(ESPECIE_PLANTA);
 
     for(let i = 0; i < plantas.length; i++){
@@ -77,16 +79,22 @@ function mostrarDialogConfirmacao(){
     dialog_adicionar.appendChild(buttonYes);
     dialog_adicionar.appendChild(buttonNo);
 
-    dialog_adicionar.showModal();
+    dialog_adicionar.show();
 }
 
 //fecha a dialog box
 function negar(){
     let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
-    ultimoFilho = dialog_adicionar.lastElementChild;
+    let ultimoFilho = dialog_adicionar.lastElementChild;
+
+    console.log("Teste 1");
 
     while(ultimoFilho){
         dialog_adicionar.removeChild(ultimoFilho);
         ultimoFilho = dialog_adicionar.lastElementChild;
     }
+
+    console.log("Teste 2");
+
+    dialog_adicionar.close()
 }

@@ -1,0 +1,14 @@
+
+
+.parte1{
+    display: grid;
+    grid-template-columns: 30% 70%;
+}
+
+.imagemPerfil{
+    width: 5vh;
+    height: 5vh;
+    object-fit: cover;
+
+
+}
