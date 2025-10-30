@@ -70,6 +70,8 @@ function adicionarPlanta(){
     window.location.href = "meu_jardim.html";  
 }
 
+
+
 /* Estas funções estão relacionadas com a dialog box */
 
 function mostrarDialogConfirmacao(){
@@ -77,7 +79,12 @@ function mostrarDialogConfirmacao(){
 
     let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
     let especie = document.getElementById(ESPECIE_PLANTA).value;
-    dialog_adicionar.textContent = "Deseja adicionar a planta " + especie + "?";
+
+    const textoSpan = document.createElement("span");
+    textoSpan.textContent = "Deseja adicionar a planta " + especie + "?";
+    
+    const divBotoes = document.createElement("div");
+    divBotoes.classList.add("botoes_dialog");
 
     const buttonYes = document.createElement("button");
     buttonYes.addEventListener("click", adicionarPlanta);
@@ -86,9 +93,10 @@ function mostrarDialogConfirmacao(){
     buttonNo.addEventListener("click", negar);
     buttonNo.textContent = "Fechar";
 
-
-    dialog_adicionar.appendChild(buttonYes);
-    dialog_adicionar.appendChild(buttonNo);
+    dialog_adicionar.appendChild(textoSpan);
+    divBotoes.appendChild(buttonYes);
+    divBotoes.appendChild(buttonNo);
+    dialog_adicionar.appendChild(divBotoes);
 
     dialog_adicionar.show();
 }

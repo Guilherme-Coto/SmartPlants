@@ -29,9 +29,15 @@
     display: block;
 }
 
-#dialog_adicionar{
-    
+#dialog_adicionar span{
+    display: block;
 }
 #dialog_adicionar button{
-    
+    text-align: center;
+    padding: 1vh;
+    margin-top: 1vh;
+}
+
+.botoes_dialog{
+    text-align: center;
 }

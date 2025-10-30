@@ -24,12 +24,27 @@ function carregaPlantas(){
         nomePlanta.textContent = "Nome: " + plantas[i].nome;
         const especiePlanta = document.createElement("span");
         especiePlanta.textContent = "Espécie: " + plantas[i].especie;
+        
+        const btnEliminar = document.createElement("button");
+        btnEliminar.textContent="eliminar";
+        btnEliminar.addEventListener("click", function() {
+            removerPlanta(i);
+        });
 
         //adiciona à div da planta
         entradaLista.appendChild(nomePlanta);
         entradaLista.appendChild(especiePlanta);
+        entradaLista.appendChild(btnEliminar);
 
         //adiciona à div principal
         document.getElementById(LISTA_PLANTAS).appendChild(entradaLista);
     }
+}
+
+function removerPlanta(id){
+    console.log(id)
+    //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
+    let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
+    plantas.splice(id,id);
+    localStorage.setItem("plantas", JSON.stringify(plantas));
 }
