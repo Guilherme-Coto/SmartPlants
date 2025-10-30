@@ -16,6 +16,14 @@ document.addEventListener("DOMContentLoaded", configuracoesInicias);
 document.getElementById(NOME_FORM).addEventListener("submit",mostrarDialogConfirmacao);
 
 
+//Algoritmo para ordenar os dados do ficheiro JSON
+function compareStrings(a, b) {
+
+  a = a.toLowerCase();
+  b = b.toLowerCase();
+
+  return (a < b) ? -1 : (a > b) ? 1 : 0;
+}
 
 //função assicrona que carrega as plantas do JSON 
 async function carregarPlantas() {
@@ -27,7 +35,10 @@ async function carregarPlantas() {
 async function configuracoesInicias(){
     await carregarPlantas(); //espera que as plantas sejam carregadas
     
-    plantas.sort();
+    //ordena as plantas do ficheiro JSON
+    plantas.sort(function(a, b) {
+        return compareStrings(a["especie"], b["especie"]);
+    })
 
     let select_especies = document.getElementById(ESPECIE_PLANTA);
 
@@ -59,6 +70,8 @@ function adicionarPlanta(){
     window.location.href = "meu_jardim.html";  
 }
 
+
+
 /* Estas funções estão relacionadas com a dialog box */
 
 function mostrarDialogConfirmacao(){
@@ -66,7 +79,12 @@ function mostrarDialogConfirmacao(){
 
     let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
     let especie = document.getElementById(ESPECIE_PLANTA).value;
-    dialog_adicionar.textContent = "Deseja adicionar a planta " + especie + "?";
+
+    const textoSpan = document.createElement("span");
+    textoSpan.textContent = "Deseja adicionar a planta " + especie + "?";
+    
+    const divBotoes = document.createElement("div");
+    divBotoes.classList.add("botoes_dialog");
 
     const buttonYes = document.createElement("button");
     buttonYes.addEventListener("click", adicionarPlanta);
@@ -75,9 +93,10 @@ function mostrarDialogConfirmacao(){
     buttonNo.addEventListener("click", negar);
     buttonNo.textContent = "Fechar";
 
-
-    dialog_adicionar.appendChild(buttonYes);
-    dialog_adicionar.appendChild(buttonNo);
+    dialog_adicionar.appendChild(textoSpan);
+    divBotoes.appendChild(buttonYes);
+    divBotoes.appendChild(buttonNo);
+    dialog_adicionar.appendChild(divBotoes);
 
     dialog_adicionar.show();
 }

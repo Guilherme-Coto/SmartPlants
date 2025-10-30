@@ -29,25 +29,29 @@ nav ul{
 nav li{
     
     font-weight: bold;
-    
-    padding: 1% 2%;
+
     
 }
 
-nav li.active{
-    background-color:rgb(177, 192, 165);
-}
+
 
 nav a{
     text-decoration: none;
     display: block;
     color:black;
+
+    padding: 1% 2%;
     
 
 
 }
 
-nav li:hover{
+nav a:hover{
+    background-color:rgb(177, 192, 165);
+}
+
+
+nav li.active a{
     background-color:rgb(177, 192, 165);
 }
 
