@@ -7,12 +7,13 @@ import { Planta } from "../Modelos/Planta.js";
 const NOME_FORM = "adicionar_planta_form"
 const NOME_PLANTA = "nome_planta";
 const ESPECIE_PLANTA = "especie_planta";
+const DIALOG_ADICIONAR = "dialog_adicionar";
 
 let plantas = [];
 
 /* Eventos */
 document.addEventListener("DOMContentLoaded", configuracoesInicias);
-document.getElementById(NOME_FORM).addEventListener("submit",adicionarPlanta);
+document.getElementById(NOME_FORM).addEventListener("submit",mostrarDialogConfirmacao);
 
 
 
@@ -24,7 +25,7 @@ async function carregarPlantas() {
 }
 
 async function configuracoesInicias(){
-    await carregarPlantas();
+    await carregarPlantas(); //espera que as plantas sejam carregadas
     
     let select_especies = document.getElementById(ESPECIE_PLANTA);
 
@@ -54,4 +55,38 @@ function adicionarPlanta(){
     localStorage.setItem("plantas", JSON.stringify(plantas));
 
     window.location.href = "meu_jardim.html";  
+}
+
+/* Estas funções estão relacionadas com a dialog box */
+
+function mostrarDialogConfirmacao(){
+    event.preventDefault()
+
+    let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
+    let especie = document.getElementById(ESPECIE_PLANTA).value;
+    dialog_adicionar.textContent = "Deseja adicionar a planta " + especie + "?";
+
+    const buttonYes = document.createElement("button");
+    buttonYes.addEventListener("click", adicionarPlanta);
+    buttonYes.textContent = "Adicionar";
+    const buttonNo = document.createElement("button");
+    buttonNo.addEventListener("click", negar);
+    buttonNo.textContent = "Fechar";
+
+
+    dialog_adicionar.appendChild(buttonYes);
+    dialog_adicionar.appendChild(buttonNo);
+
+    dialog_adicionar.showModal();
+}
+
+//fecha a dialog box
+function negar(){
+    let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
+    ultimoFilho = dialog_adicionar.lastElementChild;
+
+    while(ultimoFilho){
+        dialog_adicionar.removeChild(ultimoFilho);
+        ultimoFilho = dialog_adicionar.lastElementChild;
+    }
 }
