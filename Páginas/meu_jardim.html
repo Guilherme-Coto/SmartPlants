@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="../Visual/geral.css">
-
-    <title>Meu Jardim</title>
+    <link rel="stylesheet" href="../Visual/plantas.css">
     <script type="module" src="../Lógica/mostrar_plantas.js"></script>
+    <title>Meu Jardim</title>
 </head>
 <body>
     <nav>
@@ -22,15 +21,21 @@
         </ul> 
     </nav>
     <section>
-        <ul id="lista_plantas">
-            <li><a href="adicionar_planta.html">+</a></li>
-            <li>Rosa</li>
-            <li>Tulipa</li>
-            <li>Arruda</li>
-        
-        </ul>
-        
-
+        <div id="lista_plantas">
+            <a href="adicionar_planta.html"><button>+</button></a>
+            <div class="planta">
+                <span>Nome: Minha Rosa</span>
+                <span>Espécie: Rosa</span>
+            </div>
+            <div class="planta">
+                <span>Nome: Minha Tulipa</span>
+                <span>Espécie: Tulipa</span>
+            </div>
+            <div class="planta">
+                <span>Nome: Minha Arruda</span>
+                <span>Espécie: Arruda</span>
+            </div>
+        </div>
     </section>    
 </body>
 </html>

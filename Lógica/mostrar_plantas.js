@@ -15,8 +15,21 @@ function carregaPlantas(){
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
     
     for(let i = 0; i < plantas.length; i++){
-        const entradaLista = document.createElement("li");
-        entradaLista.textContent = plantas[i].nome;
+        //cria a div para a planta e adiciona a classe de estilo
+        const entradaLista = document.createElement("div"); 
+        entradaLista.classList.add("planta");
+
+        //cria os elementos com as informações da planta
+        const nomePlanta = document.createElement("span");
+        nomePlanta.textContent = "Nome: " + plantas[i].nome;
+        const especiePlanta = document.createElement("span");
+        especiePlanta.textContent = "Espécie: " + plantas[i].especie;
+
+        //adiciona à div da planta
+        entradaLista.appendChild(nomePlanta);
+        entradaLista.appendChild(especiePlanta);
+
+        //adiciona à div principal
         document.getElementById(LISTA_PLANTAS).appendChild(entradaLista);
     }
 }

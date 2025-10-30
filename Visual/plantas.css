@@ -1,0 +1,30 @@
+#lista_plantas{
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+    row-gap: 15%;
+    width: 100%;
+}
+
+#lista_plantas button{
+    width: 70%;
+    height: 100%;
+    border: 2px solid black;
+    text-align: center;
+    font-size: 1.5em;
+    margin-left: 2vh;
+}
+
+#lista_plantas button:hover{
+    background-color: rgb(125, 125, 125);
+}
+
+.planta{
+    width: 75%;
+    border: 2px solid black;
+    text-align: left;
+    padding: 1vw;
+}
+
+.planta span{
+    display: block;
+}

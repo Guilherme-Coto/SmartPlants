@@ -1,7 +1,8 @@
 export class Planta{
-    constructor(id, nome, tempo_para_regar, estado_rega, estado_luz, estado_fertilizante, foto){
+    constructor(id, nome, especie,tempo_para_regar, estado_rega, estado_luz, estado_fertilizante, foto){
         this.id = id;
         this.nome = nome;
+        this.especie = especie;
         this.tempo_para_regar = tempo_para_regar;
         //tempos de rega,luz e fertilizante
         this.estado_rega = estado_rega;
