@@ -51,7 +51,7 @@ nav a:hover{
 }
 
 
-nav li.active a{
+nav li.active{
     background-color:rgb(177, 192, 165);
 }
 
