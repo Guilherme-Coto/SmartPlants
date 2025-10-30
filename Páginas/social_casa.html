@@ -5,22 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <link rel="stylesheet" href="../Visual/geral.css">
+    <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Social Plants</title>
 </head>
 <body>
     <!-- Navbar -->
 
-    <nav>
-       <ul>
-            <li><a href="casa.html">Smart Plants</a></li>
-            <li class="active"><a href="social_casa.html">Social Plants</a></li>
-            <li>[Barra de Pesquisa]</li>
-            <li><a>Criar Post</a></li>
-            <li><a>Mensagens</a></li>
-            <li><a>Notificações</a></li>
-            <li><a href="social_perfil_pessoal.html">Perfil</a></li>
-            <li><a href="definicoes.html">Definições</a></li>
-        </ul> 
+    <nav> 
+        <ul>
+            <a href="casa.html"><li>Smart Plants</li></a>
+            <a href="social_casa.html"><li class="active">Social Plants</li></a>
+            <div class="search-container">
+                <form action>
+                    <input type="text" placeholder="Pesquisar.." name="pesquisa">
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                </form>
+            </div>
+            <a><li>Criar Post</li></a>
+            <a><li>Mensagens</li></a>
+            <a><li><i class="fa-regular fa-bell"></i></li></a>
+            <a href="social_perfil_pessoal.html"><li>Perfil</li></a>
+            <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
+        </ul>
     </nav>
     
     <section class="post_wall"> 
