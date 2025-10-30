@@ -34,10 +34,15 @@ nav li{
     
 }
 
+nav li.active{
+    background-color:rgb(177, 192, 165);
+}
+
 nav a{
     text-decoration: none;
     display: block;
     color:black;
+    
 
 
 }
