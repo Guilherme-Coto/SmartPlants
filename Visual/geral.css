@@ -45,3 +45,11 @@ nav a{
 nav li:hover{
     background-color:rgb(177, 192, 165);
 }
+
+nav li .right{
+    text-align: right;
+}
+
+i{
+    font-size: 1.4em;
+}
