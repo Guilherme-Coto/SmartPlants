@@ -16,6 +16,14 @@ document.addEventListener("DOMContentLoaded", configuracoesInicias);
 document.getElementById(NOME_FORM).addEventListener("submit",mostrarDialogConfirmacao);
 
 
+//Algoritmo para ordenar os dados do ficheiro JSON
+function compareStrings(a, b) {
+
+  a = a.toLowerCase();
+  b = b.toLowerCase();
+
+  return (a < b) ? -1 : (a > b) ? 1 : 0;
+}
 
 //função assicrona que carrega as plantas do JSON 
 async function carregarPlantas() {
@@ -27,7 +35,10 @@ async function carregarPlantas() {
 async function configuracoesInicias(){
     await carregarPlantas(); //espera que as plantas sejam carregadas
     
-    plantas.sort();
+    //ordena as plantas do ficheiro JSON
+    plantas.sort(function(a, b) {
+        return compareStrings(a["especie"], b["especie"]);
+    })
 
     let select_especies = document.getElementById(ESPECIE_PLANTA);
 
