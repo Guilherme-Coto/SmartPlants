@@ -5,6 +5,10 @@ import { Planta } from "../Modelos/Planta.js";
 /* IDs dos elementos do HTML */
 const LISTA_PLANTAS = "lista_plantas";
 const DIALOG_ELIMINAR = "dialog_eliminar";
+const DIALOG_EDITAR = "dialog_editar";
+const BTN_EDITAR = "btnEditarPlanta";
+const BTN_CANCELAR_EDITAR = "btnCancelarEditar";
+const TXT_EDITAR_NOME = "txtEditarNome"
 
 /* Eventos */
 
@@ -33,13 +37,13 @@ function carregaPlantas(){
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent="Eliminar";
         btnEliminar.addEventListener("click", function() {
-            removerPlanta(i);
+            mostrarDialogParaEliminar(i);
         });
 
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
         btnEditar.addEventListener("click", function() {
-            editarPlanta(i);
+            mostrarDialogParaEditar(i);
         });
 
         //adiciona os botões à div de botões
@@ -60,7 +64,6 @@ function carregaPlantas(){
 
 //Função responsável por remover uma planta
 function removerPlanta(id){
-    console.log(id)
     //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
     plantas.splice(id,1); //remove o id
@@ -69,11 +72,74 @@ function removerPlanta(id){
     location.reload(); //atualiza a página
 }
 
+//Função responsável por editar o nome de uma planta
 function editarPlanta(id){
-
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+    plantas[id].nome = document.getElementById(TXT_EDITAR_NOME).value;
+    localStorage.setItem("plantas", JSON.stringify(plantas));
 }
 
 //Função que mostra uma dialog de confirmação para eliminar a planta
 function mostrarDialogParaEliminar(id){
-    
+    let dialog_eliminar = document.getElementById(DIALOG_ELIMINAR);
+
+    //Aqui não é feita a criação de uma nova lista, porque para a chamada desta função deve existir uma entrada no localstorage
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+
+    let spanMensagem = document.createElement("span");
+    spanMensagem.textContent = "Deseja eliminar a planta " + plantas[id].nome + "?"; 
+
+    const divBotoes = document.createElement("div");
+    const btnConfirmar = document.createElement("button");
+    btnConfirmar.addEventListener("click", function(){
+        removerPlanta(id);
+    });
+    btnConfirmar.textContent = "Eliminar";
+    const btnNegar = document.createElement("button");
+    btnNegar.addEventListener("click", fecharDialogEliminar);
+    btnNegar.textContent = "Cancelar";
+
+    divBotoes.appendChild(btnConfirmar);
+    divBotoes.appendChild(btnNegar);
+
+    dialog_eliminar.appendChild(spanMensagem);
+    dialog_eliminar.appendChild(divBotoes);
+
+    dialog_eliminar.show();
+}
+
+//Função que mostra uma dialog de form para editar a planta
+function mostrarDialogParaEditar(id){
+    let dialog_editar = document.getElementById(DIALOG_EDITAR);
+    let btnEditar = document.getElementById(BTN_EDITAR);
+    btnEditar.addEventListener("click", function(){
+        editarPlanta(id);
+    });
+    let btnCancelarEditar = document.getElementById(BTN_CANCELAR_EDITAR);  
+    btnCancelarEditar.addEventListener("click", fecharDialogEditar);
+
+    //Aqui não é feita a criação de uma nova lista, porque para a chamada desta função deve existir uma entrada no localstorage
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+    document.getElementById(TXT_EDITAR_NOME).value = plantas[id].nome;
+
+    dialog_editar.show();
+}
+
+//Esta função fecha a dialog de eliminar
+function fecharDialogEliminar(){
+    let dialog = document.getElementById(DIALOG_ELIMINAR);
+    let ultimoFilho = dialog.lastElementChild;
+
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+
+    dialog.close();
+}
+
+//Esta função fecha a dialog de editar
+function fecharDialogEditar(){
+    let dialog = document.getElementById(DIALOG_EDITAR);
+    dialog_editar.close();
 }
