@@ -18,6 +18,8 @@
     background-color: rgb(125, 125, 125);
 }
 
+/* Estilo das plantas da página do jardim */
+
 .planta{
     width: 75%;
     border: 2px solid black;
@@ -28,6 +30,18 @@
 .planta span{
     display: block;
 }
+
+.planta .grupo_botoes{
+    display: flex;
+}
+
+.planta .grupo_botoes button{
+    flex: 1;
+    font-size: 1em;    
+}
+
+
+/* Estilo da DialogBox de adicionar uma planta */
 
 #dialog_adicionar span{
     display: block;

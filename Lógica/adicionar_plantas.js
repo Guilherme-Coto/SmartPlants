@@ -51,6 +51,7 @@ async function configuracoesInicias(){
     }
 }
 
+//Função que adiciona uma planta
 function adicionarPlanta(){
     event.preventDefault();
 
@@ -106,14 +107,10 @@ function negar(){
     let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
     let ultimoFilho = dialog_adicionar.lastElementChild;
 
-    console.log("Teste 1");
-
     while(ultimoFilho){
         dialog_adicionar.removeChild(ultimoFilho);
         ultimoFilho = dialog_adicionar.lastElementChild;
     }
-
-    console.log("Teste 2");
 
     dialog_adicionar.close()
 }
