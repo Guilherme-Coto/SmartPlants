@@ -1,0 +1,47 @@
+.mensagens{
+    background-color: rgb(243, 250, 241);
+    width: 90%;
+    margin: auto;
+    padding: 1vh;
+    display: grid;
+    grid-template-columns: 30% 70%;
+    
+
+}
+h2{padding: 2vh;}
+
+.lista_pessoas{
+    border: 1px solid black;
+
+
+    
+}
+
+.caixa_mensagens{
+    border: 1px solid black;
+    padding: 2vh;
+    display: grid;
+    grid-template-rows: 20% 80%;
+}
+
+
+.user{
+    height: 10vh;
+    border: 1px solid black;
+    padding: 5%;
+    display: grid;
+    grid-template-columns: 25% 75%;
+        
+}
+
+.user img{
+    width: 5vw;
+    height: 5vw;
+    max-width: 6vw;
+    max-height: 6vw; 
+    object-fit: cover;
+}
+
+#mensagens_texto{
+    background-color: white;
+}
