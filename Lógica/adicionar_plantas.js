@@ -99,7 +99,7 @@ function mostrarDialogConfirmacao(){
     divBotoes.appendChild(buttonNo);
     dialog_adicionar.appendChild(divBotoes);
 
-    dialog_adicionar.show();
+    dialog_adicionar.showModal();
 }
 
 //fecha a dialog box
@@ -112,5 +112,5 @@ function negar(){
         ultimoFilho = dialog_adicionar.lastElementChild;
     }
 
-    dialog_adicionar.close()
+    dialog_adicionar.closeModal()
 }
