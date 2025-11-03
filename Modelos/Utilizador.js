@@ -6,6 +6,6 @@ export class Utilizador{
         this.password = password;       
     }
 
-    //função que retorna o nome do utilizador
+    //método que retorna o nome do utilizador
     getName() { return this.nome }
 }
