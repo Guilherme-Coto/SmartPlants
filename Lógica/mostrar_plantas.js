@@ -61,7 +61,6 @@ function carregaPlantas(){
     }
 }
 
-
 //Função responsável por remover uma planta
 function removerPlanta(id){
     //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
@@ -140,6 +139,6 @@ function fecharDialogEliminar(){
 
 //Esta função fecha a dialog de editar
 function fecharDialogEditar(){
-    let dialog = document.getElementById(DIALOG_EDITAR);
+    let dialog_editar = document.getElementById(DIALOG_EDITAR);
     dialog_editar.close();
 }
