@@ -6,7 +6,7 @@
 
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/definicoes.css">
-    link rel="stylesheet" href="../Visual/pop_up.css">
+    <link rel="stylesheet" href="../Visual/pop_up.css">
     <script type="module" src="../Lógica/rega_auto.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Definições</title>
@@ -59,6 +59,39 @@
 
             <p><button id="btn_nova_rega" disabled> Adicionar Nova Rega </button></p>
         </section>
+    </div>
+
+    <div class="pop_up">
+        <h2>Nova Rega Automática</h2>
+        <form>
+            <label>Seleciona as plantas: </label>
+            <select multiple required>
+                <option>Cacto</option>
+                <option>Rosa</option>
+                <option>Lírio</option>
+            </select>
+
+
+            <label>Dias da semana:</label>
+            <label><input type="checkbox" value="segunda"> Segunda</label>
+            <label><input type="checkbox" value="terca"> Terça</label>
+            <label><input type="checkbox" value="quarta"> Quarta</label>
+            <label><input type="checkbox" value="quinta"> Quinta</label>
+            <label><input type="checkbox" value="sexta"> Sexta</label>
+            <label><input type="checkbox" value="sabado"> Sábado</label>
+            <label><input type="checkbox" value="domingo"> Domingo</label>
+
+            <label>Hora: </label>
+            <input type="time">
+
+            <button>Cancelar</button>
+            <button type="submit">Guardar</button>
+        </form>
+
+
+
+
+
     </div>
 </body>
 </html>
