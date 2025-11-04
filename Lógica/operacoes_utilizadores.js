@@ -51,7 +51,7 @@ function registar(){
         localStorage.setItem("utilizadores", JSON.stringify(utilizadores)); //guarda na lista de utilizadores
         localStorage.setItem("user_atual", JSON.stringify(utilizador)); //define o utilizador com sessão iniciada
 
-        window.location.href = "../Páginas/meu_jardim.html";
+        window.location.href = "../Paginas/meu_jardim.html";
     }
 }
 
@@ -67,7 +67,7 @@ function login(){
     if(utilizador){
         if(utilizador.password == password){
             localStorage.setItem("user_atual", JSON.stringify(utilizador)); //define o utilizador com sessão iniciada
-            window.location.href = "../Páginas/meu_jardim.html";
+            window.location.href = "../Paginas/meu_jardim.html";
         }
         else{
             document.getElementById(SPAN_ERRO).textContent = "A password que escreveu está incorreta";
@@ -81,5 +81,5 @@ function login(){
 //Função por terminar sessão em um determinado utilizador
 function logout(){
     localStorage.removeItem("user_atual");
-    window.location.href = "../Páginas/login.html";
+    window.location.href = "../Paginas/login.html";
 }

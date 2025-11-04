@@ -1,0 +1,13 @@
+.post_wall{
+    display: grid;
+    width: 90%;
+    grid-template-columns: 50% 50%;
+    margin: auto;
+    gap: 2%;
+}
+
+
+.post{
+    border: 1px solid black;
+    margin: 2vh 0;
+}
