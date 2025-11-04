@@ -61,4 +61,55 @@ nav li .right{
 
 i{
     font-size: 1.4em;
+    margin: 0;
+    padding: 0;
+}
+
+
+.pesquisa{
+    display: flex;
+    align-items: center;
+    margin:0;
+}
+
+
+#pesquisa_input,#pesquisa_botao{
+    border: 1px solid black;
+    background-color: white;
+    height: 3vh;
+
+    box-sizing: border-box;
+}
+
+#pesquisa_botao:hover{
+    background-color: rgb(223, 236, 224);
+}
+
+
+
+/*  Botões de sim/nao dependedno, para ser sempre igual  */
+#confirmar,#cancelar{
+    color: white;
+    font-weight: bold;
+    transition:0.2s;
+    padding: 2%;
+}
+
+#confirmar{    
+    background-color: rgb(113, 198, 113);
+}
+
+#confirmar:hover{
+    background-color: rgb(75, 168, 75);
+}
+
+
+#cancelar{
+    background-color: rgb(197, 103, 103);
+}
+
+#cancelar:hover{
+    background-color: rgb(146, 51, 51);
+
+
 }

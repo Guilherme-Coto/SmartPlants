@@ -8,7 +8,11 @@
     
 
 }
-h2{padding: 2vh;}
+
+
+h2{
+    padding: 2vh;
+}
 
 .lista_pessoas{
     border: 1px solid black;
@@ -21,7 +25,7 @@ h2{padding: 2vh;}
     border: 1px solid black;
     padding: 2vh;
     display: grid;
-    grid-template-rows: 20% 80%;
+    grid-template-rows: 15% 85%;
 }
 
 
@@ -42,6 +46,96 @@ h2{padding: 2vh;}
     object-fit: cover;
 }
 
-#mensagens_texto{
+
+
+.mensagens_texto{
     background-color: white;
+    display:flex;
+    flex-direction: column;
+    padding: 3%;
+    overflow-y: auto;
+    position: relative;
+}
+
+.mensagens_enviadas{
+    flex: 1;
+    overflow-y: auto;         
+    margin-bottom: 10px; 
+
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10%;
+}
+
+
+.barra_texto{
+    display: flex;
+    position: absolute;
+    bottom: 5%;
+    z-index:10;
+    width:90%;
+    
+}
+
+#mensagem_input{
+    display: flex;
+    border: 1px solid #ccc;
+    padding: 1vh;
+    background-color: white;
+    width: 100%;
+}
+
+#enviar,#adicionar_imagem{
+    margin-left: 10px;
+    padding: 2% 3%;
+    border: none;
+    background-color: #8fc46e;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;   
+}
+
+#enviar:hover,#adicionar_imagem:hover{   
+    background-color: #7eb35d;
+}
+
+#active_user{    
+    background-color: rgb(220, 239, 213);
+}
+
+
+.mensagem_propria,.mensagem_outro{
+    background-color: #8fc46e;
+    border-radius: 30px;
+
+    display: flex;
+    align-items:center; /* p ficar centrado verticalmente*/
+
+    text-align: left;
+    min-height: 10%; /*p n ocupar mais/menos doq o espaço de tela suposto*/
+    min-width: 10%;
+    max-width: 60%;
+    width: fit-content;
+    padding: 1.5% 2%;
+    
+    
+
+
+
+
+}
+.mensagem_propria{
+    background-color: #8fc46e;
+    margin-left: auto;
+    margin-right: 0;
+    margin-bottom: 1%;
+}
+
+
+.mensagem_outro{
+    background-color: #ccc;
+    margin-right: auto;
+    margin-left: 0;
+    margin-bottom: 1%;
+
 }

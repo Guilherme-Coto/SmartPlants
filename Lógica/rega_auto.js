@@ -1,32 +1,44 @@
-//elementos a buscar na pagina html
-const radioSim = document.getElementById('rega_sim');
-const radioNao = document.getElementById('rega_nao');
-const btnNovaRega = document.getElementById('btn_nova_rega');
+document.addEventListener('DOMContentLoaded', () => {
 
-btnNovaRega.disabled=true;
+  //elementos das definicoes
+  const radioSim = document.getElementById('rega_sim');
+  const radioNao = document.getElementById('rega_nao');
+  const btnNovaRega = document.getElementById('btn_nova_rega');
 
-radioSim.addEventListener('change', mudarTipoRega);
-radioNao.addEventListener('change', mudarTipoRega);
-
-
-
-
-function abrirPopupRega(){
-}
-
-function mudarTipoRega(){
-    if (radioSim.checked){
-        btnNovaRega.disabled=false;
-    }
-    else{
-        btnNovaRega.disabled=true;
-    }
-}
+  //elementos do popup
+  const popup = document.querySelector('.pop_up');
+  const btnCancelar = document.querySelector('.cancelar');
 
 
-btnNovaRega.addEventListener("click", (e) => {
-    e.preventDefault(); //previne o comportamento default do botao, nao ha reload desnecessario da pagina
-    if (!btnNovaRega.disabled){
-        abrirPopupRega();
-    }
-});
+  //o botao da nova rega comeca disabled
+  btnNovaRega.disabled = true;
+
+  //funcao que muda o estado do botao, se sim nao tiver checked o botao fica disabled
+  function atualizarEstado() {
+      btnNovaRega.disabled = !radioSim.checked;
+  }
+
+  //event listeners para os botoes sim e nao
+  radioSim.addEventListener('change', atualizarEstado);
+  radioNao.addEventListener('change', atualizarEstado);
+
+
+  //event listeners para o botao nova rega
+  btnNovaRega.addEventListener('click', (e) => {
+      e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
+      if (!btnNovaRega.disabled && popup) { //se for true, torna o popup visivel
+        popup.classList.add('active');
+      }
+  });
+
+   //event listeners para o botao cancelar, no popup
+  btnCancelar.addEventListener('click', (e) => {
+        e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
+        if (popup) popup.classList.remove('active'); //se for true, o popup deixa de ser visivel
+  });
+
+})
+
+  
+
+
