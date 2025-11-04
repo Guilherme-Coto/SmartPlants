@@ -11,6 +11,7 @@ const NOME_R = "nome_utilizador_r";
 const EMAIL_R = "email_utilizador_r";
 const PASSWORD_R = "password_utilizador_r";
 const SPAN_ERRO = "spn_erro";
+const DIV_IMAGENS = "imagens_registo";
 
 //página de registo (_l)
 const NOME_L = "nome_utilizador_l";
@@ -19,9 +20,26 @@ const PASSWORD_L = "password_utilizador_l";
 
 const BTN_LOGOUT = "btn_logout";
 
+let imagemSelecionada; //corresponde à imagem selecionada atual
+
 //Só adiciona o evento caso exista um form de registo ou de login
 if(document.getElementById(FORM_REGISTO)){
     document.getElementById(FORM_REGISTO).addEventListener("submit", registar);
+    const imagens = document.getElementById(DIV_IMAGENS).querySelectorAll("img"); //vai buscar as imagens todas
+    
+    for(let i = 0;i < imagens.length; i++){
+        imagens[i].addEventListener("click", function(){
+            imagens.forEach(i => i.classList.remove("selecionada")); //remove a imagem selecionada anterior
+            imagens[i].classList.add("selecionada"); //seleciona a nova imagem
+            imagemSelecionada = imagens[i].id; //guarda o id da imagem
+        });
+
+        if (i == 0){
+            imagemSelecionada == imagens[0]; //seleciona por defeito 
+        }
+    }
+
+    imagens[0].click();
 }
 if(document.getElementById(FORM_LOGIN)){
     document.getElementById(FORM_LOGIN).addEventListener("submit", login);
@@ -45,7 +63,7 @@ function registar(){
         document.getElementById(SPAN_ERRO).textContent = "Este email já se encontra registado."
     }
     else{
-        let utilizador = new Utilizador(utilizadores.length, nome, email, password);
+        let utilizador = new Utilizador(utilizadores.length, nome, email, password, imagemSelecionada);
     
         utilizadores.push(utilizador); //coloca o utilizador na lista
         localStorage.setItem("utilizadores", JSON.stringify(utilizadores)); //guarda na lista de utilizadores

@@ -6,12 +6,11 @@
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/perfil.css">
     <script src="../Lógica/autenticacao.js"></script>
-    <script type="module" src="../Lógica/operacoes_publicacoes.js"></script>
+    <script type="module" src="../Lógica/perfil.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Social Plants</title>
 </head>
 <body>
-
     <nav>
        <ul>
             <a href="casa.html"><li>Smart Plants</li></a>
@@ -24,20 +23,21 @@
             </div>
             <a href="social_publicar.html"><li>Criar Post</li></a>
             <a href="social_mensagens.html"> <li> Mensagens </li> </a>
-            <a><li><i class="fa-regular fa-bell"></i></li></a>
             <a href="social_perfil_pessoal.html" class="active"><li>Perfil</li></a>
+            <a><li><i class="fa-regular fa-bell"></i></li></a>
             <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
         </ul>
     </nav>
-    
    <section class="top">
-        <div class="imagemPerfil"> <img id="imagemPerfil" src="../Imagens/ImagemPerfil/imagemPerfil1.jpg"></div>
+        <div class="imagemPerfil"> 
+            <img id="imagemPerfil" src="../Imagens/ImagemPerfil/imagemPerfil1.jpg">
+        </div>
         <div class="info">
             <div class="p1">
-                <h2>Xx_miau_xX</h2>
+                <h2 id="nome_perfil">Xx_miau_xX</h2>
                 <p>A seguir: 281</p>
                 <p>Seguidores: 35</p>
-                <p>Posts: 3</p> 
+                <p id="numero_posts">Posts: 3</p> 
             </div>
             <div class="p2"> <p id="bio">bio</p> </div>
         
@@ -46,27 +46,9 @@
         </div>
         <button>Editar Conta</button>
     </section>
-    <section class="posts_pessoais"> 
+    <section id="posts_pessoais"> 
         <h2> Posts </h2>
-        <p> <button> Novo Post </button></p>    
-        <div class="post">
-            <h4> A minha planta Nova!</h4> 
-            <hr>
-            <p> wooooooooooooooooo plantaaaa jedgihdiahidahhahiahuhsudh adnajk aiihdiua dai da d</p>
-            <p><button> Ver Post </button></p>
-        </div>
-        <div class="post"> 
-            <h4> Nova Foto de Perfil!</h4> 
-            <hr>
-            <p> miau miau</p>
-            <p><button> Ver Post </button></p>
-        </div>
-        <div class="post"> 
-            <h4> Nova Foto de Perfil!</h4> 
-            <hr>
-            <p> miau miau</p>
-            <p><button> Ver Post </button></p>
-        </div>        
+        <p> <button> Novo Post </button></p>      
     </section>
 </body>
 </html>
