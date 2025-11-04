@@ -82,19 +82,23 @@ input{
     background-color: white;
     width: 100%;
 }
-#enviar{
+
+#enviar,#adicionar_imagem{
     margin-left: 10px;
-    padding: 8px 14px;
+    padding: 2% 3%;
     border: none;
     background-color: #8fc46e;
     color: white;
     cursor: pointer;
-    transition: 0.2s;  
-}
-#enviar:hover{    background-color: #7eb35d;
+    transition: 0.2s;   
 }
 
-#active_user{    background-color: rgb(220, 239, 213);
+#enviar:hover,#adicionar_imagem:hover{   
+    background-color: #7eb35d;
+}
+
+#active_user{    
+    background-color: rgb(220, 239, 213);
 }
 
 
@@ -120,6 +124,8 @@ input{
 
 
 }
+
+
 
 .mensagem_outro{
     background-color: #ccc;
