@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Jardim</title>
+    <link rel="stylesheet" href="../Visual/geral.css">
+    <link rel="stylesheet" href="../Visual/plantas.css">
+    <script src="../Lógica/autenticacao.js"></script>
+    <script type="module" src="../Lógica/adicionar_plantas.js"></script>
+    <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav> 
+        <ul>
+            <a href="casa.html"><li>Smart Plants</li></a>
+            <a href="social_casa.html"><li>Social Plants</li></a>
+            <a href="meu_jardim.html"><li>Meu Jardim</li></a>
+            <a href="pesquisa.html"><li><i class="fa fa-search"></i></li></a>
+            <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
+            <a><li><i class="fa-regular fa-bell"></i></li></a>
+            <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
+        </ul> 
+    </nav>
+    <section>
+        <form id="adicionar_planta_form">
+            <label for="nome_planta">Nome da Planta: </label>
+            <input type="text" id="nome_planta" name="nome_planta" required><br>
+            <label for="especie_planta">Espécie da Planta: </label>
+            <select name="especie_planta" id="especie_planta">
+            </select>   
+            <input type="submit" value="Adicionar">
+        </form>
+        <dialog id="dialog_adicionar">
+            
+        </dialog>
+    </section>    
+</body>
+</html>

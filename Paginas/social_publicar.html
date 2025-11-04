@@ -1,43 +1,40 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Jardim</title>
     <link rel="stylesheet" href="../Visual/geral.css">
-    <link rel="stylesheet" href="../Visual/plantas.css">
-    <script type="module" src="../Lógica/adicionar_plantas.js"></script>
+    <script src="../Lógica/autenticacao.js"></script>
+    <script type="module" src="../Lógica/operacoes_publicacoes.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+    <title>Username's Post</title>
 </head>
 <body>
-    <nav> 
-        <ul>
+    <!-- Navbar -->
+    <nav>
+       <ul>
             <a href="casa.html"><li>Smart Plants</li></a>
             <a href="social_casa.html"><li>Social Plants</li></a>
-            <a href="meu_jardim.html"><li>Meu Jardim</li></a>
             <div class="search-container">
                 <form action>
                     <input type="text" placeholder="Pesquisar.." name="pesquisa">
                     <button type="submit"><i class="fa fa-search"></i></button>
                 </form>
             </div>
-            <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
+            <a href="social_publicar.html"><li>Criar Post</li></a>
+            <a href="social_mensagens.html"> <li> Mensagens </li> </a>
             <a><li><i class="fa-regular fa-bell"></i></li></a>
+            <a href="social_perfil_pessoal.html"><li>Perfil</a></li>
             <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
-        </ul> 
+        </ul>
     </nav>
-    <section>
-        <form id="adicionar_planta_form">
-            <label for="nome_planta">Nome da Planta: </label>
-            <input type="text" id="nome_planta" name="nome_planta" required><br>
-            <label for="especie_planta">Espécie da Planta: </label>
-            <select name="especie_planta" id="especie_planta">
-            </select>   
-            <input type="submit" value="Adicionar">
+    <section> 
+        <form id="form_publicacao">
+            <label for="titulo_publicacao">Titulo: </label>
+            <input type="text" id="titulo_publicacao" name="titulo_publicacao" required><br>
+            <textarea id="conteudo_publicacao" name="conteudo_publicacao" rows="5" cols="40" placeholder="Escreva o que pensa..." required></textarea><br>
+            <input type="submit">
         </form>
-        <dialog id="dialog_adicionar">
-            
-        </dialog>
-    </section>    
+    </section>
 </body>
 </html>

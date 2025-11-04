@@ -61,7 +61,6 @@ function carregaPlantas(){
     }
 }
 
-
 //Função responsável por remover uma planta
 function removerPlanta(id){
     //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
@@ -105,7 +104,7 @@ function mostrarDialogParaEliminar(id){
     dialog_eliminar.appendChild(spanMensagem);
     dialog_eliminar.appendChild(divBotoes);
 
-    dialog_eliminar.show();
+    dialog_eliminar.showModal();
 }
 
 //Função que mostra uma dialog de form para editar a planta
@@ -122,7 +121,7 @@ function mostrarDialogParaEditar(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
     document.getElementById(TXT_EDITAR_NOME).value = plantas[id].nome;
 
-    dialog_editar.show();
+    dialog_editar.showModal();
 }
 
 //Esta função fecha a dialog de eliminar
@@ -135,11 +134,11 @@ function fecharDialogEliminar(){
         ultimoFilho = dialog.lastElementChild;
     }
 
-    dialog.close();
+    dialog.closeModal();
 }
 
 //Esta função fecha a dialog de editar
 function fecharDialogEditar(){
-    let dialog = document.getElementById(DIALOG_EDITAR);
-    dialog_editar.close();
+    let dialog_editar = document.getElementById(DIALOG_EDITAR);
+    dialog_editar.closeModal();
 }

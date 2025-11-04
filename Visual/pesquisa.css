@@ -1,0 +1,80 @@
+.search-area {
+    margin-top: 11vh;
+    text-align: center;
+    padding: 10px;
+}
+
+.search-area input {
+    width: 70%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 2px solid rgb(177, 192, 165);
+    border-radius: 8px;
+}
+
+.main-container {
+    display: flex;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.plant-list {
+    width: 75%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.plant-card {
+    border: 1px solid rgb(200, 214, 195);
+    background-color: rgb(242, 247, 236);
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.plant-card:hover {
+    background-color: rgb(225, 236, 216);
+    cursor: pointer;
+}
+
+.plant-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.filters {
+    width: 25%;
+    padding-left: 20px;
+    border-left: 2px solid rgb(225, 236, 216);
+}
+
+.plant-card button.btn-add {
+    background-color: #8fbf77;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.plant-card button.btn-add:hover {
+    background-color: #78a864;
+    transform: scale(1.04);
+}
+
+.plant-card button.btn-add:active {
+    transform: scale(0.96);
+}
+
+.plant-card button.btn-add i {
+    font-size: 1em;
+}

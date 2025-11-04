@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/perfil.css">
+    <script src="../Lógica/autenticacao.js"></script>
+    <script type="module" src="../Lógica/operacoes_publicacoes.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
-
-
     <title>Social Plants</title>
 </head>
 <body>
@@ -23,7 +22,7 @@
                     <button type="submit"><i class="fa fa-search"></i></button>
                 </form>
             </div>
-            <a><li>Criar Post</li></a>
+            <a href="social_publicar.html"><li>Criar Post</li></a>
             <a href="social_mensagens.html"> <li> Mensagens </li> </a>
             <a><li><i class="fa-regular fa-bell"></i></li></a>
             <a href="social_perfil_pessoal.html" class="active"><li>Perfil</li></a>
@@ -47,42 +46,27 @@
         </div>
         <button>Editar Conta</button>
     </section>
-    <section class="feed"> 
+    <section class="posts_pessoais"> 
         <h2> Posts </h2>
-        <p> <button> Novo Post </button></p>
-        
+        <p> <button> Novo Post </button></p>    
         <div class="post">
             <h4> A minha planta Nova!</h4> 
             <hr>
             <p> wooooooooooooooooo plantaaaa jedgihdiahidahhahiahuhsudh adnajk aiihdiua dai da d</p>
             <p><button> Ver Post </button></p>
-
         </div>
         <div class="post"> 
             <h4> Nova Foto de Perfil!</h4> 
             <hr>
             <p> miau miau</p>
             <p><button> Ver Post </button></p>
-
         </div>
-
-            <div class="post"> 
+        <div class="post"> 
             <h4> Nova Foto de Perfil!</h4> 
             <hr>
             <p> miau miau</p>
             <p><button> Ver Post </button></p>
-
-        </div>
-        
-        
-        
-        
-        
+        </div>        
     </section>
-
-   
-
-
-
 </body>
 </html>

@@ -1,17 +1,20 @@
 export class Publicacao{
-    constructor(id, id_utilizador, titulo, conteudo, likes){
+    constructor(id, id_utilizador, titulo, conteudo){
         this.id = id;
         this.id_utilizador = id_utilizador;
         this.titulo = titulo;
         this.conteudo = conteudo;
-        this.likes = likes;
+        this.likes = 0;
+        this.dislike = 0;
     }
 
-    aumentarLike(){
-        this.likes++;
-    }
+    /* Métodos que aumenta e diminuem os likes e dislikes */
 
-    diminuiLike(){
-        this.likes--;
-    }
+    aumentarLike(){ this.likes++; }
+
+    diminuiLike(){ this.likes--; }
+
+    aumentarDislike(){ this.dislike++; }
+
+    diminuiDislike(){ this.dislike--; }
 }

@@ -58,10 +58,13 @@ function adicionarPlanta(){
     let nome = document.getElementById(NOME_PLANTA).value;
     let especie = document.getElementById(ESPECIE_PLANTA).value;
 
-    let planta = new Planta(0, nome,especie, 100,100,100,100,"foto");
 
     //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
+    let id = plantas.length > 0 ? plantas[plantas.length - 1].id + 1 : 0;
+
+    let planta = new Planta(id, nome,especie, 100,100,100,100,"foto");
+
 
     plantas.push(planta);
 
@@ -99,7 +102,7 @@ function mostrarDialogConfirmacao(){
     divBotoes.appendChild(buttonNo);
     dialog_adicionar.appendChild(divBotoes);
 
-    dialog_adicionar.show();
+    dialog_adicionar.showModal();
 }
 
 //fecha a dialog box
@@ -112,5 +115,5 @@ function negar(){
         ultimoFilho = dialog_adicionar.lastElementChild;
     }
 
-    dialog_adicionar.close()
+    dialog_adicionar.closeModal()
 }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Visual/geral.css">
+    <script type="module" src="../Lógica/operacoes_utilizadores.js"></script>
+    <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+    <title>Home</title>
+</head>
+<body>
+    <nav>
+       <ul>
+            <a href="casa.html" class="active"><li>Smart Plants</li></a>
+            <a href="social_casa.html"><li>Social Plants</li></a>
+            <a href="meu_jardim.html"><li>Meu Jardim</li></a>
+            <a href="pesquisa.html"><li><i class="fa fa-search"></i></li></a>
+            <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
+            <a><li><i class="fa-regular fa-bell"></i></li></a>
+            <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
+        </ul> 
+    </nav>
+    <section>
+        <h1>Registo</h1>
+        <form id="form_registo">
+            <label for="nome_utilizador_r">Nome: </label>
+            <input type="text" id="nome_utilizador_r" name="nome_utilizador_r" required><br>
+            <label for="email_utilizador_r">Email: </label>
+            <input type="text" id="email_utilizador_r" name="email_utilizador_r" required><br>
+            <label for="password_utilizador_r">Password: </label>
+            <input type="password" id="password_utilizador_r" name="password_utilizador_r" required><br>
+            <span id="spn_erro"></span><br>
+            <input type="submit">
+        </form>
+    </section>
+</body>
+</html>
