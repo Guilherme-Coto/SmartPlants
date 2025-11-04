@@ -75,7 +75,7 @@ h2{
     
 }
 
-input{
+#mensagem_input{
     display: flex;
     border: 1px solid #ccc;
     padding: 1vh;
