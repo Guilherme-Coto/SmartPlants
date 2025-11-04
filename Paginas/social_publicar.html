@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Visual/geral.css">
+    <link rel="stylesheet" href="../Visual/publicar.css">
+
     <script src="../Lógica/autenticacao.js"></script>
     <script type="module" src="../Lógica/operacoes_publicacoes.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
@@ -12,29 +14,33 @@
 <body>
     <!-- Navbar -->
     <nav>
-       <ul>
+        <ul>
             <a href="casa.html"><li>Smart Plants</li></a>
-            <a href="social_casa.html"><li>Social Plants</li></a>
+            <a href="social_casa.html"  ><li>Social Plants</li></a>
             <div class="search-container">
                 <form action>
                     <input type="text" placeholder="Pesquisar.." name="pesquisa">
                     <button type="submit"><i class="fa fa-search"></i></button>
                 </form>
             </div>
-            <a href="social_publicar.html"><li>Criar Post</li></a>
+            <a href="social_publicar.html" class="active"><li>Criar Post</li></a>
             <a href="social_mensagens.html"> <li> Mensagens </li> </a>
             <a><li><i class="fa-regular fa-bell"></i></li></a>
-            <a href="social_perfil_pessoal.html"><li>Perfil</a></li>
+            <a href="social_perfil_pessoal.html"><li>Perfil</li></a>
             <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
         </ul>
     </nav>
-    <section> 
+    <section class="publicacao"> 
         <form id="form_publicacao">
-            <label for="titulo_publicacao">Titulo: </label>
+            <label for="titulo_publicacao">Título: </label>
             <input type="text" id="titulo_publicacao" name="titulo_publicacao" required><br>
-            <textarea id="conteudo_publicacao" name="conteudo_publicacao" rows="5" cols="40" placeholder="Escreva o que pensa..." required></textarea><br>
-            <input type="submit">
+            <textarea id="conteudo_publicacao" name="conteudo_publicacao" placeholder="Escreva o que pensa..." required></textarea><br>
+            <button id="adicionar_imagem"> + </button>
+            <input id="submit" type="submit" value="Publicar">
         </form>
     </section>
+
+    
+
 </body>
 </html>

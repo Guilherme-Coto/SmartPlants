@@ -1,0 +1,34 @@
+.publicacao{
+    width: 90%;
+    margin: auto;
+    border: 2px solid black;
+    padding: 1%;
+
+    box-sizing: border-box;
+}
+
+#titulo_publicacao,#conteudo_publicacao{
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 1%;
+    border: 1px solid black;
+}
+
+#conteudo_publicacao{
+    resize: none;
+    min-height: 40vh;
+}
+
+#adicionar_imagem,#submit{
+    padding: 1% 1.5%;
+    border: none;
+    background-color: #8fc46e;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;  
+
+}
+
+#adicionar_imagem:hover,#submit:hover{    
+    background-color: #7eb35d;
+}

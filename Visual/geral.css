@@ -62,3 +62,33 @@ nav li .right{
 i{
     font-size: 1.4em;
 }
+
+
+
+
+/*  Botões de sim/nao dependedno, para ser sempre igual  */
+#confirmar,#cancelar{
+    color: white;
+    font-weight: bold;
+    transition:0.2s;
+    padding: 2%;
+}
+
+#confirmar{    
+    background-color: rgb(113, 198, 113);
+}
+
+#confirmar:hover{
+    background-color: rgb(75, 168, 75);
+}
+
+
+#cancelar{
+    background-color: rgb(197, 103, 103);
+}
+
+#cancelar:hover{
+    background-color: rgb(146, 51, 51);
+
+
+}
