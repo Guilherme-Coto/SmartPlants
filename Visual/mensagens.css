@@ -102,7 +102,7 @@ input{
 }
 
 
-.mensagem_propria{
+.mensagem_propria,.mensagem_outro{
     background-color: #8fc46e;
     border-radius: 30px;
 
@@ -114,35 +114,24 @@ input{
     min-width: 10%;
     max-width: 60%;
     width: fit-content;
-    padding: 3% 5%;
+    padding: 1.5% 2%;
     
     
 
-    margin-left: auto;
-    margin-right: 0;
-    margin-bottom: 1%;
+
 
 
 }
-
+.mensagem_propria{
+    background-color: #8fc46e;
+    margin-left: auto;
+    margin-right: 0;
+    margin-bottom: 1%;
+}
 
 
 .mensagem_outro{
     background-color: #ccc;
-    border-radius: 30px;
-
-    display: flex;
-    align-items:center; /* p ficar centrado verticalmente*/
-
-    text-align: left;
-    min-height: 10%; /*p n ocupar mais/menos doq o espaço de tela suposto*/
-    min-width: 10%;
-    max-width: 60%;
-    width: fit-content;
-    padding: 1% 4%;
-    
-    
-
     margin-right: auto;
     margin-left: 0;
     margin-bottom: 1%;
