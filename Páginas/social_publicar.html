@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Visual/geral.css">
     <script src="../Lógica/autenticacao.js"></script>
+    <script type="module" src="../Lógica/operacoes_publicacoes.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Username's Post</title>
 </head>
@@ -28,10 +29,10 @@
         </ul>
     </nav>
     <section> 
-        <form>
-            <label for="titulo_post">Titulo: </label>
-            <input type="text" id="titulo_post" name="titulo_post" required><br>
-            <textarea id="conteudo_post" name="conteudo_post" rows="5" cols="40" placeholder="Escreva o que pensa..." required></textarea><br>
+        <form id="form_publicacao">
+            <label for="titulo_publicacao">Titulo: </label>
+            <input type="text" id="titulo_publicacao" name="titulo_publicacao" required><br>
+            <textarea id="conteudo_publicacao" name="conteudo_publicacao" rows="5" cols="40" placeholder="Escreva o que pensa..." required></textarea><br>
             <input type="submit">
         </form>
     </section>

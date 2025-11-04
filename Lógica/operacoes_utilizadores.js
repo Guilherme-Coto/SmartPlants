@@ -45,7 +45,7 @@ function registar(){
         document.getElementById(SPAN_ERRO).textContent = "Este email já se encontra registado."
     }
     else{
-        let utilizador = new Utilizador(0, nome, email, password);
+        let utilizador = new Utilizador(utilizadores.length, nome, email, password);
     
         utilizadores.push(utilizador); //coloca o utilizador na lista
         localStorage.setItem("utilizadores", JSON.stringify(utilizadores)); //guarda na lista de utilizadores
