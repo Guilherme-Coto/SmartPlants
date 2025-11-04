@@ -1,3 +1,4 @@
+h3{ margin-left: 6%;}
 .post_wall{
     display: grid;
     width: 90%;
@@ -10,4 +11,66 @@
 .post{
     border: 1px solid black;
     margin: 2vh 0;
+    display: grid;
+    grid-template-rows: max-content max-content 1fr max-content;
+    background-color: rgb(223, 236, 224);
+
+    
 }
+
+.post p{
+    display: flex;
+    align-items: center;
+    gap:1%;
+}
+
+.like_btn,.dislike_btn,.comentarios_btn{
+    border: 1px solid black;
+    background-color: white;
+    height: 3vh;
+
+    box-sizing: border-box;
+    transition:0.2s;
+    margin-left: 1vh;
+
+
+}
+.like_btn:hover,.dislike_btn:hover,.comentarios_btn:hover{
+    background-color: rgb(223, 236, 224);
+}
+.verPost_btn{
+    border: 1px solid black;
+    background-color: white;
+    height: 3vh;
+
+    box-sizing: border-box;
+}
+
+.like_btn img,.dislike_btn img, .comentarios_btn img {
+    width: 100%; 
+    height: 100%;
+}
+
+.user{
+    background-color: rgb(223, 236, 224);
+    width: calc(100% - (2*3vh));
+    height: 5vh;
+    padding: 0 1.5vh;
+    display: flex;
+    align-items: center;
+
+}
+
+.titulo,.texto,.btns{
+    background-color: white;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+
+    padding: 1%;
+    padding:1%;
+    width: calc(100% - (2*3vh));
+}
+
+.btns{padding-bottom: 1%; margin-bottom: 1.5vh;}
