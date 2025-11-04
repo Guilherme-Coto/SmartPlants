@@ -8,7 +8,9 @@
     
 
 }
-h2{padding: 2vh;}
+h2{
+    padding: 2vh;
+}
 
 .lista_pessoas{
     border: 1px solid black;
@@ -21,7 +23,7 @@ h2{padding: 2vh;}
     border: 1px solid black;
     padding: 2vh;
     display: grid;
-    grid-template-rows: 20% 80%;
+    grid-template-rows: 15% 85%;
 }
 
 
@@ -42,6 +44,48 @@ h2{padding: 2vh;}
     object-fit: cover;
 }
 
-#mensagens_texto{
+
+
+.mensagens_texto{
     background-color: white;
+    flex: 1;
+    display:text;
+    flex-direction: column;
+    padding: 3%;
+    overflow-y: auto;
+}
+
+.mensagens_enviadas{
+    flex: 1;
+    overflow-y: auto;         
+    margin-bottom: 10px; 
+}
+
+
+.barra_texto{
+    display: flex;
+    margin-top: auto;
+    
+}
+
+input{
+    display: flex;
+    border: 1px solid #ccc;
+    padding: 1vh;
+    background-color: white;
+    width: 100%;
+}
+#enviar{
+    margin-left: 10px;
+    padding: 8px 14px;
+    border: none;
+    background-color: #8fc46e;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;  
+}
+#enviar:hover{    background-color: #7eb35d;
+}
+
+#active_user{    background-color: rgb(220, 239, 213);
 }
