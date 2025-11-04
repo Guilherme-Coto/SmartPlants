@@ -6,7 +6,7 @@
 
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/definicoes.css">
-    <link rel="stylesheet" href="../Visual/pop_up.css">
+
     <script src="../Lógica/autenticacao.js"></script>
     <script type="module" src="../Lógica/rega_auto.js"></script>
     <script type="module" src="../Lógica/operacoes_utilizadores.js"></script>
@@ -46,48 +46,57 @@
 
         </section>
         <section class="rega">
-            <h2> Rega Automática </h2>
+            <h2>Rega Automática</h2>
             <hr>
-                <input type="radio" id="rega_sim" name="rega" value="sim"/>
-                <label for="sim">Sim</label>
 
-                <input type="radio" id="rega_nao" name="rega" value="nao"/>
-                <label for="nao">Não</label>
+            <input type="radio" id="rega_sim" name="rega" value="sim"/>
+            <label for="rega_sim">Sim</label>
 
-            <p><button id="btn_nova_rega" disabled> Adicionar Nova Rega </button></p>
-        </section>
-    </div>
+            <input type="radio" id="rega_nao" name="rega" value="nao"/>
+            <label for="rega_nao">Não</label>
 
-    <div class="pop_up">
-        <h2>Nova Rega Automática</h2>
-        <form>
-            <label>Seleciona as plantas: </label>
-            <select multiple required>
-                <option>Cacto</option>
-                <option>Rosa</option>
-                <option>Lírio</option>
-            </select>
+            <p><button id="btn_nova_rega" disabled>Adicionar Nova Rega</button></p>
+            </section>
 
+            <div class="pop_up">
+            <div class="popup_caixa">
+                <form class="popup_form">
+                <h2>Nova Rega Automática</h2>
 
-            <label>Dias da semana:</label>
-            <label><input type="checkbox" value="segunda"> Segunda</label>
-            <label><input type="checkbox" value="terca"> Terça</label>
-            <label><input type="checkbox" value="quarta"> Quarta</label>
-            <label><input type="checkbox" value="quinta"> Quinta</label>
-            <label><input type="checkbox" value="sexta"> Sexta</label>
-            <label><input type="checkbox" value="sabado"> Sábado</label>
-            <label><input type="checkbox" value="domingo"> Domingo</label>
+                <section class="popup_cima">
+                    <label>Seleciona as plantas:</label>
+                    <select multiple required>
+                    <option>Cacto</option>
+                    <option>Rosa</option>
+                    <option>Lírio</option>
+                    </select>
+                </section>
 
-            <label>Hora: </label>
-            <input type="time">
+                <section class="popup_meio">
+                    <div class="dias">
+                    <label>Dias da semana:</label><br>
+                    <label><input type="checkbox" value="segunda"> Segunda</label>
+                    <label><input type="checkbox" value="terca"> Terça</label>
+                    <label><input type="checkbox" value="quarta"> Quarta</label>
+                    <label><input type="checkbox" value="quinta"> Quinta</label>
+                    <label><input type="checkbox" value="sexta"> Sexta</label>
+                    <label><input type="checkbox" value="sabado"> Sábado</label>
+                    <label><input type="checkbox" value="domingo"> Domingo</label>
+                    </div>
 
-            <button>Cancelar</button>
-            <button type="submit">Guardar</button>
-        </form>
+                    <div class="horas">
+                    <label>Hora:</label><br>
+                    <input type="time">
+                    </div>
+                </section>
 
-
-
-
+                <section class="popup_baixo">
+                    <button type="submit" class="guardar">Guardar</button>
+                    <button type="button" class="cancelar">Cancelar</button>
+                </section>
+                </form>
+            </div>
+            </div>
 
     </div>
 </body>
