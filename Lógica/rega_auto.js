@@ -1,32 +1,38 @@
-//elementos a buscar na pagina html
-const radioSim = document.getElementById('rega_sim');
-const radioNao = document.getElementById('rega_nao');
-const btnNovaRega = document.getElementById('btn_nova_rega');
+document.addEventListener('DOMContentLoaded', () => {
 
-btnNovaRega.disabled=true;
-
-radioSim.addEventListener('change', mudarTipoRega);
-radioNao.addEventListener('change', mudarTipoRega);
-
+  const radioSim = document.getElementById('rega_sim');
+  const radioNao = document.getElementById('rega_nao');
+  const btnNovaRega = document.getElementById('btn_nova_rega');
+  
+  const popup = document.querySelector('.pop_up');
+  const btnCancelar = document.querySelector('.cancelar');
 
 
 
-function abrirPopupRega(){
-}
+  btnNovaRega.disabled = true;
 
-function mudarTipoRega(){
-    if (radioSim.checked){
-        btnNovaRega.disabled=false;
+
+  radioSim.addEventListener('change', atualizarEstado);
+  radioNao.addEventListener('change', atualizarEstado);
+
+
+  btnNovaRega.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!btnNovaRega.disabled && popup) {
+      popup.classList.add('active');
     }
-    else{
-        btnNovaRega.disabled=true;
-    }
-}
+  });
 
 
-btnNovaRega.addEventListener("click", (e) => {
-    e.preventDefault(); //previne o comportamento default do botao, nao ha reload desnecessario da pagina
-    if (!btnNovaRega.disabled){
-        abrirPopupRega();
-    }
+  if (btnCancelar) {
+    btnCancelar.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (popup) popup.classList.remove('active');
+    });
+  }
+
+
+  function atualizarEstado() {
+    btnNovaRega.disabled = !radioSim.checked;
+  }
 });

@@ -21,3 +21,62 @@
     padding: 1% 3%;
 
 }
+
+
+
+.pop_up {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: beige;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+
+.pop_up.active{
+  display:flex;
+}
+
+.popup_caixa {
+  background-color: rgb(225, 236, 216);
+  width: 60%;
+  height: 70%;
+  border-radius: 1vh;
+  padding: 3%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup_form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4vh; 
+  width: 100%;
+  height: 100%;
+}
+
+.popup_meio {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  gap: 3%;
+}
+
+.popup_meio .dias,
+.popup_meio .horas {
+  border: 0.2vh solid black;
+  padding: 2%;
+  box-sizing: border-box;
+}
+
+.popup_baixo {
+  display: flex;
+  justify-content: space-between;
+}
