@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       localStorage.setItem("regas", JSON.stringify(regas));//atualiza na local storage o novo array
       
-      listaRega.innerHTML = "";//limpa a lista visivel
+      listaRega.innerHTML = "";//limpa a lista no html
 
     
       regas.forEach(r => mostrarRegasLista(r))//volta a escrever as regas nao apagadas
@@ -210,20 +210,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function editarRega(rega){
-    regaEditar=rega;
+    regaEditar=rega;//guarda a rega a ser editada
 
+    //preenche o dialogbox com as opcoes selcionadas pra esta rega 
     document.getElementById('nome_rega').value = rega.nome;
     document.getElementById('hora_rega').value = rega.hora;
-
-  
     Array.from(plantasOpcoesRega.options).forEach(opcao => {
-    opcao.selected = rega.planta.includes(opcao.value);
-    });
-
-  
+    opcao.selected = rega.planta.includes(opcao.value);});
     document.querySelectorAll('input[type="checkbox"]').forEach(chk => {
-    chk.checked = rega.dia.includes(chk.value);
-    });
+    chk.checked = rega.dia.includes(chk.value);});
 
     
     dialogRega.showModal();
@@ -233,20 +228,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function guardarRegaEditada(){
+    //guarda e atualiza os valores alterados na edicao da rega
     regaEditar.nome = document.getElementById('nome_rega').value.trim();
-    regaEditar.plant =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
+    regaEditar.planta =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
     regaEditar.dia = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(chk => chk.value);
     regaEditar.hora = document.getElementById('hora_rega').value; 
 
+    //atualiza no array das regas na local storage
     localStorage.setItem("regas", JSON.stringify(regas));
 
+    //limpa e rescreve a lista no html
     listaRega.innerHTML = "";
     regas.forEach(r => mostrarRegasLista(r));
+    
 
+  //fecha e faz reset ao dialog
     dialogRega.close();
     formRega.reset();
-    regaEditar = null;
 
+    regaEditar = null;//limpa a var  rega editar
   }
 
   function eliminarRega(rega){
