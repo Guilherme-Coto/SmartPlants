@@ -13,13 +13,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnNovaRega = document.getElementById('btn_nova_rega');
   const listaRega = document.getElementById('lista_rega');
 
-  //elementos do dialog
+  //elementos do dialog adicionar
   const dialogRega = document.getElementById('dialog_rega');
   const btnCancelar = document.getElementById('btn_cancelar_rega');
   const formRega = document.getElementById('form_rega');
   const plantasOpcoesRega = document.getElementById('plantas_opcoes_rega')
 
+
+  //elementos do dialog eliminar 
+  const dialogEliminar = document.getElementById('dialog_eliminar_rega');
+  const btnConfirmarEliminar = document.getElementById('btn_confirmar_eliminar');
+  const btnCancelarEliminar = document.getElementById('btn_cancelar_eliminar');
+
+
   let regas = [];
+  let regaEliminar = null;
 
   //
   const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
@@ -116,9 +124,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     dialogRega.close();
 
-    
-
-
   }
 
   function mostrarRegasLista(rega){
@@ -164,7 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
     regas.forEach(r => mostrarRegasLista(r));
   }
 
-  function editarRega(){
+  function editarRega(rega){
+    regaEliminar = rega;
 
   }
 
