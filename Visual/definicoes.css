@@ -23,19 +23,13 @@
 }
 
 
-#dialog_rega {
+dialog {
   border: 2px solid black;
   padding: 2em;
   background-color: rgb(243, 250, 241);
   gap: 2%;
 }
  
-#dialog_eliminar_rega{
-  border: 2px solid black;
-  padding: 2em;
-  background-color: rgb(243, 250, 241);
-  gap: 2%;
-}
 
 
 
