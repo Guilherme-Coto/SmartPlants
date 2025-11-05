@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const radioSim = document.getElementById('rega_sim');
   const radioNao = document.getElementById('rega_nao');
   const btnNovaRega = document.getElementById('btn_nova_rega');
+  const listaRega = document.getElementById('lista_rega');
 
   //elementos do dialog
   const dialogRega = document.getElementById('dialog_rega');
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnGuardar = document.getElementById('btn_guardar_rega');
   const plantasOpcoesRega = document.getElementById('plantas_opcoes_rega')
 
+  let regas = [];
 
   //
   const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
@@ -88,6 +90,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function adicionarRega(){
+    //valores recebidos pela dialogbox
+    let nomeRegaSelecionado = document.getElementById('nome_rega').value.trim();
+    let plantaSelecionadas =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
+    let diaSelecionado = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(chk => chk.value);
+    let horaSelecionada = document.getElementById('hora_rega').value; 
+
+
+    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada);
+
+    regas.push(rega);
+
+    localStorage.setItem("regas", JSON.stringify(regas));
+
+    const rega_html = document.createElement("??");
+
+    listaRega.appendChild(rega_html);
+
+    
+
 
   }
 

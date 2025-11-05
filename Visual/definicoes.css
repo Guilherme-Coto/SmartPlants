@@ -28,21 +28,10 @@ dialog {
   border-radius: 10px;
   padding: 2em;
   background-color: rgb(225, 236, 216);
+  gap: 2%;
 }
 
-#lista_regas {
-  margin-top: 2em;
-}
 
-.rega_item {
-  border: 1px solid black;
-  padding: 1em;
-  margin-bottom: 1em;
-}
-
-.rega_item button {
-  margin-right: 0.5em;
-}
 
 
 
