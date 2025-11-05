@@ -30,8 +30,15 @@ dialog {
   gap: 2%;
 }
  
-
-
+button{  
+  background-color: white;
+  border: 1px solid black;
+  margin: 0.2vh;
+  transition: 0.2s;}
+button:hover{
+  background-color: rgb(225, 238, 217);
+  box-shadow: 0 0.2vh 0.2vh 0 rgb(188, 190, 188);
+}
 
 #lista_rega{
   display: grid;
@@ -40,6 +47,7 @@ dialog {
   width: 100%;
   overflow-y: scroll;
 }
+
 
 .rega-item {
   border: 2px solid black;

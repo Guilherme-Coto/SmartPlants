@@ -8,14 +8,29 @@
 #lista_plantas button{
     width: 70%;
     height: 100%;
-    border: 2px solid black;
     text-align: center;
-    font-size: 1.5em;
-    margin-left: 2vh;
-}
 
+    margin-left: 2vh;
+    background-color: white;
+    border: 1px solid black;
+    margin: 0.2vh;
+    transition: 0.2s;}
+/*
+#lista_plantas.btn_planta{    
+    width: 70%;
+    text-align: center;
+    font-size: 2vh;
+    background-color: rgb(136, 99, 99);
+    border: 1px solid black;
+    margin: 0.8vh 2vh;
+    margin-top: 2vh;
+    transition: 0.2s;
+    }
+
+*/
 #lista_plantas button:hover{
-    background-color: rgb(125, 125, 125);
+  background-color: rgb(225, 238, 217);
+  box-shadow: 0 0.2vh 0.2vh 0 rgb(188, 190, 188);
 }
 
 /* Estilo das plantas da página do jardim */
@@ -54,4 +69,46 @@
 
 .botoes_dialog{
     text-align: center;
+}
+
+
+#dialog_editar{
+    text-align: center;
+    width: 30%;
+}
+#dialog_editar form{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5vh;
+}
+
+/*  Botões de sim/nao dependedno, para ser sempre igual  */
+#lista_plantas #btnEditarPlanta,#lista_plantas #btnCancelarEditar{
+  
+    width: 40%;
+    font-weight: bold;
+    transition:0.2s;
+    padding: 2%;
+}
+
+#lista_plantas #btnEditarPlanta{    
+    margin: 2vh 1vh ;
+    color: rgb(59, 85, 29);
+    background-color: rgb(192, 218, 177);
+}
+
+#lista_plantas #btnEditarPlanta:hover{
+    background-color: rgb(169, 192, 153);
+}
+
+
+#lista_plantas #btnCancelarEditar{
+    color: rgb(59, 21, 21);
+    background-color: rgb(228, 174, 174);
+}
+
+#lista_plantas #btnCancelarEditar:hover{
+    background-color: rgb(228, 151, 151);
+
+
 }

@@ -36,12 +36,14 @@ function carregaPlantas(){
 
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent="Eliminar";
+        btnEliminar.classList.add("btn_planta");
         btnEliminar.addEventListener("click", function() {
             mostrarDialogParaEliminar(i);
         });
 
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
+        btnEditar.classList.add("btn_planta");
         btnEditar.addEventListener("click", function() {
             mostrarDialogParaEditar(i);
         });
@@ -106,6 +108,10 @@ function mostrarDialogParaEliminar(id){
 
     dialog_eliminar.showModal();
 }
+
+
+
+
 
 //Função que mostra uma dialog de form para editar a planta
 function mostrarDialogParaEditar(id){
