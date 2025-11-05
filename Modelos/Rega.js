@@ -1,6 +1,6 @@
 export class Rega{
-    constructor(id, planta, dia, hora){
-        this.id = id;
+    constructor(nome, planta, dia, hora){
+        this.nome = nome;
         this.planta = planta;
         this.dia = dia;
         this.hora = hora;
