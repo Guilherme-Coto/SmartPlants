@@ -1,11 +1,18 @@
+body{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
 .mensagens{
     background-color: rgb(243, 250, 241);
     width: 90%;
-    height: 80vh;
+
     margin: auto;
     padding: 1vh;
     display: grid;
     grid-template-columns: 30% 70%;
+    
 
     
 
@@ -19,13 +26,17 @@ h2{
 .lista_pessoas{
     border: 1px solid black;
     overflow-y: scroll;
+    max-height: 84vh;
+  
 }
 
 .caixa_mensagens{
     border: 1px solid black;
     padding: 2vh;
+    max-height: 80vh;
+    
     display: grid;
-    grid-template-rows: 15% 85%;
+    grid-template-rows: max-content 1fr;
 }
 
 
@@ -53,25 +64,26 @@ h2{
     display:flex;
     flex-direction: column;
     padding: 3%;
-    overflow-y: auto;
+    overflow-y: scroll;         
+
     position: relative;
 }
 
 .mensagens_enviadas{
     flex: 1;
-    overflow-y: auto;         
+    overflow-y: scroll;         
     margin-bottom: 10px; 
-
+    padding-bottom: 10%;
+    
     display: flex;
     flex-direction: column;
-    padding-bottom: 10%;
+    
 }
 
 
 .barra_texto{
     display: flex;
-    position: absolute;
-    bottom: 5%;
+    
     z-index:10;
     width:90%;
     
@@ -112,9 +124,9 @@ h2{
     align-items:center; /* p ficar centrado verticalmente*/
 
     text-align: left;
-    min-height: 10%; /*p n ocupar mais/menos doq o espaço de tela suposto*/
-    min-width: 10%;
-    max-width: 60%;
+    min-height: 4vh; /*p n ocupar mais/menos doq o espaço de tela suposto*/
+    min-width: 4vh;
+    max-width: 80vh;
     width: fit-content;
     padding: 1.5% 2%;
     
