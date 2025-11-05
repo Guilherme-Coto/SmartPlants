@@ -48,6 +48,18 @@ button:hover{
   overflow-y: scroll;
 }
 
+#dialog_rega{
+  padding: 4vh;
+  width: 40%;
+  text-align: center;
+}
+#form_rega{
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+}
+
+
 
 .rega-item {
   border: 2px solid black;
@@ -72,4 +84,53 @@ button:hover{
 }
 .btn_rega:hover{
   background-color: rgb(225, 238, 217);
+}
+
+
+#dialog_eliminar_rega{
+  text-align: center;
+  width: 20%;
+}
+#dialog_eliminar_rega menu{
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.5vh;
+  list-style: none;
+}
+
+/*  Botões de sim/nao dependedno, para ser sempre igual  */
+#btn_confirmar_eliminar,#btn_cancelar_eliminar{
+  width: 40%;
+  font-weight: bold;
+  transition:0.2s;
+  padding: 2%;
+}
+
+#btn_guardar_rega, #btn_cancelar_rega{
+  font-weight: bold;
+  transition:0.2s;
+  padding: 2%;
+}
+
+#btn_confirmar_eliminar, #btn_guardar_rega{    
+  margin: 2vh 1vh ;
+  color: rgb(59, 85, 29);
+  background-color: rgb(192, 218, 177);
+}
+
+#btn_confirmar_eliminar:hover, #btn_guardar_rega:hover{
+  background-color: rgb(169, 192, 153);
+}
+
+
+#btn_cancelar_eliminar, #btn_cancelar_rega{
+  color: rgb(59, 21, 21);
+  background-color: rgb(228, 174, 174);
+}
+
+#btn_cancelar_eliminar:hover, #btn_cancelar_rega:hover{
+  background-color: rgb(228, 151, 151);
+
+
 }
