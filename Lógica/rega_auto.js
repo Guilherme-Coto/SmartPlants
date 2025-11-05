@@ -61,13 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
   );
 
-   //event listeners para o botao cancelar
+   //event listeners para o botao cancelar adicionar rega
   btnCancelar.addEventListener('click', (e) => {
       e.preventDefault();
       dialogRega.close();
   });
 
-
+  //event listeners para o botao guardar/submit
   formRega.addEventListener('submit', (e) => {
     e.preventDefault(); // evita reload, mas mantém validação automática
     const diasSelecionados = document.querySelectorAll('input[type="checkbox"]:checked');
@@ -77,6 +77,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     adicionarRega();
   });
+
+  //event listeners para o botao sim eliminar rega
+  btnConfirmarEliminar.addEventListener("click", () =>{
+    if (regaEliminar){
+      regas = regas.filter(r => r.id !== regaEliminar.id); //rescrever o array regas, apenas com as regas que nao tem o id da rega a eliminar
+      localStorage.setItem("regas", JSON.stringify(regas));
+
+    // limpa a lista visível
+    listaRega.innerHTML = "";
+
+    // redesenha a lista atualizada
+    regas.forEach(r => mostrarRegasLista(r))
+    }
+
+    dialogEliminar.close();
+    regaParaEliminar = null;
+
+  });
+
+
+
+
+  //event listeners para o botao nao eliminar rega
+  btnCancelarEliminar.addEventListener("click", ()=>{
+    dialogEliminar.close()
+    regaEliminar=null;
+  });
+
+
+
 
   function carregarPlantasRega(){
 
@@ -168,11 +198,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function editarRega(rega){
-    regaEliminar = rega;
 
   }
 
-  function eliminarRega(){
+  function eliminarRega(rega){
+    regaEliminar = rega;
+    dialogEliminar.showModal();
 
   }
 
