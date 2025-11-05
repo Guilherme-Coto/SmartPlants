@@ -9,11 +9,19 @@ const POSTS_PESSOAIS = "posts_pessoais";
 const NOME_PERFIL = "nome_perfil";
 const IMG_PERFIL = "imagemPerfil";
 const NUMERO_POSTS = "numero_posts";
+const BTN_EDITAR_CONTA = "btn_editar_conta";
+const DIALOG_EDITAR_CONTA = "dialog_editar_conta";
+const FORM_EDITAR_CONTA = "form_editar_conta";
+const TXT_EDITAR = "nome_utilizador";
+const DIV_IMAGENS = "imagens_editar";
 
+let imagemSelecionada;
 
 document.addEventListener("DOMContentLoaded", function(){
     carregaPublicacoesFeed();
     carregaPerfilUtilizador();
+    document.getElementById(BTN_EDITAR_CONTA).addEventListener("click", abrirDialogEditar)
+    document.getElementById(FORM_EDITAR_CONTA).addEventListener("submit", editarConta);
 });
 
 //Função que carrega as publicações no feed pessoal
@@ -45,7 +53,7 @@ function carregaPublicacoesFeed(){
     }
 }
 
-
+//Função responsável por carregar o perfil do utilizador
 function carregaPerfilUtilizador(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
     
@@ -55,4 +63,45 @@ function carregaPerfilUtilizador(){
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
     document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes_pessoais.length;
+}
+
+//Função responsável por abrir a dialog de editar o perfil
+function abrirDialogEditar(){
+    const dialog = document.getElementById(DIALOG_EDITAR_CONTA);
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //vai buscar o utilizador atual
+
+    document.getElementById(TXT_EDITAR).value = user_atual.nome;
+
+    const imagens = document.getElementById(DIV_IMAGENS).querySelectorAll("img"); //vai buscar as imagens todas
+    
+    for(let i = 0;i < imagens.length; i++){
+        imagens[i].addEventListener("click", function(){
+            imagens.forEach(i => i.classList.remove("selecionada")); //remove a imagem selecionada anterior
+            imagens[i].classList.add("selecionada"); //seleciona a nova imagem
+            imagemSelecionada = imagens[i].id; //guarda o id da imagem
+        });
+
+
+        if (imagens[i].id == user_atual.foto){
+            imagens[i].click(); //seleciona a antiga 
+        }
+    }
+
+    dialog.showModal();
+}
+
+function editarConta(){
+    let dialog = document.getElementById(DIALOG_EDITAR_CONTA);
+
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar a lista de utilizadores ao localhost
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //vai buscar o utilizador atual
+
+    let index = utilizadores.findIndex(u => u.id == user_atual.id);
+    utilizadores[index].nome = document.getElementById(TXT_EDITAR).value;
+    utilizadores[index].foto = imagemSelecionada;
+    
+    localStorage.setItem("utilizadores", JSON.stringify(utilizadores)); //guarda na lista de utilizadores
+    localStorage.setItem("user_atual", JSON.stringify(utilizadores[index])); //define o utilizador com sessão iniciada
+    
+    dialog.close();
 }

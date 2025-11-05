@@ -113,3 +113,25 @@ i{
 
 
 }
+
+/*Estilos referentes à seleção de imagens*/
+
+.imagens-opcoes {
+    display: flex;
+    gap: 10px;
+}
+
+.imagens-opcoes img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.imagens-opcoes img.selecionada {
+    border-color: #4CAF50; 
+    transform: scale(1.05);
+}

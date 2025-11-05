@@ -40,11 +40,23 @@
                 <p id="numero_posts">Posts: 3</p> 
             </div>
             <div class="p2"> <p id="bio">bio</p> </div>
-        
             <div class="p3">  <p>//////////////////---  Nível 3</p> </div>
-           
         </div>
-        <button>Editar Conta</button>
+        <button id="btn_editar_conta">Editar Conta</button>
+        <dialog id="dialog_editar_conta">
+            <form id="form_editar_conta">
+                <label for="nome_utilizador">Nome: </label>
+                <input type="text" id="nome_utilizador" name="nome_utilizador_r" required><br>
+                <div class="imagens-opcoes" id="imagens_editar">
+                    <img id="imagemPerfil1" src="../Imagens/ImagemPerfil/imagemPerfil1.jpg" alt="Imagem 1">
+                    <img id="imagemPerfil2" src="../Imagens/ImagemPerfil/imagemPerfil2.jpg" alt="Imagem 2">
+                    <img id="imagemPerfil3" src="../Imagens/ImagemPerfil/imagemPerfil3.jpg" alt="Imagem 3">
+                    <img id="imagemPerfil4" src="../Imagens/ImagemPerfil/imagemPerfil4.jpg" alt="Imagem 4">
+                    <img id="imagemPerfil5" src="../Imagens/ImagemPerfil/imagemPerfil5.jpg" alt="Imagem 5">
+                </div>
+                <input type="submit">
+            </form>
+        </dialog>
     </section>
     <section id="posts_pessoais"> 
         <h2> Posts </h2>
