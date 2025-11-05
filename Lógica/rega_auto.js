@@ -27,7 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   let regas = []; //array de todas as regas
-  let regaEliminar = null; //var temporaria da rega a ser eliminada
+  let regaEliminar = null; //var da rega a ser eliminada
+  let regaEditar = null; //var da rega a ser editada
 
   
   const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
@@ -57,6 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
   //event listeners para o botao nova rega
   btnNovaRega.addEventListener('click', (e) => {
       e.preventDefault();//previne o comportamento default do botao, pra nao haver reload da pagina
+      regaEditar = null;//garante que nao ta a editar uma rega
+      formRega.reset();//faz reset das opcoes, para ter a certeza que esta limpo
       dialogRega.showModal();
       }
   );
@@ -65,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnCancelar.addEventListener('click', (e) => {
       e.preventDefault();
       dialogRega.close();//fecha sem guardar rega
+      regaEditar = null;
   });
 
   //event listeners para o botao guardar/submit
@@ -75,7 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
       alert("Erro, selecione pelo menos um dia da semana para a rega");
       return;
     }
+    if (regaEditar){//se houver rega a editar 
+      guardarRegaEditada();
+    }
+    else{
     adicionarRega();//chama funcao prar adicionar nova rega caso nao haja um problema com a validacao
+    }
   });
 
   //event listeners para o botao sim eliminar rega
@@ -92,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     dialogEliminar.close();
-    regaParaEliminar = null;
+    regaEliminar = null;
 
   });
 
@@ -174,9 +183,11 @@ document.addEventListener('DOMContentLoaded', () => {
     divBotoes.appendChild(btnEditar);
 
     btnEditar.classList.add("btn_rega");
-    btnEditar.addEventListener("click", () => {
-      console.log("Editar rega:", rega.nome);
+    btnEditar.addEventListener("click", () => { 
+      editarRega(rega);
     });
+
+    //os event listeners sao aqui pq foram criados dentro da funcao
 
     const btnEliminar = document.createElement("button");
     btnEliminar.textContent = "Eliminar";
@@ -199,6 +210,42 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function editarRega(rega){
+    regaEditar=rega;
+
+    document.getElementById('nome_rega').value = rega.nome;
+    document.getElementById('hora_rega').value = rega.hora;
+
+  
+    Array.from(plantasOpcoesRega.options).forEach(opcao => {
+    opcao.selected = rega.planta.includes(opcao.value);
+    });
+
+  
+    document.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+    chk.checked = rega.dia.includes(chk.value);
+    });
+
+    
+    dialogRega.showModal();
+
+
+  }
+
+
+  function guardarRegaEditada(){
+    regaEditar.nome = document.getElementById('nome_rega').value.trim();
+    regaEditar.plant =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
+    regaEditar.dia = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(chk => chk.value);
+    regaEditar.hora = document.getElementById('hora_rega').value; 
+
+    localStorage.setItem("regas", JSON.stringify(regas));
+
+    listaRega.innerHTML = "";
+    regas.forEach(r => mostrarRegasLista(r));
+
+    dialogRega.close();
+    formRega.reset();
+    regaEditar = null;
 
   }
 
