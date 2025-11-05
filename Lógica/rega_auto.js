@@ -134,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnEditar = document.createElement("button");
     btnEditar.textContent = "Editar";
+    btnEditar.classList.add("btn_rega");
     btnEditar.addEventListener("click", () => {
       console.log("Editar rega:", rega.nome);
     });
@@ -141,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const btnEliminar = document.createElement("button");
     btnEliminar.textContent = "Eliminar";
+    btnEliminar.classList.add("btn_rega");
     btnEliminar.addEventListener("click", () => {
       eliminarRega(rega)
     });
