@@ -10,9 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const radioNao = document.getElementById('rega_nao');
   const btnNovaRega = document.getElementById('btn_nova_rega');
 
-  //elementos do popup
-  const popup = document.querySelector('.pop_up');
-  const btnCancelar = document.querySelector('.cancelar');
+  //elementos do dialog
+  const dialogRega = document.querySelector('#dialog_rega');
+  const btnCancelar = document.querySelector('#btn_cancelar_rega');
+
 
 
   //o botao da nova rega comeca disabled
@@ -31,19 +32,14 @@ document.addEventListener('DOMContentLoaded', () => {
   //event listeners para o botao nova rega
   btnNovaRega.addEventListener('click', (e) => {
       e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
-      if (!btnNovaRega.disabled && popup) { //se for true, torna o popup visivel
-        popup.classList.add('active');
+      dialogRega.showModal();
       }
-  });
+  );
 
    //event listeners para o botao cancelar, no popup
   btnCancelar.addEventListener('click', (e) => {
         e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
-        if (popup) popup.classList.remove('active'); //se for true, o popup deixa de ser visivel
+        dialogRega.close();
   });
 
-})
-
-  
-
-
+});

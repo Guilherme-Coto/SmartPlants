@@ -23,55 +23,27 @@
 }
 
 
-.pop_up {
-  display: none;
-  position: fixed;
-  inset: 0; 
-  background-color: white;
-  justify-content: center;
-  align-items: center;
-  z-index: 20;
-}
-
-.pop_up.active {
-  display: flex;
-}
-
-.popup_caixa {
+dialog {
+  border: 2px solid black;
+  border-radius: 10px;
+  padding: 2em;
   background-color: rgb(225, 236, 216);
-  width: 60%;
-  height: 45%;
-  padding: 3%;
-  display: flex;
-  align-items: center;
 }
 
-.popup_form {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 4vh;
-  width: 100%;
-  height: 100%;
+#lista_regas {
+  margin-top: 2em;
 }
 
-.popup_meio {
-  display: grid;
-  grid-template-columns: 65% 35%;
-  gap: 2%;
-
+.rega_item {
+  border: 1px solid black;
+  padding: 1em;
+  margin-bottom: 1em;
 }
 
-.popup_cima, .popup_meio .dias,
-.popup_meio .horas {
-  border: 0.3vh solid black;
-  padding: 2%;
+.rega_item button {
+  margin-right: 0.5em;
 }
 
-.popup_baixo {
-  display: flex;
-  justify-content: space-between;
-}
 
 
 
