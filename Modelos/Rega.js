@@ -1,7 +1,7 @@
 export class Rega{
     constructor(nome, planta, dia, hora){
         const contadorAtual = parseInt(localStorage.getItem("contador_regas") || "0") + 1;
-        localStorage.setItem("contador_regas", contadorAtual);
+        localStorage.setItem("contador_regas", contadorAtual); //contador para cada rega ter um id diferente
         this.id = contadorAtual;
         this.nome = nome;
         this.planta = planta;
