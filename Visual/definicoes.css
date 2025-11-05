@@ -25,16 +25,10 @@
 
 dialog {
   border: 2px solid black;
-  border-radius: 10px;
   padding: 2em;
-  background-color: rgb(225, 236, 216);
+  background-color: rgb(243, 250, 241);
   gap: 2%;
 }
-
-
-
-
-
 
 
 
@@ -45,3 +39,15 @@ dialog {
     width: 100%;
 }
 
+.rega-item {
+  border: 2px solid black;
+  background-color: rgb(243, 250, 241);
+  padding: 3%;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+.grupo_botoes {
+  justify-content: space-evenly;
+  margin-top: 10px;
+}
