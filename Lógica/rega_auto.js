@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mostrarRegasLista(rega);
 
-    document.getElementById('form_rega').reset();
+    formRega.reset();
 
     dialogRega.close();
 
@@ -132,17 +132,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const divBotoes = document.createElement("div");
     divBotoes.classList.add("grupo_botoes");
 
-    /*const btnEditar = document.createElement("button");
+    const btnEditar = document.createElement("button");
     btnEditar.textContent = "Editar";
-    btnEditar.addEventListener("click", () => );
+    btnEditar.addEventListener("click", () => {
+      console.log("Editar rega:", rega.nome);
+    });
 
 
     const btnEliminar = document.createElement("button");
     btnEliminar.textContent = "Eliminar";
-    btnEliminar.addEventListener("click", () => );
+    btnEliminar.addEventListener("click", () => {
+      eliminarRega(rega)
+    });
 
     divBotoes.appendChild(btnEditar);
-    divBotoes.appendChild(btnEliminar);*/
+    divBotoes.appendChild(btnEliminar);
 
     regaDiv.appendChild(nomeSpan);
     regaDiv.appendChild(divBotoes);
