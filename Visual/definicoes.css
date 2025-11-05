@@ -34,10 +34,11 @@ dialog {
 
 
 #lista_rega{
-    display: grid;
-    grid-template-columns: 33% 33% 33%;
-    row-gap: 15%;
-    width: 100%;
+  display: grid;
+  grid-template-columns: 33% 33% 33%;
+  row-gap: 15%;
+  width: 100%;
+  overflow-y: scroll;
 }
 
 .rega-item {
@@ -52,5 +53,6 @@ dialog {
 }
 .grupo_botoes {
   justify-content: space-evenly;
+
   margin-top: 10px;
 }
