@@ -26,10 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnCancelarEliminar = document.getElementById('btn_cancelar_eliminar');
 
 
-  let regas = [];
-  let regaEliminar = null;
+  let regas = []; //array de todas as regas
+  let regaEliminar = null; //var temporaria da rega a ser eliminada
 
-  //
+  
   const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
   if (estadoGuardado === "sim") {
     radioSim.checked = true;
@@ -64,31 +64,31 @@ document.addEventListener('DOMContentLoaded', () => {
    //event listeners para o botao cancelar adicionar rega
   btnCancelar.addEventListener('click', (e) => {
       e.preventDefault();
-      dialogRega.close();
+      dialogRega.close();//fecha sem guardar rega
   });
 
   //event listeners para o botao guardar/submit
   formRega.addEventListener('submit', (e) => {
-    e.preventDefault(); // evita reload, mas mantém validação automática
+    e.preventDefault(); // evita reload, mas mantem validação automática
     const diasSelecionados = document.querySelectorAll('input[type="checkbox"]:checked');
     if (diasSelecionados.length === 0) {
       alert("Erro, selecione pelo menos um dia da semana para a rega");
       return;
     }
-    adicionarRega();
+    adicionarRega();//chama funcao prar adicionar nova rega caso nao haja um problema com a validacao
   });
 
   //event listeners para o botao sim eliminar rega
   btnConfirmarEliminar.addEventListener("click", () =>{
     if (regaEliminar){
       regas = regas.filter(r => r.id !== regaEliminar.id); //rescrever o array regas, apenas com as regas que nao tem o id da rega a eliminar
-      localStorage.setItem("regas", JSON.stringify(regas));
+      
+      localStorage.setItem("regas", JSON.stringify(regas));//atualiza na local storage o novo array
+      
+      listaRega.innerHTML = "";//limpa a lista visivel
 
-    // limpa a lista visível
-    listaRega.innerHTML = "";
-
-    // redesenha a lista atualizada
-    regas.forEach(r => mostrarRegasLista(r))
+    
+      regas.forEach(r => mostrarRegasLista(r))//volta a escrever as regas nao apagadas
     }
 
     dialogEliminar.close();
@@ -122,10 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }else{
       plantasRega.forEach(planta => {
-        const opcao2=document.createElement("option");
-        opcao2.value = planta.nome;
-        opcao2.textContent = planta.nome;
-        plantasOpcoesRega.appendChild(opcao2);
+        const opcao2=document.createElement("option");//cria uma opcao para cada planta
+        opcao2.value = planta.nome; //pega no valor
+        opcao2.textContent = planta.nome;//escreve o nome da planta na opcao
+        plantasOpcoesRega.appendChild(opcao2);//adiciona a option ao html
         
       });
     }
@@ -141,18 +141,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let horaSelecionada = document.getElementById('hora_rega').value; 
 
 
-    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada);
+    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada);//cria um objeto novo rega
 
-    regas.push(rega);
+    regas.push(rega); //coloca a nova rega no array regas
 
-    localStorage.setItem("regas", JSON.stringify(regas));
+    localStorage.setItem("regas", JSON.stringify(regas)); //coloca na local storage
 
+    mostrarRegasLista(rega); //chama funcao mostrarRegasLista
 
-    mostrarRegasLista(rega);
+    formRega.reset();//reset as opcoes do formulario
 
-    formRega.reset();
-
-    dialogRega.close();
+    dialogRega.close(); //fecha o dialogbox
 
   }
 
@@ -160,43 +159,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const regaDiv = document.createElement("div");
     regaDiv.classList.add("rega-item");
+    listaRega.appendChild(regaDiv);
 
     const nomeSpan = document.createElement("span");
     nomeSpan.textContent = rega.nome;
+    regaDiv.appendChild(nomeSpan);
 
     const divBotoes = document.createElement("div");
     divBotoes.classList.add("grupo_botoes");
+    regaDiv.appendChild(divBotoes);
 
     const btnEditar = document.createElement("button");
     btnEditar.textContent = "Editar";
+    divBotoes.appendChild(btnEditar);
+
     btnEditar.classList.add("btn_rega");
     btnEditar.addEventListener("click", () => {
       console.log("Editar rega:", rega.nome);
     });
 
-
     const btnEliminar = document.createElement("button");
     btnEliminar.textContent = "Eliminar";
+    divBotoes.appendChild(btnEliminar);
+
     btnEliminar.classList.add("btn_rega");
     btnEliminar.addEventListener("click", () => {
       eliminarRega(rega)
     });
 
-    divBotoes.appendChild(btnEditar);
-    divBotoes.appendChild(btnEliminar);
 
-    regaDiv.appendChild(nomeSpan);
-    regaDiv.appendChild(divBotoes);
-
-    listaRega.appendChild(regaDiv);
 
   }
 
 
   function carregarRegas(){
     const regasGuardadas = JSON.parse(localStorage.getItem("regas")) || [];
-    regas = regasGuardadas;
-    regas.forEach(r => mostrarRegasLista(r));
+    regas = regasGuardadas; //guarda no array local
+    regas.forEach(r => mostrarRegasLista(r));//mostra no html todas as regas guardadas
   }
 
   function editarRega(rega){
