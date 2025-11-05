@@ -5,23 +5,38 @@ import { Rega } from "../Modelos/Rega.js";
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  
+
   //elementos das definicoes
   const radioSim = document.getElementById('rega_sim');
   const radioNao = document.getElementById('rega_nao');
   const btnNovaRega = document.getElementById('btn_nova_rega');
 
   //elementos do dialog
-  const dialogRega = document.querySelector('#dialog_rega');
-  const btnCancelar = document.querySelector('#btn_cancelar_rega');
+  const dialogRega = document.getElementById('dialog_rega');
+  const btnCancelar = document.getElementById('btn_cancelar_rega');
+  const btnGuardar = document.getElementById('btn_guardar_rega');
+  const plantasOpcoesRega = document.getElementById('plantas_opcoes_rega')
 
 
+  //
+  const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
+  if (estadoGuardado === "sim") {
+    radioSim.checked = true;
+    btnNovaRega.disabled = false;
+  } else if (estadoGuardado === "nao") {
+    radioNao.checked = true;
+    btnNovaRega.disabled = true;
+  } else {
+    // nenhum estado guardado, null entao o botao fica disabled
+    btnNovaRega.disabled = true;
+  }
 
-  //o botao da nova rega comeca disabled
-  btnNovaRega.disabled = true;
 
-  //funcao que muda o estado do botao, se sim nao tiver checked o botao fica disabled
   function atualizarEstado() {
-      btnNovaRega.disabled = !radioSim.checked;
+      const estado = radioSim.checked ? "sim" : "nao";
+      localStorage.setItem("rega_automatica", estado);
+      btnNovaRega.disabled = !radioSim.checked;  // muda o estado do botao, se sim nao tiver checked o botao fica disabled
   }
 
   //event listeners para os botoes sim e nao
@@ -41,5 +56,50 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
         dialogRega.close();
   });
+
+  btnGuardar.addEventListener('click', (e)=> {
+    e.preventDefault();
+    adicionarRega();
+  });
+
+  function carregarPlantasRega(){
+
+    plantasOpcoesRega.innerHTML=""; //limpa as opcoes antigas pra rescrever novas caso haja alguma alteracao nas plantas
+
+    const plantasRega = JSON.parse(localStorage.getItem("plantas")) || []; //vai buscar as plantas a local storage, caso ainda nao tenha plantas cria um array vazio
+
+    if (plantasRega.length === 0){ //se nao houver nenhuma planta ainda
+      const opcao = document.createElement("option");
+      opcao.textContent = "Nenhuma planta adicionada, tens que adicionar uma planta para criares uma rega automática" //cria uma opcao com este aviso
+      opcao.disabled = true;//opcao eh disabled pq nao eh uma planta
+      plantasOpcoesRega.appendChild(opcao);//adiciona a option ao html
+      return;
+    }else{
+      plantasRega.forEach(planta => {
+        const opcao2=document.createElement("option");
+        opcao2.value = planta.nome;
+        opcao2.textContent = planta.nome;
+        plantasOpcoesRega.appendChild(opcao2);
+        
+      });
+    }
+
+  }
+
+
+  function adicionarRega(){
+
+  }
+
+  function editarRega(){
+
+  }
+
+  function eliminarRega(){
+
+  }
+
+  carregarPlantasRega();
+
 
 });
