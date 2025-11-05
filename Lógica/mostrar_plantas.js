@@ -86,17 +86,17 @@ function mostrarDialogParaEliminar(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
 
     let spanMensagem = document.createElement("span");
-    spanMensagem.textContent = "Deseja eliminar a planta " + plantas[id].nome + "?"; 
+    spanMensagem.textContent = "Tem a certeza que quer eliminar " + plantas[id].nome + "?"; 
 
     const divBotoes = document.createElement("div");
     const btnConfirmar = document.createElement("button");
     btnConfirmar.addEventListener("click", function(){
         removerPlanta(id);
     });
-    btnConfirmar.textContent = "Eliminar";
+    btnConfirmar.textContent = "Sim";
     const btnNegar = document.createElement("button");
     btnNegar.addEventListener("click", fecharDialogEliminar);
-    btnNegar.textContent = "Cancelar";
+    btnNegar.textContent = "Não";
 
     divBotoes.appendChild(btnConfirmar);
     divBotoes.appendChild(btnNegar);
