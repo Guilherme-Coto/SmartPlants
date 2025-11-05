@@ -87,6 +87,23 @@ button:hover{
 }
 
 
+#nome_rega{
+  width: 50%;
+  min-height: 2vh;
+  display: block;
+  padding: 1vh;
+  margin: 0 auto;
+}
+#plantas_opcoes_rega{
+  width: 30%;
+  min-height: 5vh; 
+  padding: 1vh;
+  
+  background-color: rgb(255, 255, 255);
+  font-size: 1em;
+  font-family: inherit;
+}
+
 #dialog_eliminar_rega{
   text-align: center;
   width: 20%;
