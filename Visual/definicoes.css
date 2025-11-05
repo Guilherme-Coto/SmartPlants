@@ -36,7 +36,7 @@ dialog {
 #lista_rega{
   display: grid;
   grid-template-columns: 33% 33% 33%;
-  row-gap: 15%;
+  
   width: 100%;
   overflow-y: scroll;
 }
@@ -49,10 +49,19 @@ dialog {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  margin: 0.5vh;
+  margin: 1.5vh;
 }
 .grupo_botoes {
   justify-content: space-evenly;
+  margin-top: 0.5vh;
+}
 
-  margin-top: 10px;
+.btn_rega{
+  background-color: white;
+  border: 1px solid black;
+  margin: 0.2vh;
+  transition: 0.2s;
+}
+.btn_rega:hover{
+  background-color: rgb(225, 238, 217);
 }
