@@ -1,3 +1,8 @@
+"use strict";
+
+import { Rega } from "../Modelos/Rega.js";
+
+
 document.addEventListener('DOMContentLoaded', () => {
 
   //elementos das definicoes
