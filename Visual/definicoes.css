@@ -25,34 +25,34 @@
 
 dialog {
   border: 2px solid black;
-  border-radius: 10px;
   padding: 2em;
-  background-color: rgb(225, 236, 216);
-}
-
-#lista_regas {
-  margin-top: 2em;
-}
-
-.rega_item {
-  border: 1px solid black;
-  padding: 1em;
-  margin-bottom: 1em;
-}
-
-.rega_item button {
-  margin-right: 0.5em;
+  background-color: rgb(243, 250, 241);
+  gap: 2%;
 }
 
 
 
-
-
-
-#lista_rega{
-    display: grid;
-    grid-template-columns: 25% 25% 25% 25%;
-    row-gap: 15%;
-    width: 100%;
+#lista_rega {
+  display: flex;          
+  flex-wrap: wrap;       
+  gap: 1%;                
+  margin-top: 1%;
+  width: 100%;
 }
 
+.rega-item {
+  flex: 1 1 22%;          
+  border: 2px solid black;
+  background-color: rgb(243, 250, 241);
+  padding: 2%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.grupo_botoes {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 5%;
+}

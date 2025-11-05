@@ -11,13 +11,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const radioSim = document.getElementById('rega_sim');
   const radioNao = document.getElementById('rega_nao');
   const btnNovaRega = document.getElementById('btn_nova_rega');
+  const listaRega = document.getElementById('lista_rega');
 
   //elementos do dialog
   const dialogRega = document.getElementById('dialog_rega');
   const btnCancelar = document.getElementById('btn_cancelar_rega');
-  const btnGuardar = document.getElementById('btn_guardar_rega');
+  const formRega = document.getElementById('form_rega');
   const plantasOpcoesRega = document.getElementById('plantas_opcoes_rega')
 
+  let regas = [];
 
   //
   const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
@@ -46,19 +48,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   //event listeners para o botao nova rega
   btnNovaRega.addEventListener('click', (e) => {
-      e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
+      e.preventDefault();//previne o comportamento default do botao, pra nao haver reload da pagina
       dialogRega.showModal();
       }
   );
 
-   //event listeners para o botao cancelar, no popup
+   //event listeners para o botao cancelar
   btnCancelar.addEventListener('click', (e) => {
-        e.preventDefault(); //previne o comportamento default do botao, pra nao haver reload da pagina
-        dialogRega.close();
+      e.preventDefault();
+      dialogRega.close();
   });
 
-  btnGuardar.addEventListener('click', (e)=> {
-    e.preventDefault();
+
+  formRega.addEventListener('submit', (e) => {
+    e.preventDefault(); // evita reload, mas mantém validação automática
+    const diasSelecionados = document.querySelectorAll('input[type="checkbox"]:checked');
+    if (diasSelecionados.length === 0) {
+      alert("Erro, selecione pelo menos um dia da semana para a rega");
+      return;
+    }
     adicionarRega();
   });
 
@@ -88,7 +96,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function adicionarRega(){
+    //valores recebidos pela dialogbox
+    let nomeRegaSelecionado = document.getElementById('nome_rega').value.trim();
+    let plantaSelecionadas =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
+    let diaSelecionado = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(chk => chk.value);
+    let horaSelecionada = document.getElementById('hora_rega').value; 
 
+
+    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada);
+
+    regas.push(rega);
+
+    localStorage.setItem("regas", JSON.stringify(regas));
+
+
+    mostrarRegasLista(rega);
+
+    document.getElementById('form_rega').reset();
+
+    dialogRega.close();
+
+    
+
+
+  }
+
+  function mostrarRegasLista(rega){
+
+    const regaDiv = document.createElement("div");
+    regaDiv.classList.add("rega-item");
+
+    const nomeSpan = document.createElement("span");
+    nomeSpan.textContent = rega.nome;
+
+    const divBotoes = document.createElement("div");
+    divBotoes.classList.add("grupo_botoes");
+
+    /*const btnEditar = document.createElement("button");
+    btnEditar.textContent = "Editar";
+    btnEditar.addEventListener("click", () => );
+
+
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    btnEliminar.addEventListener("click", () => );
+
+    divBotoes.appendChild(btnEditar);
+    divBotoes.appendChild(btnEliminar);*/
+
+    regaDiv.appendChild(nomeSpan);
+    regaDiv.appendChild(divBotoes);
+
+    listaRega.appendChild(regaDiv);
+
+  }
+
+
+  function carregarRegas(){
+    const regasGuardadas = JSON.parse(localStorage.getItem("regas")) || [];
+    regas = regasGuardadas;
+    regas.forEach(r => mostrarRegasLista(r));
   }
 
   function editarRega(){
@@ -100,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   carregarPlantasRega();
+  carregarRegas();
 
 
 });

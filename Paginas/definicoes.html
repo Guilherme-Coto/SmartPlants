@@ -55,18 +55,18 @@
 
             <hr>
 
-            <div id="lista_rega"></div>
+            <div id="lista_rega"> </div>
 
 
             <p><button id="btn_nova_rega" disabled>Adicionar Nova Rega</button></p>
             </section>
 
             <dialog id="dialog_rega">
-            <form method="dialog" id="form_rega">
+            <form id="form_rega">
             <h2>Nova Rega Automática</h2>
 
             <label for="nome_rega">Nome da Rega: </label>
-            <input type="text" id="nome_rega" name="nome_rega" required><br>
+            <input type="text" id="nome_rega" name="nome_rega" required>
 
             <section>
                 <label>Seleciona as plantas:</label><br>
@@ -91,7 +91,7 @@
             </section>
 
             <menu>
-                <button id="btn_guardar_rega">Guardar</button>
+                <button id="btn_guardar_rega" type="submit">Guardar</button>
                 <button id="btn_cancelar_rega" type="button">Cancelar</button>
             </menu>
             </form>
