@@ -1,41 +1,44 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Jardim</title>
-    <link rel="stylesheet" href="../Visual/geral.css">
-    <link rel="stylesheet" href="../Visual/plantas.css">
-    <script src="../Lógica/autenticacao.js"></script>
-    <script type="module" src="../Lógica/adicionar_plantas.js"></script>
-    <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../Visual/geral.css">
+<link rel="stylesheet" href="../Visual/pesquisa.css">
+<script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+<script type="module"  src="../Lógica/adicionar_plantas.js"></script>
+<title>Pesquisar Plantas</title>
 </head>
 <body>
-    <nav> 
-        <ul>
-            <a href="casa.html"><li>Smart Plants</li></a>
-            <a href="social_casa.html"><li>Social Plants</li></a>
-            <a href="meu_jardim.html"><li>Meu Jardim</li></a>
-                <form action class="pesquisa">
-                    <input type="text" id="pesquisa_input" placeholder="Pesquisar.." name="pesquisa">
-                    <button type="submit" id="pesquisa_botao"><i class="fa fa-search"></i></button>
-                </form>            <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
-            <a><li><i class="fa-regular fa-bell"></i></li></a>
-            <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
-        </ul> 
-    </nav>
-    <section>
-        <form id="adicionar_planta_form">
-            <label for="nome_planta">Nome da Planta: </label>
-            <input type="text" id="nome_planta" name="nome_planta" required><br>
-            <label for="especie_planta">Espécie da Planta: </label>
-            <select name="especie_planta" id="especie_planta">
-            </select>   
-            <input type="submit" value="Adicionar">
-        </form>
-        <dialog id="dialog_adicionar">
-            
-        </dialog>
-    </section>    
+<nav>
+    <ul>
+        <a href="casa.html"><li>Smart Plants</li></a>
+        <a href="social_casa.html"><li>Social Plants</li></a>
+        <a href="meu_jardim.html"><li>Meu Jardim</li></a>
+        <a><li><i class="fa-regular fa-bell"></i></li></a>
+        <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
+    </ul>
+</nav>
+<section class="search-area">
+    <input type="text" id="search-input" placeholder="Pesquisar plantas...">
+</section>
+<div class="main-container">
+    <div class="plant-list" id="plant-list"></div>
+    <aside class="filters">
+        <h3>Filtros</h3>
+        <p><strong>Local:</strong></p>
+        <label><input type="checkbox" class="filter-local" value="interior"> Interior</label><br>
+        <label><input type="checkbox" class="filter-local" value="exterior"> Exterior</label><br>
+        <label><input type="checkbox" class="filter-local" value="ambos"> Ambos</label><br>
+        <p><strong>Rega:</strong></p>
+        <select id="filter-rega">
+            <option value="">Todas</option>
+            <option value="1 vez">1 vez por semana</option>
+            <option value="2 vezes">2 vezes por semana</option>
+            <option value="3 vezes">3 vezes por semana</option>
+        </select>
+    </aside>
+    <dialog id="dialog_adicionar"></dialog>
+</div>
 </body>
 </html>

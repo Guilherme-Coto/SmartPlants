@@ -34,5 +34,5 @@ function adicionarPublicacao(){
     publicacoes.push(publicacao);
     localStorage.setItem("publicacoes", JSON.stringify(publicacoes));
 
-    window.location.href = "../Páginas/social_perfil_pessoal.html";
+    window.location.href = "../Paginas/social_perfil_pessoal.html";
 }
