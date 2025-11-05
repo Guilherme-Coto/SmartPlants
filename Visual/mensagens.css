@@ -14,11 +14,8 @@ h2{
     padding: 2vh;
 }
 
-.lista_pessoas{
-    border: 1px solid black;
-
-
-    
+#lista_pessoas{
+    border: 1px solid black;   
 }
 
 .caixa_mensagens{
@@ -57,7 +54,7 @@ h2{
     position: relative;
 }
 
-.mensagens_enviadas{
+#mensagens_enviadas{
     flex: 1;
     overflow-y: auto;         
     margin-bottom: 10px; 
@@ -99,7 +96,7 @@ h2{
     background-color: #7eb35d;
 }
 
-#active_user{    
+.active_user{    
     background-color: rgb(220, 239, 213);
 }
 
