@@ -27,19 +27,21 @@
             <dialog id="dialog_eliminar"></dialog>
             <!--Dialog de editar uma planta-->
             <dialog id="dialog_editar">
+                <h3>Quer editar a sua planta?</h3>
                 <form>
-                    <label for="txtEditarNome">Nome da planta: </label>
+                    <label for="txtEditarNome">Nome da Planta: </label>
                     <input type="text" id="txtEditarNome">
+                    <label for="txtEditarEspecie">Espécie da Planta: </label>
+                    <select id="txtEditarEspecie"></select>
                     <div>
-                        <button id="btnEditarPlanta">Editar</button>
+                        <button id="btnEditarPlanta">Confirmar</button>
                         <button id="btnCancelarEditar">Cancelar</button>
                     </div>
                 </form>
+
+
             </dialog>
-            <div class="planta">
-                <span>Nome: Minha Rosa</span>
-                <span>Espécie: Rosa</span>
-            </div>
+
         </div>
     </section>    
 </body>
