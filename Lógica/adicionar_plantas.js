@@ -71,11 +71,11 @@ function mostrarPlantas(lista){
         divPlanta.appendChild(regaL);
 
         divPlanta.innerHTML += `
-            <button id="btnAdicioanrPlanta" class="btn-add">
+            <button class="btn-add">
                 <i class="fa-solid fa-plus"></i> Adicionar
             </button>`;
 
-        divPlanta.querySelector(".btn-add").addEventListener("click", (event) => {
+        divPlanta.querySelector(".btn-add").addEventListener("click", function(){
             mostrarDialogConfirmacao(p.especie);
         });
 
