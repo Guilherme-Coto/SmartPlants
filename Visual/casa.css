@@ -1,4 +1,3 @@
-/* Container principal */
 #home-container {
   display: flex;
   flex-direction: row;
@@ -8,20 +7,18 @@
   box-sizing: border-box;
 }
 
-/* Mini Jardim ocupa 50% da largura */
 #mini-jardim-area {
   width: 50%;
   display: flex;
   flex-direction: column;
-  align-items: center; /* centraliza o conteúdo dentro da metade */
+  align-items: center; 
 }
 
-/* Tarefas ocupa 50% da largura */
 #tarefas-area {
   width: 50%;
   display: flex;
   flex-direction: column;
-  align-items: center; /* centraliza o conteúdo dentro da metade */
+  align-items: center; 
   border-left: 2px solid #d5e6c2;
   padding-left: 20px;
   box-sizing: border-box;
@@ -61,11 +58,10 @@
   transition: .25s;
 }
 
-.mini-planta img:hover {
+/*.mini-planta img:hover {
   transform: scale(1.07);
-}
+}*/
 
-/* Botão + */
 .mini-add {
   width: 60px;
   height: 60px;
@@ -84,7 +80,6 @@
   background-color: #e7ffe7;
 }
 
-/* Link "Ver tudo" */
 #verTudo {
   display: inline-block;
   margin-top: 10px;
@@ -95,10 +90,9 @@
   border-radius: 6px;
 }
 
-/* Tarefas */
 #tarefas-box {
   margin-top: 15px;
-  text-align: center; /* centraliza o texto */
+  text-align: center; 
 }
 
 .btn-add-tarefa {
@@ -106,23 +100,4 @@
   height: 40px;
   font-size: 20px;
   margin-top: 10px;
-}
-
-/* Responsividade */
-@media (max-width: 768px) {
-  #home-container {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  #mini-jardim-area, #tarefas-area {
-    width: 100%;
-    padding-left: 0;
-    border-left: none;
-  }
-
-  .mini-grid-top, .mini-grid-bottom {
-    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-    justify-items: center;
-  }
 }

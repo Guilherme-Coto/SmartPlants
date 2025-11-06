@@ -15,11 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const botao = document.createElement("div");
     botao.className = "mini-add";
     botao.textContent = "+";
-    botao.onclick = () => window.location.href = 'adicionar.html';
+    botao.onclick = () => window.location.href = 'adicionar_planta.html';
     topContainer.appendChild(botao);
 
     // Filtra plantas que têm imagem válida
-    const plantasComFoto = plantas.filter(p => p.foto && p.foto.trim() !== "");
+    const plantasComFoto = plantas.filter(p => p.foto && p.foto.trim() !== "").reverse();
 
     // Primeira linha: até 3 plantas
     const numTopPlants = Math.min(3, plantasComFoto.length);
