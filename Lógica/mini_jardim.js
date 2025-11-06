@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const divPlanta = document.createElement("div");
         divPlanta.className = "mini-planta";
         divPlanta.innerHTML = `
-            <img src="${planta.foto}" alt="${planta.nome}">
+            <img src="../Imagens/Plantas/${planta.foto}" alt="${planta.nome}">
             <span>${planta.nome}</span>
         `;
         topContainer.appendChild(divPlanta);
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const divPlanta = document.createElement("div");
         divPlanta.className = "mini-planta";
         divPlanta.innerHTML = `
-            <img src="${planta.foto}" alt="${planta.nome}">
+            <img src="../Imagens/Plantas/${planta.foto}" alt="${planta.nome}">
             <span>${planta.nome}</span>
         `;
         bottomContainer.appendChild(divPlanta);
