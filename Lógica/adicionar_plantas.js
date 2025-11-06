@@ -6,11 +6,11 @@ import { Planta } from "../Modelos/Planta.js";
 const DIALOG_ADICIONAR = "dialog_adicionar";
 const TXT_NOME = "txt_nome";
 
-let plantas = [];
+let plantas_db = [];
 
 /* Eventos */
 document.addEventListener("DOMContentLoaded", function(){
-    configuracoesInicias(plantas);
+    configuracoesInicias(plantas_db);
 });
 
 document.getElementById("search-input").addEventListener("input", filtrar);
@@ -29,17 +29,17 @@ function compareStrings(a, b) {
 //função assicrona que carrega as plantas do JSON 
 async function carregarPlantas() {
   const resposta = await fetch('/../plantas.json');
-  plantas = await resposta.json();
+  plantas_db = await resposta.json();
 }
 
 async function configuracoesInicias(lista){
     await carregarPlantas(); //espera que as plantas sejam carregadas
-    mostrarPlantas(plantas);
+    mostrarPlantas(plantas_db);
 }
 
 function mostrarPlantas(lista){
     //ordena as plantas do ficheiro JSON
-    plantas.sort(function(a, b) {
+    plantas_db.sort(function(a, b) {
         return compareStrings(a["especie"], b["especie"]);
     })
 
@@ -91,8 +91,9 @@ function adicionarPlanta(especie){
     let id = plantas.length > 0 ? plantas[plantas.length - 1].id + 1 : 0;
 
     let nome = document.getElementById(TXT_NOME).value;
+    let foto = plantas_db.find(p => p.especie == especie).imagem;
 
-    let planta = new Planta(id, nome,especie, 100,100,100,100,"foto");
+    let planta = new Planta(id, nome,especie, 100,100,100,100,foto);
     plantas.push(planta);
 
     //Guarda as plantas
@@ -158,7 +159,7 @@ function filtrar() {
     const locais = [...document.querySelectorAll(".filter-local:checked")].map(e => e.value);
     const rega = document.getElementById("filter-rega").value;
 
-    const filtrado = plantas.filter(p => {
+    const filtrado = plantas_db.filter(p => {
         const matchNome = p.especie.toLowerCase().includes(pesquisa);
         const matchLocal = locais.length === 0 || locais.includes(p.local);
         const matchRega = rega === "" || p.tempo_rega.includes(rega);

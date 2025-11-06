@@ -97,7 +97,7 @@ function verPost(id){
 
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
     //vai buscar os comentários deste post
-    comentarios_post = comentarios.filter(c => c.id_publicacao == publicaco_atual.id);
+    let comentarios_post = comentarios.filter(c => c.id_publicacao == publicaco_atual.id);
 
     for(let i = 0; i < comentarios_post.length; i++){
         
