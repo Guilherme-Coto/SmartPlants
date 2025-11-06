@@ -127,9 +127,11 @@ function mostrarDialogConfirmacao(especie){
         adicionarPlanta(especie);
     });
     buttonYes.textContent = "Adicionar";
+    buttonYes.classList = "btn_add";
     const buttonNo = document.createElement("button");
     buttonNo.addEventListener("click", negar);
     buttonNo.textContent = "Fechar";
+    buttonNo.classList = "btn_cancel";
     
     dialog_adicionar.appendChild(lblNome);
     dialog_adicionar.appendChild(txtNome);

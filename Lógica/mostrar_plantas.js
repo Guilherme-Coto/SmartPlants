@@ -96,9 +96,11 @@ function mostrarDialogParaEliminar(id){
         removerPlanta(id);
     });
     btnConfirmar.textContent = "Sim";
+    btnConfirmar.classList.add("btn_confirmar");
     const btnNegar = document.createElement("button");
     btnNegar.addEventListener("click", fecharDialogEliminar);
     btnNegar.textContent = "Não";
+    btnNegar.classList.add("btn_negar");
 
     divBotoes.appendChild(btnConfirmar);
     divBotoes.appendChild(btnNegar);
