@@ -1,20 +1,21 @@
-
 import { Planta } from "../Modelos/Planta.js";
 
 "use strict";
 
 /* IDs dos elementos do HTML */
-const NOME_FORM = "adicionar_planta_form"
-const NOME_PLANTA = "nome_planta";
-const ESPECIE_PLANTA = "especie_planta";
 const DIALOG_ADICIONAR = "dialog_adicionar";
+const TXT_NOME = "txt_nome";
 
 let plantas = [];
 
 /* Eventos */
-document.addEventListener("DOMContentLoaded", configuracoesInicias);
-document.getElementById(NOME_FORM).addEventListener("submit",mostrarDialogConfirmacao);
+document.addEventListener("DOMContentLoaded", function(){
+    configuracoesInicias(plantas);
+});
 
+document.getElementById("search-input").addEventListener("input", filtrar);
+document.getElementById("filter-rega").addEventListener("change", filtrar);
+document.querySelectorAll(".filter-local").forEach(cb => cb.addEventListener("change", filtrar));
 
 //Algoritmo para ordenar os dados do ficheiro JSON
 function compareStrings(a, b) {
@@ -29,43 +30,69 @@ function compareStrings(a, b) {
 async function carregarPlantas() {
   const resposta = await fetch('/../plantas.json');
   plantas = await resposta.json();
-  console.log('Plantas carregadas:', plantas);
 }
 
-async function configuracoesInicias(){
+async function configuracoesInicias(lista){
     await carregarPlantas(); //espera que as plantas sejam carregadas
-    
+    mostrarPlantas(plantas);
+}
+
+function mostrarPlantas(lista){
     //ordena as plantas do ficheiro JSON
     plantas.sort(function(a, b) {
         return compareStrings(a["especie"], b["especie"]);
     })
 
-    let select_especies = document.getElementById(ESPECIE_PLANTA);
+    const div = document.getElementById("plant-list");
 
-    for(let i = 0; i < plantas.length; i++){
-        const option = document.createElement("option");
-        option.value = plantas[i]["especie"];
-        option.textContent = plantas[i]["especie"];
+    //remove os elementos anteriores
+    let ultimoFilho = div.lastElementChild;
 
-        select_especies.appendChild(option);
+    while(ultimoFilho){
+        div.removeChild(ultimoFilho);
+        ultimoFilho = div.lastElementChild;
     }
+
+    lista.forEach(p => {
+        const divPlanta = document.createElement("div");
+        divPlanta.classList.add("plant-card");
+        const img = document.createElement("img");
+        img.src = "../Imagens/Plantas/" + p.imagem;
+        const titulo = document.createElement("h4");
+        titulo.textContent = p.especie;
+        const regaP = document.createElement("p");
+        regaP.textContent = "Rega: " + p.tempo_rega;
+        const regaL = document.createElement("p");
+        regaL.textContent = "Local: " + p.local;
+
+        divPlanta.appendChild(img);
+        divPlanta.appendChild(titulo);
+        divPlanta.appendChild(regaP);
+        divPlanta.appendChild(regaL);
+
+        divPlanta.innerHTML += `
+            <button class="btn-add">
+                <i class="fa-solid fa-plus"></i> Adicionar
+            </button>`;
+
+        divPlanta.querySelector(".btn-add").addEventListener("click", function(){
+            mostrarDialogConfirmacao(p.especie);
+        });
+
+        div.append(divPlanta);
+    });
 }
 
+
 //Função que adiciona uma planta
-function adicionarPlanta(){
-    event.preventDefault();
-
-    let nome = document.getElementById(NOME_PLANTA).value;
-    let especie = document.getElementById(ESPECIE_PLANTA).value;
-
-
+function adicionarPlanta(especie){
     //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
     let id = plantas.length > 0 ? plantas[plantas.length - 1].id + 1 : 0;
 
+    let nome = document.getElementById(TXT_NOME).value;
+
     let planta = new Planta(id, nome,especie, 100,100,100,100,"foto");
-
-
     plantas.push(planta);
 
     //Guarda as plantas
@@ -77,26 +104,34 @@ function adicionarPlanta(){
 
 
 /* Estas funções estão relacionadas com a dialog box */
-
-function mostrarDialogConfirmacao(){
+function mostrarDialogConfirmacao(especie){
     event.preventDefault()
 
     let dialog_adicionar = document.getElementById(DIALOG_ADICIONAR);
-    let especie = document.getElementById(ESPECIE_PLANTA).value;
+
+    const lblNome = document.createElement("label");
+    lblNome.textContent = "Nome: "
+    const txtNome = document.createElement("input");
+    txtNome.type = "text";
+    txtNome.id = TXT_NOME;
 
     const textoSpan = document.createElement("span");
     textoSpan.textContent = "Deseja adicionar a planta " + especie + "?";
-    
+
     const divBotoes = document.createElement("div");
     divBotoes.classList.add("botoes_dialog");
 
     const buttonYes = document.createElement("button");
-    buttonYes.addEventListener("click", adicionarPlanta);
+    buttonYes.addEventListener("click", function() {
+        adicionarPlanta(especie);
+    });
     buttonYes.textContent = "Adicionar";
     const buttonNo = document.createElement("button");
     buttonNo.addEventListener("click", negar);
     buttonNo.textContent = "Fechar";
-
+    
+    dialog_adicionar.appendChild(lblNome);
+    dialog_adicionar.appendChild(txtNome);
     dialog_adicionar.appendChild(textoSpan);
     divBotoes.appendChild(buttonYes);
     divBotoes.appendChild(buttonNo);
@@ -115,5 +150,20 @@ function negar(){
         ultimoFilho = dialog_adicionar.lastElementChild;
     }
 
-    dialog_adicionar.closeModal()
+    dialog_adicionar.close()
+}
+
+function filtrar() {
+    const pesquisa = document.getElementById("search-input").value.toLowerCase();
+    const locais = [...document.querySelectorAll(".filter-local:checked")].map(e => e.value);
+    const rega = document.getElementById("filter-rega").value;
+
+    const filtrado = plantas.filter(p => {
+        const matchNome = p.especie.toLowerCase().includes(pesquisa);
+        const matchLocal = locais.length === 0 || locais.includes(p.local);
+        const matchRega = rega === "" || p.tempo_rega.includes(rega);
+        return matchNome && matchLocal && matchRega;
+    });
+
+    mostrarPlantas(filtrado);
 }

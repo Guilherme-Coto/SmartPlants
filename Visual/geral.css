@@ -61,4 +61,77 @@ nav li .right{
 
 i{
     font-size: 1.4em;
+    margin: 0;
+    padding: 0;
+}
+
+
+.pesquisa{
+    display: flex;
+    align-items: center;
+    margin:0;
+}
+
+
+#pesquisa_input,#pesquisa_botao{
+    border: 1px solid black;
+    background-color: white;
+    height: 3vh;
+
+    box-sizing: border-box;
+}
+
+#pesquisa_botao:hover{
+    background-color: rgb(223, 236, 224);
+}
+
+
+
+/*  Botões de sim/nao dependedno, para ser sempre igual  */
+#confirmar,#cancelar{
+    color: white;
+    font-weight: bold;
+    transition:0.2s;
+    padding: 2%;
+}
+
+#confirmar{    
+    background-color: rgb(113, 198, 113);
+}
+
+#confirmar:hover{
+    background-color: rgb(75, 168, 75);
+}
+
+
+#cancelar{
+    background-color: rgb(197, 103, 103);
+}
+
+#cancelar:hover{
+    background-color: rgb(146, 51, 51);
+
+
+}
+
+/*Estilos referentes à seleção de imagens*/
+
+.imagens-opcoes {
+    display: flex;
+    gap: 10px;
+}
+
+.imagens-opcoes img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.imagens-opcoes img.selecionada {
+    border-color: #4CAF50; 
+    transform: scale(1.05);
 }

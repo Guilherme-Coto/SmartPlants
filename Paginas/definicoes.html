@@ -6,7 +6,7 @@
 
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/definicoes.css">
-    <link rel="stylesheet" href="../Visual/pop_up.css">
+
     <script src="../Lógica/autenticacao.js"></script>
     <script type="module" src="../Lógica/rega_auto.js"></script>
     <script type="module" src="../Lógica/operacoes_utilizadores.js"></script>
@@ -19,7 +19,6 @@
             <a href="casa.html"><li>Smart Plants</li></a>
             <a href="social_casa.html"><li>Social Plants</li></a>
             <a href="meu_jardim.html"><li>Meu Jardim</li></a>
-            <a href="pesquisa.html"><li><i class="fa fa-search"></i></li></a>
             <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
             <a><li><i class="fa-regular fa-bell"></i></li></a>
             <a href="definicoes.html"  class="active"><li ><i class="fa-solid fa-gear"></i></li></a>
@@ -46,16 +45,70 @@
 
         </section>
         <section class="rega">
-            <h2> Rega Automática </h2>
+            <h2>Rega Automática</h2>
             <hr>
-                <input type="radio" id="rega_sim" name="rega" value="sim"/>
-                <label for="sim">Sim</label>
 
-                <input type="radio" id="rega_nao" name="rega" value="nao"/>
-                <label for="nao">Não</label>
+            <input type="radio" id="rega_sim" name="rega" value="sim"/>
+            <label for="rega_sim">Sim</label>
 
-            <p><button id="btn_nova_rega" disabled> Adicionar Nova Rega </button></p>
+            <input type="radio" id="rega_nao" name="rega" value="nao"/>
+            <label for="rega_nao">Não</label>
+
+            <hr>
+
+            <div id="lista_rega"> </div>
+
+
+            <p><button id="btn_nova_rega" disabled>Adicionar Nova Rega</button></p>
+            </section>
+
+            <dialog id="dialog_rega">
+                <form id="form_rega">
+                    <h2>Nova Rega Automática</h2>
+
+                    <label for="nome_rega"><h4>Nome da Rega: </h4></label>
+                    <input type="text" id="nome_rega" name="nome_rega" required>
+
+                    <section> <label> <h4>Seleciona as plantas: </h4></label>
+                        <p>(para selecionar mais que uma planta, mantém a tecla Ctrl pressionada)</p>
+                        <select id="plantas_opcoes_rega" multiple required>
+                        </select>
+                       
+                    </section>
+
+                    <section>
+                        <label> <h4>Dias da semana:</h4></label>
+                        <label><input type="checkbox" value="Segunda"> Segunda</label>
+                        <label><input type="checkbox" value="Terça"> Terça</label>
+                        <label><input type="checkbox" value="Quarta"> Quarta</label>
+                        <label><input type="checkbox" value="Quinta"> Quinta</label>
+                        <label><input type="checkbox" value="Sexta"> Sexta</label>
+                        <label><input type="checkbox" value="Sábado"> Sábado</label>
+                        <label><input type="checkbox" value="Domingo"> Domingo</label>
+                    </section>
+
+                    <section>
+                        <label>Hora:</label>
+                        <input type="time" id="hora_rega" required>
+                    </section>
+
+                    <menu>
+                        <button id="btn_guardar_rega" type="submit">Guardar</button>
+                        <button id="btn_cancelar_rega" type="button">Cancelar</button>
+                    </menu>
+                </form>
+            </dialog>
+            
+            <dialog id="dialog_eliminar_rega">
+                 <p>Tem a certeza que quer eliminar esta rega?</p>
+                <menu>
+                    <button id="btn_confirmar_eliminar">Eliminar</button>
+                    <button id="btn_cancelar_eliminar">Cancelar</button>
+                </menu>
+            </dialog>
+
         </section>
+
     </div>
 </body>
 </html>

@@ -36,12 +36,14 @@ function carregaPlantas(){
 
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent="Eliminar";
+        btnEliminar.classList.add("btn_planta");
         btnEliminar.addEventListener("click", function() {
             mostrarDialogParaEliminar(i);
         });
 
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
+        btnEditar.classList.add("btn_planta");
         btnEditar.addEventListener("click", function() {
             mostrarDialogParaEditar(i);
         });
@@ -86,17 +88,17 @@ function mostrarDialogParaEliminar(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
 
     let spanMensagem = document.createElement("span");
-    spanMensagem.textContent = "Deseja eliminar a planta " + plantas[id].nome + "?"; 
+    spanMensagem.textContent = "Tem a certeza que quer eliminar " + plantas[id].nome + "?"; 
 
     const divBotoes = document.createElement("div");
     const btnConfirmar = document.createElement("button");
     btnConfirmar.addEventListener("click", function(){
         removerPlanta(id);
     });
-    btnConfirmar.textContent = "Eliminar";
+    btnConfirmar.textContent = "Sim";
     const btnNegar = document.createElement("button");
     btnNegar.addEventListener("click", fecharDialogEliminar);
-    btnNegar.textContent = "Cancelar";
+    btnNegar.textContent = "Não";
 
     divBotoes.appendChild(btnConfirmar);
     divBotoes.appendChild(btnNegar);
@@ -106,6 +108,10 @@ function mostrarDialogParaEliminar(id){
 
     dialog_eliminar.showModal();
 }
+
+
+
+
 
 //Função que mostra uma dialog de form para editar a planta
 function mostrarDialogParaEditar(id){

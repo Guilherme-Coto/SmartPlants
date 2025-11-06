@@ -38,16 +38,14 @@ function adicionarPublicacao(){
     publicacoes.push(publicacao);
     localStorage.setItem("publicacoes", JSON.stringify(publicacoes));
 
-    window.location.href = "../Páginas/social_perfil_pessoal.html";
+    window.location.href = "../Paginas/social_perfil_pessoal.html";
 }
 
 //Função que carrega as publicações no feed pessoal
 function carregaPublicacoesFeed(){
-    console.log("ola")
-
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
-    let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador = user_atual.id); //filtra as publicações através do utilizador atual
+    let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
     
     let feed = document.getElementById(POSTS_PESSOAIS);
 

@@ -1,0 +1,77 @@
+Socorro! A minha Echeveria está a murchar e a ficar feia
+Olá a todos! Sou nova nestas andanças e apaixonei-me pelas suculentas, mas a minha Echeveria 'Perle von Nürnberg' está com um ar lastimável. A coitada está a crescer muito rápido, a esticar-se — o tal "esticamento" — e as folhas de baixo estão a secar. Tenho-a numa varanda virada a sul, apanha sol direto de manhã, mas estou a achar que não é suficiente para ela se manter compacta.
+
+Será que a devia mudar para um sítio onde apanhe sol o dia todo, mesmo que seja o sol mais forte da tarde no Verão? Ou será que o problema é da rega? Eu só rego quando a terra está completamente seca, como me disseram. Se alguém de Lisboa ou arredores tiver uma dica de como dar mais luz sem a cozinhar, agradeço imenso! Não quero que a minha primeira suculenta morra!
+
+-------
+
+Plantas Amigas da Seca para Jardins no Sul do País
+Com a situação de seca extrema que se vive no Alentejo e no Algarve, acho fundamental discutir o uso de plantas de baixa manutenção hídrica nos nossos espaços exteriores. Temos de evitar relvados e espécies exóticas que exigem demasiada água. Tenho investido em plantas nativas ou adaptadas ao clima mediterrânico, como a Esteva (Cistus ladanifer), o Alecrim (Rosmarinus officinalis) e certas variedades de Lavanda. Elas sobrevivem perfeitamente com pouca rega, florescem lindamente e ainda ajudam a biodiversidade local. Quais são as vossas favoritas e onde as compram?
+
+-------
+
+Preparar a Figueira para o Inverno: Poda e Dicas para a Próxima Colheita
+Caros colegas amantes de plantas, com a chegada do tempo mais frio, é altura de pensarmos na poda das nossas árvores de fruto, especialmente as figueiras. É crucial fazer uma poda de limpeza adequada, eliminando os ramos secos e aqueles que estão a crescer para dentro da copa e a ensombrar o centro da árvore. Em Portugal, a poda deve ser feita idealmente entre o final do Outono e o início do Inverno, quando a árvore está em dormência total.
+
+O meu método é simples: corto sempre acima de um gomo (ou "olho") que esteja virado para o exterior, para promover um crescimento aberto e arejado no próximo ano. Além disso, costumo dar um tratamento com calda bordalesa após a poda para prevenir o aparecimento de fungos, já que o clima por vezes húmido do nosso Inverno pode ser traiçoeiro para os cortes.
+
+Alguém tem truques especiais ou variedades de figueira que exijam uma poda diferente na nossa zona? Por exemplo, figueiras mais pequenas de vaso? Partilhem as vossas experiências e os resultados das vossas colheitas do ano passado.
+
+---------
+
+As 3 Melhores Plantas para Quartos com Pouca Luz
+Olá, pessoal da jardinagem indoor! Sei que muita gente se queixa de ter divisões com pouca luz natural, o que dificulta a escolha de plantas para decorar. Felizmente, existem guerreiras que aguentam bem a sombra e que dão um toque de vida incrível a qualquer quarto ou hall de entrada.
+
+As minhas três favoritas para ambientes com pouca luz são: 1- A Zamioculca (ZZ Plant), que é praticamente indestrutível e só precisa de ser regada de mês a mês; 2- O Poto (Epipremnum aureum), que pendura maravilhosamente e dá um ar tropical; e 3- A Sansevieria (Espada-de-São-Jorge), ótima para purificar o ar durante a noite. Se tiverem outras sugestões de plantas que sobrevivam bem em apartamentos portugueses mais escuros, partilhem a vossa lista!
+
+
+<div class="post" id="username1_post1"> 
+    <h4 class="user"> Sofiiiia </h4>
+    <h4 class="titulo">Socorro! A minha Echeveria está a murchar e a ficar feia </h4>
+    <div class="texto">
+        <p> Olá a todos! Sou nova nestas andanças e apaixonei-me pelas suculentas, mas a minha Echeveria 'Perle von Nürnberg' está com um ar lastimável. A coitada está a crescer muito rápido, a esticar-se — o tal "esticamento" — e as folhas de baixo estão a secar. Tenho-a numa varanda virada a sul, apanha sol direto de manhã, mas estou a achar que não é suficiente para ela se manter compacta.</p>
+        <p>Será que a devia mudar para um sítio onde apanhe sol o dia todo, mesmo que seja o sol mais forte da tarde no Verão? Ou será que o problema é da rega? Eu só rego quando a terra está completamente seca, como me disseram. Se alguém de Lisboa ou arredores tiver uma dica de como dar mais luz sem a cozinhar, agradeço imenso! Não quero que a minha primeira suculenta morra! </p>
+    </div>
+    <div class="btns">
+        <p> <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button>121
+            <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg"></button>18 
+            <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"></button>12</p>
+        <p><button class="verPost_btn"><a href="social_post.html">Ver Post</a></button></p>
+    </div>
+</div>
+<div class="post" id="username2_post1"> 
+    <h4 class="user"> joaog </h4>
+    <h4 class="titulo">Preparar a Figueira para o Inverno: Poda e Dicas para a Próxima Colheita </h4>
+    <div class="texto">
+        <p>Caros colegas amantes de plantas, com a chegada do tempo mais frio, é altura de pensarmos na poda das nossas árvores de fruto, especialmente as figueiras. É crucial fazer uma poda de limpeza adequada, eliminando os ramos secos e aqueles que estão a crescer para dentro da copa e a ensombrar o centro da árvore. Em Portugal, a poda deve ser feita idealmente entre o final do Outono e o início do Inverno, quando a árvore está em dormência total.</p>
+        <p>O meu método é simples: corto sempre acima de um gomo (ou "olho") que esteja virado para o exterior, para promover um crescimento aberto e arejado no próximo ano. Além disso, costumo dar um tratamento com calda bordalesa após a poda para prevenir o aparecimento de fungos, já que o clima por vezes húmido do nosso Inverno pode ser traiçoeiro para os cortes.</p>
+        <p>Alguém tem truques especiais ou variedades de figueira que exijam uma poda diferente na nossa zona? Por exemplo, figueiras mais pequenas de vaso? Partilhem as vossas experiências e os resultados das vossas colheitas do ano passado.</p>
+    </div>
+    <div class="btns">
+        <p> <Button class="like_btn"> <img src="../Imagens/Icons/like_off.svg"> </Button> 312     <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg">  </button> 18 <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"> </button> 12 </p>
+        <p><button class="verPost_btn"><a href="social_post.html">Ver Post</a></button></p>
+    </div>
+</div>
+<div class="post" id="username1_post2"> 
+    <h4 class="user"> XxTiagoxX </h4>
+    <h4 class="titulo">Plantas Amigas da Seca para Jardins no Sul do País </h4>
+    <div class="texto">
+        <p> Com a situação de seca extrema que se vive no Alentejo e no Algarve, acho fundamental discutir o uso de plantas de baixa manutenção hídrica nos nossos espaços exteriores. Temos de evitar relvados e espécies exóticas que exigem demasiada água. Tenho investido em plantas nativas ou adaptadas ao clima mediterrânico, como a Esteva (Cistus ladanifer), o Alecrim (Rosmarinus officinalis) e certas variedades de Lavanda. Elas sobrevivem perfeitamente com pouca rega, florescem lindamente e ainda ajudam a biodiversidade local. Quais são as vossas favoritas e onde as compram? </p>
+    </div>
+    <div class="btns">
+        <p> <Button class="like_btn"> <img src="../Imagens/Icons/like_off.svg"> </Button> 719     <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg">  </button> 31 <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"> </button> 38 </p>
+        <p><button class="verPost_btn"><a href="social_post.html">Ver Post</a></button></p>
+    </div>
+</div>
+<div class="post" id="username3_post1"> 
+    <h4 class="user"> guilhermec </h4>
+    <h4 class="titulo">As 3 Melhores Plantas para Quartos com Pouca Luz </h4>
+    <div class="texto">
+    <p>Olá, pessoal da jardinagem indoor! Sei que muita gente se queixa de ter divisões com pouca luz natural, o que dificulta a escolha de plantas para decorar. Felizmente, existem guerreiras que aguentam bem a sombra e que dão um toque de vida incrível a qualquer quarto ou hall de entrada.</p>
+    <p>As minhas três favoritas para ambientes com pouca luz são: 1- A Zamioculca (ZZ Plant), que é praticamente indestrutível e só precisa de ser regada de mês a mês; 2- O Poto (Epipremnum aureum), que pendura maravilhosamente e dá um ar tropical; e 3- A Sansevieria (Espada-de-São-Jorge), ótima para purificar o ar durante a noite. Se tiverem outras sugestões de plantas que sobrevivam bem em apartamentos portugueses mais escuros, partilhem a vossa lista!</p>
+    </div>
+    <div class="btns">
+        <p> <Button class="like_btn"> <img src="../Imagens/Icons/like_off.svg"> </Button> 85     <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg">  </button> 3 <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"> </button> 26 </p>
+        <p><button class="verPost_btn"><a href="social_post.html">Ver Post</a></button></p>
+    </div>
+</div>

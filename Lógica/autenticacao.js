@@ -21,10 +21,10 @@ function verificarSessaoUtilizador(){
 
         //cria os eventos que levam para as respectivas páginas
         btnRegistar.addEventListener("click", function(){
-            window.location.href = "../Páginas/registo.html";
+            window.location.href = "../Paginas/registo.html";
         });
         btnEntrar.addEventListener("click", function(){
-            window.location.href = "../Páginas/login.html";
+            window.location.href = "../Paginas/login.html";
         });
         
         divBotoes.appendChild(btnEntrar);
