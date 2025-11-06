@@ -87,22 +87,22 @@
 }
 
 /* Botão editar */
-.planta .grupo_botoes button:nth-child(1) {
+.planta .grupo_botoes button:nth-child(2) {
     background-color: rgb(192, 218, 177);
     color: rgb(59, 85, 29);
 }
 
-.planta .grupo_botoes button:nth-child(1):hover {
+.planta .grupo_botoes button:nth-child(2):hover {
     background-color: rgb(169, 192, 153);
 }
 
 /* Botão eliminar */
-.planta .grupo_botoes button:nth-child(2) {
+.planta .grupo_botoes button:nth-child(1) {
     background-color: rgb(228, 174, 174);
     color: rgb(59, 21, 21);
 }
 
-.planta .grupo_botoes button:nth-child(2):hover {
+.planta .grupo_botoes button:nth-child(1):hover {
     background-color: rgb(228, 151, 151);
 }
 
@@ -115,19 +115,20 @@
 
 #dialog_eliminar .btn_confirmar{    
     margin: 2vh 1vh ;
-    color: rgb(59, 85, 29);
-    background-color: rgb(192, 218, 177);
+    color: rgb(59, 21, 21);
+    background-color: rgb(228, 174, 174);
 }
 
 #dialog_eliminar .btn_confirmar:hover{
-    background-color: rgb(169, 192, 153);
+    background-color: rgb(228, 151, 151);
 }
 
 
 #dialog_eliminar .btn_negar{
-    color: rgb(59, 21, 21);
-    background-color: rgb(228, 174, 174);
+    color: rgb(59, 85, 29);
+    background-color: rgb(192, 218, 177);
+    
 }
 #dialog_eliminar .btn_negar:hover{
-    background-color: rgb(228, 151, 151);
+    background-color: rgb(169, 192, 153);
 }
