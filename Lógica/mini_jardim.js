@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const botao = document.createElement("div");
     botao.className = "mini-add";
     botao.textContent = "+";
-    botao.onclick = () => window.location.href = 'adicionar.html';
+    botao.onclick = () => window.location.href = 'adicionar_planta.html';
     topContainer.appendChild(botao);
 
     // Filtra plantas que têm imagem válida
