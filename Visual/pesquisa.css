@@ -78,3 +78,55 @@
 .plant-card button.btn-add i {
     font-size: 1em;
 }
+
+
+.btn_add,.btn_cancel{
+    font-weight: bold;
+    transition:0.2s;
+    padding: 2%;
+    transition:0.2s;
+    width: 40%;
+    margin: 2vh 1vh;
+
+
+}
+
+.btn_add{
+    margin: 2vh 1vh ;
+    color: rgb(59, 85, 29);
+    background-color: rgb(192, 218, 177);
+}
+
+.btn_add:hover{
+    background-color: rgb(169, 192, 153);
+}
+
+
+.btn_cancel{  
+  color: rgb(59, 21, 21);
+  background-color: rgb(228, 174, 174);
+}
+
+.btn_cancel:hover{  
+    background-color: rgb(228, 151, 151);
+}
+
+
+
+
+
+#dialog_adicionar{
+    text-align: center;
+    width: 20%;
+}
+
+#dialog_adicionar label, 
+#dialog_adicionar input {
+    display: block;
+    margin: 10px auto;
+}
+
+#dialog_adicionar span {
+    display: block;
+    margin-top: 20px;
+}

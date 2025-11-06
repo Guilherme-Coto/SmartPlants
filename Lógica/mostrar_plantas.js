@@ -96,9 +96,11 @@ function mostrarDialogParaEliminar(id){
         removerPlanta(id);
     });
     btnConfirmar.textContent = "Sim";
+    btnConfirmar.classList.add("btn_confirmar");
     const btnNegar = document.createElement("button");
     btnNegar.addEventListener("click", fecharDialogEliminar);
     btnNegar.textContent = "Não";
+    btnNegar.classList.add("btn_negar");
 
     divBotoes.appendChild(btnConfirmar);
     divBotoes.appendChild(btnNegar);
@@ -140,11 +142,11 @@ function fecharDialogEliminar(){
         ultimoFilho = dialog.lastElementChild;
     }
 
-    dialog.closeModal();
+    dialog.close();
 }
 
 //Esta função fecha a dialog de editar
 function fecharDialogEditar(){
     let dialog_editar = document.getElementById(DIALOG_EDITAR);
-    dialog_editar.closeModal();
+    dialog_editar.close();
 }

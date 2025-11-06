@@ -1,6 +1,7 @@
 //Script responsável pela lógica do feed
 
 import { Comentario } from "../Modelos/Comentario.js";
+import { Like_Dislike } from "../Modelos/Like_Diskike.js";
 
 "use strict";
 
@@ -24,6 +25,8 @@ function carregaFeed(){
     const div_esquerda = document.getElementById(DIV_ESQUERDA);
     const div_direita = document.getElementById(DIV_DIREITA);
 
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+
     //vai percorrer toda a lista das publicações filtradas
     for(let i = 0; i < publicacoes_outros.length; i++){
         console.log("ola")
@@ -44,13 +47,22 @@ function carregaFeed(){
 
         const divBotoes = document.createElement("div");
         divBotoes.classList.add("btns");
-        
+
+        let count_like = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.like).length;
+        let count_dislike = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.dislike).length;
+
         //estrutura dos botões no post
-        divBotoes.innerHTML = `<p><button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button>121
-                                <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg"></button>18 
+        divBotoes.innerHTML = `<p><button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
+                                <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
                                 <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"></button>12</p>
                                 <p><button class="verPost_btn">Ver Post</button>`
         
+        divBotoes.querySelector(".like_btn").addEventListener("click", function(){
+            like(publicacoes_outros[i].id);
+        });
+        divBotoes.querySelector(".dislike_btn").addEventListener("click", function(){
+            dislike(publicacoes_outros[i].id);
+        });
         divBotoes.querySelector(".verPost_btn").addEventListener("click", function(){
             verPost(publicacoes_outros[i].id);
         });
@@ -72,6 +84,7 @@ function carregaFeed(){
 
 //Função responsável por mostrar um dado post
 function verPost(id){
+    console.log(id);
     const dialog = document.getElementById(DIALOG_VER_POST);
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
@@ -111,6 +124,7 @@ function verPost(id){
     btnEnviarComentario.addEventListener("click", function(){
         enviarComentario(publicaco_atual.id)
     })
+    s
     //botão de fechar
     const btnFechar = document.createElement("button");
     btnFechar.textContent = "Voltar";
@@ -148,4 +162,84 @@ function fechaDialogVerPost(){
         ultimoFilho = dialog.lastElementChild;
     }
     dialog.close();
+}
+
+//Função que destrói feed 
+function destroiFeed(){
+    const esquerda = document.getElementById(DIV_ESQUERDA);
+    const direita = document.getElementById(DIV_DIREITA);
+
+    let ultimoFilho = esquerda.lastElementChild;
+    while(ultimoFilho){
+        esquerda.removeChild(ultimoFilho);
+        ultimoFilho = esquerda.lastElementChild;
+    }
+    
+    ultimoFilho = direita.lastElementChild;
+    while(ultimoFilho){
+        direita.removeChild(ultimoFilho);
+        ultimoFilho = esquerda.lastElementChild;
+    }
+}
+
+//Função que dá like
+function like(id_post){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
+
+    console.log(index);
+
+    if(index != -1){
+        if(relacoes_like_dislike[index].like == false){
+            relacoes_like_dislike[index].like = true;
+            relacoes_like_dislike[index].dislike = false;
+        }
+        else{
+            relacoes_like_dislike[index].like = false;
+        }
+    }
+    else{
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, true, false);
+        relacoes_like_dislike.push(nova_relacao);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
+
+    destroiFeed();
+    carregaFeed();
+}
+
+//Função que dá like
+function dislike(id_post){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
+
+    console.log(index);
+
+    if(index != -1){
+        if(relacoes_like_dislike[index].dislike == false){
+            relacoes_like_dislike[index].dislike = true;
+            relacoes_like_dislike[index].like = false;
+        }
+        else{
+            relacoes_like_dislike[index].dislike = false;
+        }
+    }
+    else{
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, true, false);
+        relacoes_like_dislike.push(nova_relacao);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
+
+    destroiFeed();
+    carregaFeed();
 }

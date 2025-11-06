@@ -130,23 +130,24 @@ button:hover{
   padding: 2%;
 }
 
-#btn_confirmar_eliminar, #btn_guardar_rega{    
+#btn_cancelar_eliminar, #btn_guardar_rega{    
   margin: 2vh 1vh ;
   color: rgb(59, 85, 29);
   background-color: rgb(192, 218, 177);
 }
 
-#btn_confirmar_eliminar:hover, #btn_guardar_rega:hover{
+#btn_cancelar_eliminar:hover, #btn_guardar_rega:hover{
   background-color: rgb(169, 192, 153);
+  
 }
 
 
-#btn_cancelar_eliminar, #btn_cancelar_rega{
+#btn_confirmar_eliminar, #btn_cancelar_rega {
   color: rgb(59, 21, 21);
   background-color: rgb(228, 174, 174);
 }
 
-#btn_cancelar_eliminar:hover, #btn_cancelar_rega:hover{
+#btn_confirmar_eliminar:hover, #btn_cancelar_rega:hover  {
   background-color: rgb(228, 151, 151);
 
 
