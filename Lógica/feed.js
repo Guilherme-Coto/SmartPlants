@@ -72,6 +72,8 @@ function carregaFeed(){
 
 //Função responsável por mostrar um dado post
 function verPost(id){
+    console.log(id);
+    
     const dialog = document.getElementById(DIALOG_VER_POST);
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
@@ -111,6 +113,7 @@ function verPost(id){
     btnEnviarComentario.addEventListener("click", function(){
         enviarComentario(publicaco_atual.id)
     })
+    s
     //botão de fechar
     const btnFechar = document.createElement("button");
     btnFechar.textContent = "Voltar";

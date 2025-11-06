@@ -140,11 +140,11 @@ function fecharDialogEliminar(){
         ultimoFilho = dialog.lastElementChild;
     }
 
-    dialog.closeModal();
+    dialog.close();
 }
 
 //Esta função fecha a dialog de editar
 function fecharDialogEditar(){
     let dialog_editar = document.getElementById(DIALOG_EDITAR);
-    dialog_editar.closeModal();
+    dialog_editar.close();
 }
