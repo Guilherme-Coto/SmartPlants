@@ -1,0 +1,128 @@
+/* Container principal */
+#home-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between; /* espaço entre as colunas */
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mini Jardim ocupa 50% da largura */
+#mini-jardim-area {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centraliza o conteúdo dentro da metade */
+}
+
+/* Tarefas ocupa 50% da largura */
+#tarefas-area {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centraliza o conteúdo dentro da metade */
+  border-left: 2px solid #d5e6c2;
+  padding-left: 20px;
+  box-sizing: border-box;
+}
+
+/* Grades do Mini Jardim */
+.mini-grid-top {
+    display: grid;
+    grid-template-columns: repeat(4, 70px); /* botão + 3 plantas */
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.mini-grid-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, 70px); /* até 4 plantas */
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+/* Plantas mini */
+.mini-planta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+}
+
+.mini-planta img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #8cc47e;
+  transition: .25s;
+}
+
+.mini-planta img:hover {
+  transform: scale(1.07);
+}
+
+/* Botão + */
+.mini-add {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  border-radius: 10px;
+  border: 2px dashed #4caf50;
+  cursor: pointer;
+  transition: 0.2s;
+  background: #f7fff6;
+}
+
+.mini-add:hover {
+  background-color: #e7ffe7;
+}
+
+/* Link "Ver tudo" */
+#verTudo {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  background: #4caf50;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* Tarefas */
+#tarefas-box {
+  margin-top: 15px;
+  text-align: center; /* centraliza o texto */
+}
+
+.btn-add-tarefa {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  #home-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #mini-jardim-area, #tarefas-area {
+    width: 100%;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .mini-grid-top, .mini-grid-bottom {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    justify-items: center;
+  }
+}
