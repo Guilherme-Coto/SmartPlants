@@ -195,6 +195,7 @@ function like(id_post){
     if(index != -1){
         if(relacoes_like_dislike[index].like == false){
             relacoes_like_dislike[index].like = true;
+            relacoes_like_dislike[index].dislike = false;
         }
         else{
             relacoes_like_dislike[index].like = false;
@@ -225,6 +226,7 @@ function dislike(id_post){
     if(index != -1){
         if(relacoes_like_dislike[index].dislike == false){
             relacoes_like_dislike[index].dislike = true;
+            relacoes_like_dislike[index].like = false;
         }
         else{
             relacoes_like_dislike[index].dislike = false;
