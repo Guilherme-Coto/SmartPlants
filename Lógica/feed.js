@@ -21,6 +21,8 @@ function carregaFeed(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let publicacoes_outros = publicacoes.filter(p => p.id_utilizador != user_atual.id); //filtra as publicações para não mostrar as do próprio
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+
 
     const div_esquerda = document.getElementById(DIV_ESQUERDA);
     const div_direita = document.getElementById(DIV_DIREITA);
@@ -29,7 +31,6 @@ function carregaFeed(){
 
     //vai percorrer toda a lista das publicações filtradas
     for(let i = 0; i < publicacoes_outros.length; i++){
-        console.log("ola")
         //cria a div de um post
         const div = document.createElement("div");
         div.classList.add("post");
@@ -50,12 +51,13 @@ function carregaFeed(){
 
         let count_like = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.like).length;
         let count_dislike = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.dislike).length;
+        let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_outros[i].id).length;
+
 
         //estrutura dos botões no post
         divBotoes.innerHTML = `<p><button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
                                 <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-                                <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"></button>12</p>
-                                <p><button class="verPost_btn">Ver Post</button>`
+                                <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"></button>${count_comentario}</p>`
         
         divBotoes.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes_outros[i].id);
@@ -63,8 +65,8 @@ function carregaFeed(){
         divBotoes.querySelector(".dislike_btn").addEventListener("click", function(){
             dislike(publicacoes_outros[i].id);
         });
-        divBotoes.querySelector(".verPost_btn").addEventListener("click", function(){
-            verPost(publicacoes_outros[i].id);
+        divBotoes.querySelector(".comentarios_btn").addEventListener("click", function(){
+            verComentarios(publicacoes_outros[i].id);
         });
 
         //adiciona os elementos à div post
@@ -83,14 +85,13 @@ function carregaFeed(){
 }
 
 //Função responsável por mostrar um dado post
-function verPost(id){
-    console.log(id);
+function verComentarios(id){
     const dialog = document.getElementById(DIALOG_VER_POST);
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar a lista de utilizadores ao localhost
 
-    let publicaco_atual = publicacoes.find(p => p.id = id); //encontra a publicação atual
+    let publicaco_atual = publicacoes.find(p => p.id == id); //encontra a publicação atual
 
     const divPost = document.createElement("div");
 
@@ -113,7 +114,20 @@ function verPost(id){
     let comentarios_post = comentarios.filter(c => c.id_publicacao == publicaco_atual.id);
 
     for(let i = 0; i < comentarios_post.length; i++){
-        
+        const user = utilizadores.find(u => u.id == comentarios_post[i].id_utilizador);
+
+        const divComentario = document.createElement("div");
+        divComentario.classList.add("comentario");
+        const spanUser = document.createElement("span");
+        spanUser.textContent = user.nome;
+        const imgUser = document.createElement("img");
+        imgUser.src = "../Imagens/ImagemPerfil/" + user.foto + ".jpg";
+        const comentario = document.createElement("p");
+        comentario.textContent = comentarios_post[i].conteudo;
+
+        divComentario.appendChild(spanUser);
+        divComentario.appendChild(comentario);
+        divComentarios.appendChild(divComentario);
     }
 
     const txtComentario = document.createElement("input");
@@ -123,8 +137,8 @@ function verPost(id){
     btnEnviarComentario.textContent = "Enviar comentário";
     btnEnviarComentario.addEventListener("click", function(){
         enviarComentario(publicaco_atual.id)
-    })
-    s
+    });
+    
     //botão de fechar
     const btnFechar = document.createElement("button");
     btnFechar.textContent = "Voltar";
@@ -150,6 +164,11 @@ function enviarComentario(id_post){
     let comentario = new Comentario(id, user_atual.id, id_post, texto);
     comentarios.push(comentario); //adiciona o novo comentário à lista
     localStorage.setItem("comentarios", JSON.stringify(comentarios)); //salva no localstorage
+
+    fechaDialogVerPost();
+    destroiFeed();
+    carregaFeed();
+    verComentarios(id_post);
 }
 
 //Função que fecha a dialog

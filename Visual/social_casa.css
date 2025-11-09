@@ -74,3 +74,18 @@ h3{ margin-left: 6%;}
 }
 
 .btns{padding-bottom: 1%; margin-bottom: 1.5vh;}
+
+/*Estilo dos comentários*/
+
+.comentario{
+    border: solid black 2px;
+    margin-bottom: 1vh;
+}
+
+.comentario span{
+    margin: 1vh;
+}
+
+.comentario p{
+    margin: 1vh;
+}
