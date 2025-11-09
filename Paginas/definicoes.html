@@ -10,6 +10,7 @@
     <script src="../Lógica/autenticacao.js"></script>
     <script type="module" src="../Lógica/rega_auto.js"></script>
     <script type="module" src="../Lógica/operacoes_utilizadores.js"></script>
+    <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Definições</title>
 </head>
@@ -20,7 +21,7 @@
             <a href="social_casa.html"><li>Social Plants</li></a>
             <a href="meu_jardim.html"><li>Meu Jardim</li></a>
             <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
-            <a><li><i class="fa-regular fa-bell"></i></li></a>
+            <a class="funcao_nao_implementada"><li><i class="fa-regular fa-bell"></i></li></a>
             <a href="definicoes.html"  class="active"><li ><i class="fa-solid fa-gear"></i></li></a>
         </ul>
     </nav>
@@ -38,29 +39,22 @@
                 <label for="a_max">A</label>
                 <p><label for="email">Email:</label></p>
                 <input type="text">
-            <p> Palavra-Passe: ********* <button> Editar </button></p>
+            <p> Palavra-Passe: ********* <button class="funcao_nao_implementada"> Editar </button></p>
             <h4> Privacidade </h4>
-            <p> Conta: <button> Privada </button> <button> Pública </button></p>
+            <p> Conta: <button class="funcao_nao_implementada"> Privada </button> <button class="funcao_nao_implementada"> Pública </button></p>
             <button id="btn_logout">Logout</button>
-
         </section>
         <section class="rega">
             <h2>Rega Automática</h2>
             <hr>
-
             <input type="radio" id="rega_sim" name="rega" value="sim"/>
             <label for="rega_sim">Sim</label>
-
             <input type="radio" id="rega_nao" name="rega" value="nao"/>
             <label for="rega_nao">Não</label>
-
             <hr>
-
             <div id="lista_rega"> </div>
-
-
             <p><button id="btn_nova_rega" disabled>Adicionar Nova Rega</button></p>
-            </section>
+        </section>
 
             <dialog id="dialog_rega">
                 <form id="form_rega">
