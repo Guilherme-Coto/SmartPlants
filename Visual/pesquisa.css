@@ -1,17 +1,3 @@
-.search-area {
-    margin-top: 11vh;
-    text-align: center;
-    padding: 10px;
-}
-
-.search-area input {
-    width: 70%;
-    padding: 10px;
-    font-size: 1rem;
-    border: 2px solid rgb(177, 192, 165);
-    border-radius: 8px;
-}
-
 .main-container {
     display: flex;
     margin-top: 20px;
