@@ -75,7 +75,7 @@
     margin-top: 1rem;
 }
 
-.planta .grupo_botoes button {
+.planta .grupo_botoes button , #btnEditarPlanta, #btnCancelarEditar{
     flex: 1;
     border: none;
     padding: 0.6rem 0;
@@ -106,29 +106,29 @@
     background-color: rgb(228, 151, 151);
 }
 
-#dialog_eliminar .btn_negar,#dialog_eliminar .btn_confirmar{  
+#dialog_eliminar .btn_negar,#dialog_eliminar .btn_confirmar, #btnEditarPlanta, #btnCancelarEditar{  
     width: 40%;
     font-weight: bold;
     transition:0.2s;
     padding: 2%;
 }
 
-#dialog_eliminar .btn_confirmar{    
+#dialog_eliminar .btn_confirmar, #btnCancelarEditar{    
     margin: 2vh 1vh ;
     color: rgb(59, 21, 21);
     background-color: rgb(228, 174, 174);
 }
 
-#dialog_eliminar .btn_confirmar:hover{
+#dialog_eliminar .btn_confirmar:hover, #btnCancelarEditar:hover{
     background-color: rgb(228, 151, 151);
 }
 
 
-#dialog_eliminar .btn_negar{
+#dialog_eliminar .btn_negar, #btnEditarPlanta{
     color: rgb(59, 85, 29);
     background-color: rgb(192, 218, 177);
     
 }
-#dialog_eliminar .btn_negar:hover{
+#dialog_eliminar .btn_negar:hover, #btnEditarPlanta:hover{
     background-color: rgb(169, 192, 153);
 }
