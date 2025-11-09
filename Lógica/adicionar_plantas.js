@@ -86,6 +86,8 @@ function mostrarPlantas(lista){
 
 //Função que adiciona uma planta
 function adicionarPlanta(especie){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+
     //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
     let id = plantas.length > 0 ? plantas[plantas.length - 1].id + 1 : 0;
@@ -93,7 +95,7 @@ function adicionarPlanta(especie){
     let nome = document.getElementById(TXT_NOME).value;
     let foto = plantas_db.find(p => p.especie == especie).imagem;
 
-    let planta = new Planta(id, nome,especie, 100,100,100,100,foto);
+    let planta = new Planta(id, nome,especie, 100,100,100,100,foto,user_atual.id);
     plantas.push(planta);
 
     //Guarda as plantas

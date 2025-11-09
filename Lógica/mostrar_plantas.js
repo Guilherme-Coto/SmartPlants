@@ -19,17 +19,21 @@ document.addEventListener("DOMContentLoaded", carregaPlantas);
 //Função que carrega as plantas todas que estão guardadas no localstorage
 function carregaPlantas(){
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
-    
-    for(let i = 0; i < plantas.length; i++){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+
+    let plantas_user = plantas.filter(p => p.id_utilizador == user_atual.id);    
+    console.log(plantas_user);
+
+    for(let i = 0; i < plantas_user.length; i++){
         //cria a div para a planta e adiciona a classe de estilo
         const entradaLista = document.createElement("div"); 
         entradaLista.classList.add("planta");
 
         //cria os elementos com as informações da planta
         const nomePlanta = document.createElement("span");
-        nomePlanta.textContent = "Nome: " + plantas[i].nome;
+        nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
         const especiePlanta = document.createElement("span");
-        especiePlanta.textContent = "Espécie: " + plantas[i].especie;
+        especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
         
         //cria a div dos botões
         const divBotoes = document.createElement("div");

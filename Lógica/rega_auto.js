@@ -118,10 +118,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function carregarPlantasRega(){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
 
     plantasOpcoesRega.innerHTML=""; //limpa as opcoes antigas pra rescrever novas caso haja alguma alteracao nas plantas
 
-    const plantasRega = JSON.parse(localStorage.getItem("plantas")) || []; //vai buscar as plantas a local storage, caso ainda nao tenha plantas cria um array vazio
+    let plantasRega = JSON.parse(localStorage.getItem("plantas")) || []; //vai buscar as plantas a local storage, caso ainda nao tenha plantas cria um array vazio
+    plantasRega = plantasRega.filter(pr => pr.id_utilizador == user_atual.id);
 
     if (plantasRega.length === 0){ //se nao houver nenhuma planta ainda
       const opcao = document.createElement("option");
@@ -143,6 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function adicionarRega(){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+
     //valores recebidos pela dialogbox
     let nomeRegaSelecionado = document.getElementById('nome_rega').value.trim();
     let plantaSelecionadas =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
@@ -150,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let horaSelecionada = document.getElementById('hora_rega').value; 
 
 
-    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada);//cria um objeto novo rega
+    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada, user_atual.id);//cria um objeto novo rega
 
     regas.push(rega); //coloca a nova rega no array regas
 
@@ -204,8 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function carregarRegas(){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
     const regasGuardadas = JSON.parse(localStorage.getItem("regas")) || [];
     regas = regasGuardadas; //guarda no array local
+    regas = regas.filter(r => r.id_utilizador == user_atual.id);
     regas.forEach(r => mostrarRegasLista(r));//mostra no html todas as regas guardadas
   }
 

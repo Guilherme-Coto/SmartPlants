@@ -3,7 +3,9 @@
 document.addEventListener("DOMContentLoaded", () => {
     // Pega as plantas do localStorage
     let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
-    plantas = plantas.slice(-7); // últimas 7 plantas
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+
+    plantas = plantas.filter(p => p.id_utilizador == user_atual.id).slice(-7); // últimas 7 plantas
 
     const topContainer = document.getElementById("mini_jardim_top");
     const bottomContainer = document.getElementById("mini_jardim_bottom");
