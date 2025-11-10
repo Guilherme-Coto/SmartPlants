@@ -34,6 +34,15 @@ function carregaPlantas(){
         nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
         const especiePlanta = document.createElement("span");
         especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
+        const estadoRega = document.createElement("span");
+        estadoRega.textContent = "Rega: " + plantas_user[i].estado_rega + "%"; /*Adcionei agr dps mudasse*/
+        const estadoLuz = document.createElement("span");
+        estadoLuz.textContent = "Luz: " + plantas_user[i].estado_luz + "%"; /*Adcionei agr dps mudasse*/
+        const estadoFertilizante = document.createElement("span");
+        estadoFertilizante.textContent = "Fertilizante: " + plantas_user[i].estado_fertilizante + "%"; /*Adcionei agr dps mudasse*/
+
+
+
         
         //cria a div dos botões
         const divBotoes = document.createElement("div");
@@ -60,6 +69,10 @@ function carregaPlantas(){
         //adiciona à div da planta
         entradaLista.appendChild(nomePlanta);
         entradaLista.appendChild(especiePlanta);
+        entradaLista.appendChild(estadoRega); /*Adcionei agr dps mudasse*/ 
+        entradaLista.appendChild(estadoLuz); /*Adcionei agr dps mudasse*/ 
+        entradaLista.appendChild(estadoFertilizante); /*Adcionei agr dps mudasse*/ 
+
         entradaLista.appendChild(divBotoes);
 
         //adiciona à div principal
