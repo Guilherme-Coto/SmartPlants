@@ -43,13 +43,12 @@ function carregaPublicacoesFeed(){
         const hr = document.createElement("hr");
         const conteudo = document.createElement("p");
         conteudo.textContent = publicacoes_pessoais[i].conteudo;
-        const btnVerPost = document.createElement("button");
-        btnVerPost.textContent = "Ver Post"
+
 
         post.appendChild(titulo);
         post.appendChild(hr);
         post.appendChild(conteudo);
-        post.appendChild(btnVerPost);
+ 
 
         feed.appendChild(post);
     }

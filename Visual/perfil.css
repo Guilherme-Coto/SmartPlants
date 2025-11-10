@@ -38,3 +38,19 @@
     padding: 4%;
     
 }
+
+#btn_editar_conta{
+    margin: 1vh;
+    text-align: center;
+    width: 80%;
+    margin-top: 10px;
+    margin-right: 10px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #3b6b3b;
+    color: white;
+     cursor: pointer;
+     font-weight: 500;
+     transition: background 0.3s;
+}
