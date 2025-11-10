@@ -14,6 +14,8 @@ const DIALOG_EDITAR_CONTA = "dialog_editar_conta";
 const FORM_EDITAR_CONTA = "form_editar_conta";
 const TXT_EDITAR = "nome_utilizador";
 const DIV_IMAGENS = "imagens_editar";
+const SPAN_SEGUIDOS = "spn_seguidos";
+const SPAN_SEGUIDORES = "spn_seguidores";
 
 let imagemSelecionada;
 
@@ -29,7 +31,7 @@ function carregaPublicacoesFeed(){
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
-    
+
     let feed = document.getElementById(POSTS_PESSOAIS);
 
     for(let i = 0; i < publicacoes_pessoais.length;i++){
@@ -57,9 +59,18 @@ function carregaPublicacoesFeed(){
 function carregaPerfilUtilizador(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
     
+    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
+    
+    //contagem dos seguidores e dos seguidos
+    let seguidores_count = seguidores.filter(s => s.id_seguido == user_atual.id).length; 
+    let seguidos_count = seguidores.filter(s => s.id_seguidor == user_atual.id).length;
+
+
     document.getElementById(NOME_PERFIL).textContent = user_atual.nome;
     document.getElementById(IMG_PERFIL).src = "../Imagens/ImagemPerfil/" + user_atual.foto + ".jpg"; //coloca a imagem no perfil
-    
+    document.getElementById(SPAN_SEGUIDORES).textContent = seguidores_count;
+    document.getElementById(SPAN_SEGUIDOS).textContent = seguidos_count;
+
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
     document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes_pessoais.length;

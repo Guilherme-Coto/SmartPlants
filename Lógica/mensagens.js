@@ -13,15 +13,25 @@ const MENSAGENS_ENVIADAS = "mensagens_enviadas";
 /* Eventos */
 document.addEventListener("DOMContentLoaded", carregarUtilizadoresMensagens);
 
-function carregarUtilizadoresMensagens(){
+function carregarUtilizadoresMensagens(){    
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
-    
+    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
+
     const principal = document.getElementById(LISTA_MENSAGENS);
     let primeiraVez = true;
 
-    for(let i = 0; i < utilizadores.length; i++){
-        if(utilizadores[i].id != user_atual.id){
+    let utilizadores_amigos = [];
+    utilizadores.forEach(u => {
+        seguidores.forEach(s =>{
+            if((u.id == s.id_seguido && user_atual.id == s.id_seguidor) || (u.id == s.id_seguidor && user_atual.id == s.id_seguido)){
+                utilizadores_amigos.push(u);
+            }
+        });
+    });
+
+    for(let i = 0; i < utilizadores_amigos.length; i++){
+        if(utilizadores_amigos[i].id != user_atual.id){
             const div = document.createElement("div");
             div.classList.add("user");
 
@@ -37,9 +47,9 @@ function carregarUtilizadoresMensagens(){
             });
 
             const img = document.createElement("img");
-            img.src = "../Imagens/ImagemPerfil/" + utilizadores[i].foto + ".jpg"; //coloca a imagem nas mensagens
+            img.src = "../Imagens/ImagemPerfil/" + utilizadores_amigos[i].foto + ".jpg"; //coloca a imagem nas mensagens
             const p_nome = document.createElement("p");
-            p_nome.textContent = utilizadores[i].nome;
+            p_nome.textContent = utilizadores_amigos[i].nome;
 
             div.appendChild(img);
             div.appendChild(p_nome);
