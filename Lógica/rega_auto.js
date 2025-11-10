@@ -178,6 +178,14 @@ document.addEventListener('DOMContentLoaded', () => {
     nomeSpan.textContent = rega.nome;
     regaDiv.appendChild(nomeSpan);
 
+    const diaSpan = document.createElement("span");
+    diaSpan.textContent= `Dias: ${rega.dia.join(",")}`;
+    regaDiv.appendChild(diaSpan);
+
+    const HoraSpan = document.createElement("span");
+    HoraSpan.textContent= `Horas: ${rega.hora}`;
+    regaDiv.appendChild(HoraSpan);
+
     const divBotoes = document.createElement("div");
     divBotoes.classList.add("grupo_botoes");
     regaDiv.appendChild(divBotoes);
@@ -260,6 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialogEliminar.showModal();
 
   }
+
 
   carregarPlantasRega();
   carregarRegas();
