@@ -102,6 +102,7 @@ h3{color: white;}
     border-radius: 8px;
     border: 2px solid #182c25;
     box-sizing: border-box;
+    overflow-x:hidden;
 }
 .mini-add {
     font-size: 32px; /* tamanho do + */
