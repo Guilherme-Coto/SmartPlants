@@ -50,7 +50,7 @@ button:hover{
 
 #dialog_rega{
   padding: 4vh;
-  width: 40%;
+  width: 50%;
   text-align: center;
 }
 #form_rega{
@@ -70,6 +70,8 @@ button:hover{
   flex-direction: column;
   justify-content: space-between;
   margin: 1.5vh;
+  
+  overflow-x: scroll;
 }
 .grupo_botoes {
   justify-content: space-evenly;

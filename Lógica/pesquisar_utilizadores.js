@@ -71,7 +71,7 @@ function pesquisaUtilizador(){
     }
     else{
         const filtrado = utilizadores.filter(u => {
-            const matchNome = u.nome.toLowerCase().includes(nome_pesquisar);
+            const matchNome = u.nome.toLowerCase().includes(nome_pesquisar.toLowerCase());
             return matchNome;
         });
         mostraUtilizadores(filtrado); //chama a função de mostrar utilizadores
