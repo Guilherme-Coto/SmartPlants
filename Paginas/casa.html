@@ -11,31 +11,38 @@
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Home</title>
 </head>
-<body>
-    <nav>
-       <ul>
-            <a href="casa.html" class="active"><li>Smart Plants</li></a>
-            <a href="social_casa.html"><li>Social Plants</li></a>
-            <a href="meu_jardim.html"><li>Meu Jardim</li></a>
-            <a href="tutorial.html"><li><i class="fa-solid fa-question"></i></li></a>
-            <a class="funcao_nao_implementada"><li><i class="fa-regular fa-bell"></i></li></a>
-            <a href="definicoes.html"><li><i class="fa-solid fa-gear"></i></li></a>
-        </ul> 
-    </nav>
-    
-    <section id="home-container">
-        <div id="mini-jardim-area">
-            <h2>Meu Jardim</h2>
-            <div id="mini_jardim_top" class="mini-grid-top"></div>
-            <div id="mini_jardim_bottom" class="mini-grid-bottom"></div>
-                <a id="verTudo" href="meu_jardim.html">Ver tudo</a>
+    <body>
+        <nav>
+            <a href="casa.html" class="active">Smart Plants</a>
+            <a href="social_casa.html">Social Plants </a>
+            <a href="meu_jardim.html"> Meu Jardim </a>
+            <p></p>
+            <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
+            <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
+            <a href="definicoes.html"><i class="fa-solid fa-gear"></i> </a>
+        </nav>
+
+        <div class="home">
+            <div class="topo">
+                <img id="imagem_fundo1" src="../Imagens/Outros/fundo1.jpg">
+                <div id="mini-jardim-area">
+                    <h3>Plantas Adicionadas Recentemente</h3>
+                    <div id="mini_jardim_top" class="mini-grid-top"></div>
+                    <div id="mini_jardim_bottom" class="mini-grid-bottom"></div>
+                    <a id="verTudo" href="meu_jardim.html">Ver tudo</a>
+                </div>
+            </div>
+            <div class="baixo">
+                <div id="tarefas-area">
+                    <h2>Tarefas</h2>
+                    <div id="tarefas-box">Nenhuma tarefa ainda.</div>
+                    <button class="btn-add-tarefa funcao_nao_implementada">+</button>
+                </div>
             </div>
 
-        <div id="tarefas-area">
-            <h2>Tarefas</h2>
-            <div id="tarefas-box">Nenhuma tarefa ainda.</div>
-            <button class="btn-add-tarefa funcao_nao_implementada">+</button>
         </div>
-    </section>
-</body>
+
+
+
+    </body>
 </html>

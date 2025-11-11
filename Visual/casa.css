@@ -1,103 +1,148 @@
-#home-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between; /* espaço entre as colunas */
-  padding: 20px;
-  width: 100%;
-  box-sizing: border-box;
+nav{
+    position:  fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8%;
+
+    margin: 0;
+    display: grid;
+    grid-template-columns: 12% 12% 12% 49% 5% 5% 5%;
+    z-index: 5;
+    background-color: #182c25;
+    color: white;
+    align-items: center;
+
+
 }
+
+nav a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    align-items: center;
+    transition: background-color 0.6s;
+    box-sizing: border-box;
+}
+
+
+nav a:hover{
+    background-color:#2c4c3b;
+}
+
+
+nav a.active{
+    background-color:#2c4c3b;
+}
+
+
+body{    
+    margin: 0;
+    padding: 0;
+}
+
+.topo{
+    width: 100%;
+    height: 50vh;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+#imagem_fundo1{
+    width: 100%;
+    height: 50vh;
+    object-fit: cover;
+    display: block;
+    z-index: -1;
+}
+
+
 
 #mini-jardim-area {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center; 
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    width: 90%;
+    text-align: center;
+    overflow-x: auto; /* scroll se precisar */
 }
 
-#tarefas-area {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center; 
-  border-left: 2px solid #d5e6c2;
-  padding-left: 20px;
-  box-sizing: border-box;
-}
-
-/* Grades do Mini Jardim */
-.mini-grid-top {
-    display: grid;
-    grid-template-columns: repeat(4, 70px); /* botão + 3 plantas */
+h3{color: white;}
+.mini-grid-top{
+    display: flex;
+    flex-direction: row;    
     gap: 12px;
     justify-content: center;
-    margin-bottom: 12px;
+    flex-wrap: nowrap;
 }
 
-.mini-grid-bottom {
-    display: grid;
-    grid-template-columns: repeat(4, 70px); /* até 4 plantas */
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 12px;
-}
+.mini-grid-bottom {display:none;}
+
 
 /* Plantas mini */
 .mini-planta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    
 }
 
 .mini-planta img {
-  width: 60px;
-  height: 60px;
-  border-radius: 8px;
-  object-fit: cover;
-  border: 2px solid #8cc47e;
-  transition: .25s;
+    background-color: rgba(73, 124, 98, 0.7);
+    width: 20vh;             /* nova largura */
+    height: 20vh;            /* nova altura */
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #182c25; /* borda escura */
+    transition: .25s;
 }
 
-/*.mini-planta img:hover {
-  transform: scale(1.07);
-}*/
+.mini-planta img:hover, .mini-add:hover{        
+    background-color: rgba(42, 73, 57, 0.5); 
+    border: 2px solid #325c4d;
+}
 
+/* Botão de adicionar planta */
 .mini-add {
-  width: 60px;
-  height: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 32px;
-  border-radius: 10px;
-  border: 2px dashed #4caf50;
-  cursor: pointer;
-  transition: 0.2s;
-  background: #f7fff6;
+    width: 20vh;             /* nova largura */
+    height: 20vh;            /* nova altura */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    border-radius: 10px;
+    border: 2px solid #182c25; /* borda escura */
+    cursor: pointer;
+    transition: 0.2s;
+    background-color: rgba(73, 124, 98, 0.5);
+    
 }
 
-.mini-add:hover {
-  background-color: #e7ffe7;
-}
-
+/* Botão "Ver Tudo" */
 #verTudo {
-  display: inline-block;
-  margin-top: 10px;
-  text-decoration: none;
-  background: #4caf50;
-  color: #fff;
-  padding: 6px 10px;
-  border-radius: 6px;
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    background-color: rgba(134, 196, 164, 0.5);
+    border: 2px solid #182c25;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.5s;
 }
-
-#tarefas-box {
-  margin-top: 15px;
-  text-align: center; 
-}
-
-.btn-add-tarefa {
-  width: 40px;
-  height: 40px;
-  font-size: 20px;
-  margin-top: 10px;
+#verTudo:hover{
+    background-color: rgba(42, 73, 57, 0.5); 
+    border: 2px solid #325c4d;
 }
