@@ -87,48 +87,45 @@ h3{color: white;}
     flex-wrap: nowrap;
 }
 
-.mini-grid-bottom {display:none;}
+
 
 
 /* Plantas mini */
-.mini-planta {
+.mini-planta, .mini-add {
+    width: 20vh;
+    height: 20vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 11px;
-    
-}
-
-.mini-planta img {
-    background-color: rgba(73, 124, 98, 0.7);
-    width: 20vh;             /* nova largura */
-    height: 20vh;            /* nova altura */
+    justify-content: center; /* centraliza o conteúdo verticalmente */
+    background-color: rgba(73, 124, 98, 0.5); /* só para visualização */
     border-radius: 8px;
+    border: 2px solid #182c25;
+    box-sizing: border-box;
+}
+.mini-add {
+    font-size: 32px; /* tamanho do + */
+    justify-content: center;
+    align-items: center;
+}
+.mini-planta img {
+    width: 12vh;   /* menor que o quadrado */
+    height: 12vh;
     object-fit: cover;
-    border: 2px solid #182c25; /* borda escura */
-    transition: .25s;
+
 }
 
-.mini-planta img:hover, .mini-add:hover{        
+.mini-planta span{
+  color:white;
+  font-size: 12px;
+  margin-top: 1vh;
+}
+.mini-planta:hover, .mini-add:hover{        
     background-color: rgba(42, 73, 57, 0.5); 
     border: 2px solid #325c4d;
 }
 
-/* Botão de adicionar planta */
-.mini-add {
-    width: 20vh;             /* nova largura */
-    height: 20vh;            /* nova altura */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 32px;
-    border-radius: 10px;
-    border: 2px solid #182c25; /* borda escura */
-    cursor: pointer;
-    transition: 0.2s;
-    background-color: rgba(73, 124, 98, 0.5);
-    
-}
+
 
 /* Botão "Ver Tudo" */
 #verTudo {
