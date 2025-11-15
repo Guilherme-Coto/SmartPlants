@@ -51,14 +51,14 @@ function carregaPlantas(){
         btnEliminar.textContent="Eliminar";
         btnEliminar.classList.add("btn_planta");
         btnEliminar.addEventListener("click", function() {
-            mostrarDialogParaEliminar(i);
+            mostrarDialogParaEliminar(plantas_user[i].id);
         });
 
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
         btnEditar.classList.add("btn_planta");
         btnEditar.addEventListener("click", function() {
-            mostrarDialogParaEditar(i);
+            mostrarDialogParaEditar(plantas_user[i].id);
         });
 
         //adiciona os botões à div de botões
@@ -82,9 +82,9 @@ function carregaPlantas(){
 
 //Função responsável por remover uma planta
 function removerPlanta(id){
-    //Vai buscar as plantas, caso não exista a lista de plantas cria uma nova
-    let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
-    plantas.splice(id,1); //remove o id
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+    let id_eliminar = plantas.findIndex(p => p.id == id)
+    plantas.splice(id_eliminar,1); //remove o id
     localStorage.setItem("plantas", JSON.stringify(plantas));
 
     location.reload(); //atualiza a página
@@ -136,15 +136,17 @@ function mostrarDialogParaEliminar(id){
 function mostrarDialogParaEditar(id){
     let dialog_editar = document.getElementById(DIALOG_EDITAR);
     let btnEditar = document.getElementById(BTN_EDITAR);
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+    let id_editar = plantas.findIndex(p => p.id == id)
+
     btnEditar.addEventListener("click", function(){
-        editarPlanta(id);
+        editarPlanta(id_editar);
     });
     let btnCancelarEditar = document.getElementById(BTN_CANCELAR_EDITAR);  
     btnCancelarEditar.addEventListener("click", fecharDialogEditar);
 
     //Aqui não é feita a criação de uma nova lista, porque para a chamada desta função deve existir uma entrada no localstorage
-    let plantas = JSON.parse(localStorage.getItem("plantas"));
-    document.getElementById(TXT_EDITAR_NOME).value = plantas[id].nome;
+    document.getElementById(TXT_EDITAR_NOME).value = plantas[id_editar].nome;
 
     dialog_editar.showModal();
 }

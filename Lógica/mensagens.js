@@ -108,16 +108,18 @@ function carregarMensagensDosUtilizadores(id){
 }
 
 function enviaMensagem(id){
-    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || []; //vai buscar as mensagens no localstorage
-    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
-    let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
     let texto = document.getElementById(TXT_MENSAGEM).value;
+    if(!texto.trim() == ""){
+        let mensagens = JSON.parse(localStorage.getItem("mensagens")) || []; //vai buscar as mensagens no localstorage
+        let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+        let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
 
-    let novaMensagem = new Mensagem(id_m, user_atual.id, id, texto); //cria uma nova mensagem
-    mensagens.push(novaMensagem);
-    localStorage.setItem("mensagens",JSON.stringify(mensagens));
+        let novaMensagem = new Mensagem(id_m, user_atual.id, id, texto); //cria uma nova mensagem
+        mensagens.push(novaMensagem);
+        localStorage.setItem("mensagens",JSON.stringify(mensagens));
 
-    document.getElementById(TXT_MENSAGEM).value = ""; //limpa o campo de mensagen
+        document.getElementById(TXT_MENSAGEM).value = ""; //limpa o campo de mensagen
 
-    carregarMensagensDosUtilizadores(id);
+        carregarMensagensDosUtilizadores(id);
+    }  
 }
