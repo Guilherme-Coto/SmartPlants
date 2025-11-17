@@ -1,4 +1,4 @@
-export class Lembrete{
+export class Tarefa{
     constructor(id, nome, descricao, dia, hora, id_utilizador){
         this.id = id;
         this.nome = nome;
