@@ -182,9 +182,13 @@ document.addEventListener('DOMContentLoaded', () => {
     diaSpan.textContent= `Dias: ${rega.dia.join(",")}`;
     regaDiv.appendChild(diaSpan);
 
-    const HoraSpan = document.createElement("span");
-    HoraSpan.textContent= `Horas: ${rega.hora}`;
-    regaDiv.appendChild(HoraSpan);
+    const horaSpan = document.createElement("span");
+    horaSpan.textContent= `Horas: ${rega.hora}`;
+    regaDiv.appendChild(horaSpan);
+
+    const plantaSpan = document.createElement("span");
+    plantaSpan.textContent = `Plantas: ${rega.planta.join(",")}`
+    regaDiv.appendChild(plantaSpan);
 
     const divBotoes = document.createElement("div");
     divBotoes.classList.add("grupo_botoes");
