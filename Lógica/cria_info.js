@@ -4,7 +4,7 @@ import { Publicacao } from "../Modelos/Publicacao.js";
 import { Utilizador } from "../Modelos/Utilizador.js";
 import { Mensagem } from "../Modelos/Mensagem.js";
 import { Comentario } from "../Modelos/Comentario.js";
-import { Like_Dislike } from "../Modelos/Like_Diskike.js";
+import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
 let users_db = []
 let posts_db = []
@@ -25,25 +25,25 @@ document.addEventListener("DOMContentLoaded", function(){
 
 //função assicrona que carrega os utilizadores do JSON 
 async function carregaUtilizadoresJSON() {
-  const resposta = await fetch('../utilizadores.json');
+  const resposta = await fetch('../Conteudos/utilizadores.json');
   users_db = await resposta.json();
 }
 
 //função assicrona que carrega as publicações do JSON
 async function carregaPublicacoesJSON() {
-    const resposta = await fetch('../posts.json');
+    const resposta = await fetch('../Conteudos/posts.json');
     posts_db = await resposta.json();
 }
 
 //função assicrona que carrega os comentários do JSON
 async function carregaComentariosJSON() {
-    const resposta = await fetch('../comentarios.json');
+    const resposta = await fetch('../Conteudos/comentarios.json');
     comentarios_db = await resposta.json();
 }
 
 //função assicrona que carrega os likes e dislikes do JSON
 async function carregaLikesDislikesJSON() {
-    const resposta = await fetch('../likes.json');
+    const resposta = await fetch('../Conteudos/likes.json');
     likes_db = await resposta.json();
 }
 
@@ -81,7 +81,7 @@ async function carregaPublicacoesIniciais() {
 
 //função assicrona que coloca os comentários dentro do localstorage
 async function carregaComentariosIniciais() {
-    await carregaComentariosJSON(); \1111
+    await carregaComentariosJSON();
 
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || [];
 

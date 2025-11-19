@@ -1,7 +1,7 @@
 //Script responsável pela lógica do feed
 
 import { Comentario } from "../Modelos/Comentario.js";
-import { Like_Dislike } from "../Modelos/Like_Diskike.js";
+import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
 "use strict";
 
@@ -197,7 +197,7 @@ function destroiFeed(){
     ultimoFilho = direita.lastElementChild;
     while(ultimoFilho){
         direita.removeChild(ultimoFilho);
-        ultimoFilho = esquerda.lastElementChild;
+        ultimoFilho = direita.lastElementChild;
     }
 }
 
@@ -208,8 +208,6 @@ function like(id_post){
 
     let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
     let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
-
-    console.log(index);
 
     if(index != -1){
         if(relacoes_like_dislike[index].like == false){
@@ -253,7 +251,7 @@ function dislike(id_post){
     }
     else{
         let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
-        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, true, false);
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, false, true);
         relacoes_like_dislike.push(nova_relacao);
     }
 
