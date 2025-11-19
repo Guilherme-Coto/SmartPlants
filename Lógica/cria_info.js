@@ -2,7 +2,7 @@
 import { Planta } from "../Modelos/Planta.js";
 import { Publicacao } from "../Modelos/Publicacao.js";
 import { Utilizador } from "../Modelos/Utilizador.js";
-import { Mensagem } from "../Modelos/Mensagem.js";
+import { Seguidor } from "../Modelos/Seguidor.js";
 import { Comentario } from "../Modelos/Comentario.js";
 import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
@@ -10,6 +10,7 @@ let users_db = []
 let posts_db = []
 let comentarios_db = []
 let likes_db = []
+let seguidores_db = []
 
 document.addEventListener("DOMContentLoaded", function(){
     if(!localStorage.getItem("inicio")){
@@ -17,6 +18,7 @@ document.addEventListener("DOMContentLoaded", function(){
         carregaPublicacoesIniciais();
         carregaComentariosIniciais();
         carregaLikesDislikesIniciais();
+        carregaSeguidoresIniciais();
         localStorage.setItem("inicio", false);
     }
 });
@@ -45,6 +47,12 @@ async function carregaComentariosJSON() {
 async function carregaLikesDislikesJSON() {
     const resposta = await fetch('../Conteudos/likes.json');
     likes_db = await resposta.json();
+}
+
+//função assicrona que carrega as relações de seguimento do JSON
+async function carregaSeguidoresJSON(){
+    const resposta = await fetch('../Conteudos/seguidos.json');
+    seguidores_db = await resposta.json();
 }
 
 /* Funções que adicionam contéudos ao localstorage */
@@ -107,4 +115,19 @@ async function carregaLikesDislikesIniciais() {
     }
 
     localStorage.setItem("relacoes_like_dislike", JSON.stringify(likes_dislikes));
+}
+
+//função assicrona que coloca as relações dos seguidores no localstorage
+async function carregaSeguidoresIniciais(){
+    await carregaSeguidoresJSON();
+
+    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
+
+    for(let i = 0; i < seguidores_db.length; i++){
+        let id = seguidores_db.length > 0 ? seguidores_db[seguidores_db.length - 1].id + 1 : 0;
+        const seguidor = new Seguidor(id, seguidores_db[i].id_seguido, seguidores_db[i].id_seguidor);
+        seguidores.push(seguidor);
+    }
+
+    localStorage.setItem("seguidores", JSON.stringify(seguidores));
 }
