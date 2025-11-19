@@ -12,8 +12,8 @@
 }
 
 .plant-card {
-    border: 1px solid rgb(200, 214, 195);
-    background-color: rgb(242, 247, 236);
+    border: 1px solid rgb(148, 173, 158);
+    background-color: rgb(199, 221, 205);
     padding: 10px;
     text-align: center;
     border-radius: 8px;
@@ -21,7 +21,8 @@
 }
 
 .plant-card:hover {
-    background-color: rgb(225, 236, 216);
+    border: 1px solid rgb(127, 153, 137);
+    background-color: rgb(180, 206, 187);    
     cursor: pointer;
 }
 
@@ -33,12 +34,12 @@
 
 .filters {
     width: 25%;
-    padding-left: 20px;
-    border-left: 2px solid rgb(225, 236, 216);
+    padding-left: 5vh;
+
 }
 
 .plant-card button.btn-add {
-    background-color: #8fbf77;
+    background-color: #1d3527;
     color: white;
     border: none;
     padding: 8px 14px;
@@ -53,8 +54,8 @@
 }
 
 .plant-card button.btn-add:hover {
-    background-color: #78a864;
-    transform: scale(1.04);
+    background-color: #30503d;
+    transform: scale(1.01);
 }
 
 .plant-card button.btn-add:active {

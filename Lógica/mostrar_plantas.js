@@ -62,8 +62,8 @@ function carregaPlantas(){
         });
 
         //adiciona os botões à div de botões
-        divBotoes.appendChild(btnEliminar);
         divBotoes.appendChild(btnEditar);
+        divBotoes.appendChild(btnEliminar);
         divBotoes.classList.add("grupo_botoes");
 
         //adiciona à div da planta
