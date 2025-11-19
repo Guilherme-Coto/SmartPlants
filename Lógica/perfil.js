@@ -82,20 +82,33 @@ function abrirDialogEditar(){
 
     document.getElementById(TXT_EDITAR).value = user_atual.nome;
 
-    const imagens = document.getElementById(DIV_IMAGENS).querySelectorAll("img"); //vai buscar as imagens todas
-    
-    for(let i = 0;i < imagens.length; i++){
-        imagens[i].addEventListener("click", function(){
-            imagens.forEach(i => i.classList.remove("selecionada")); //remove a imagem selecionada anterior
-            imagens[i].classList.add("selecionada"); //seleciona a nova imagem
-            imagemSelecionada = imagens[i].id; //guarda o id da imagem
+    const imagensDiv = document.getElementById(DIV_IMAGENS);
+    imagensDiv.innerHTML = ""; // limpar imagens antigas
+
+    for (let i = 1; i <= 11; i++) {
+        const img = document.createElement("img");
+        img.src = `../Imagens/ImagemPerfil/imagemPerfil${i}.jpg`;
+        img.id = `imagemPerfil${i}`;
+        img.classList.add("img_pfp");
+
+        imagensDiv.appendChild(img);
+    }
+
+    const imagens = imagensDiv.querySelectorAll("img");
+
+    imagens.forEach(img => {
+        img.addEventListener("click", function () {
+            imagens.forEach(i => i.classList.remove("selecionada"));
+            img.classList.add("selecionada");
+            imagemSelecionada = img.id;
         });
 
-
-        if (imagens[i].id == user_atual.foto){
-            imagens[i].click(); //seleciona a antiga 
+        // selecionar a imagem atual do utilizador
+        if (img.id === user_atual.foto) {
+            img.classList.add("selecionada");
+            imagemSelecionada = img.id;
         }
-    }
+    });
 
     dialog.showModal();
 }
