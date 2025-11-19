@@ -11,8 +11,8 @@ export class Mensagem{
     getEmissor(){
         return this.id_utilizador;
     }
-
+    
     getRecetor(){
         return this.id_recetor;
-    }
+    } 
 }

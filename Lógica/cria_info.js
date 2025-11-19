@@ -81,7 +81,7 @@ async function carregaPublicacoesIniciais() {
 
 //função assicrona que coloca os comentários dentro do localstorage
 async function carregaComentariosIniciais() {
-    await carregaComentariosJSON(); 
+    await carregaComentariosJSON(); \1111
 
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || [];
 
