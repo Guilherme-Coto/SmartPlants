@@ -139,3 +139,115 @@ i{
     border: 2px solid rgb(177, 192, 165);
     border-radius: 8px;
 }
+
+.notificacao-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/*A Bolinha Vermelha (Badge)*/
+.badge {
+    position: absolute;
+    top: -5px; 
+    right: -5px;   
+    background-color: #ff4444; 
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 50%;
+    border: 2px solid #182c25; 
+    display: none; /* O Javascript vai mudar isto para 'block' se houver notificações */
+    z-index: 2;
+}
+
+.notif-popup {
+    display: none;
+    position: absolute;
+    top: 30px;
+    right: 0;
+    width: 280px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.notif-popup.mostrar {
+    display: block !important;
+}
+
+.notif-header {
+    background-color: #182c25;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.notif-header span {
+    font-size: 10px;
+    text-decoration: underline;
+    cursor: pointer;
+    color: #ddd;
+}
+
+
+#notif-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+    transition: background 0.2s;
+}
+
+.notif-item:hover {
+    background-color: #f5f5f5;
+}
+
+.notif-item.unread {
+    background-color: #e8f5e9; 
+    border-left: 4px solid #2c4c3b; 
+}
+
+.notif-title {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    color: #333;
+}
+
+.notif-body {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+}
+
+.notif-time {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    text-align: right;
+    margin-top: 5px;
+}
+
+.notif-empty {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+}
