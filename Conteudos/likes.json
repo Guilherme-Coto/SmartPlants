@@ -1,0 +1,6002 @@
+[
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 33,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 7,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 35,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 64,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 48,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 76,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 99,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 86,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 119,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 37,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 43,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 80,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 12,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 51,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 113,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 10,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 82,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 47,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 65,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 94,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 2,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 98,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 117,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 33,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 73,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 112,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 1,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 62,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 77,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 34,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 125,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 52,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 93,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 125,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 17,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 42,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 47,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 80,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 46,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 70,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 40,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 55,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 36,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 50,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 72,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 66,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 22,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 71,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 137,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 129,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 46,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 136,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 86,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 101,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 49,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 114,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 23,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 39,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 39,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 52,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 79,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 74,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 129,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 140,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 113,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 106,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 63,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 1,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 8,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 69,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 125,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 65,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 95,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 125,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 71,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 31,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 80,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 11,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 117,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 15,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 111,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 54,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 11,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 93,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 112,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 97,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 37,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 41,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 24,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 51,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 43,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 51,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 25,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 108,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 19,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 52,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 7,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 22,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 35,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 60,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 116,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 93,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 11,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 127,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 13,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 5,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 124,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 70,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 70,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 90,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 67,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 103,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 95,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 99,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 77,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 38,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 120,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 4,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 33,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 96,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 82,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 82,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 85,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 66,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 107,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 83,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 68,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 114,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 112,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 40,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 66,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 60,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 26,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 113,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 121,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 114,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 4,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 41,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 111,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 125,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 59,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 61,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 66,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 138,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 78,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 43,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 134,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 39,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 7,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 87,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 64,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 32,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 123,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 86,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 86,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 77,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 111,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 83,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 110,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 130,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 124,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 65,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 8,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 94,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 80,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 130,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 82,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 107,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 128,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 104,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 107,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 81,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 62,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 26,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 84,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 75,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 112,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 8,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 25,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 137,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 10,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 10,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 110,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 60,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 84,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 34,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 2,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 95,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 52,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 17,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 30,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 75,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 128,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 126,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 66,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 39,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 29,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 11,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 114,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 120,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 101,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 38,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 107,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 94,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 36,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 25,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 30,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 42,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 66,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 70,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 27,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 13,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 11,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 126,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 40,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 77,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 5,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 47,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 48,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 68,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 44,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 132,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 85,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 94,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 65,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 85,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 117,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 79,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 19,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 102,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 43,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 128,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 83,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 38,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 83,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 63,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 120,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 59,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 123,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 6,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 66,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 84,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 115,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 91,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 36,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 6,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 19,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 58,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 35,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 112,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 136,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 1,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 87,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 36,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 4,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 78,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 45,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 104,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 136,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 121,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 4,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 21,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 67,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 36,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 118,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 63,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 89,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 73,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 109,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 28,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 114,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 128,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 123,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 59,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 106,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 138,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 134,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 14,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 116,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 135,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 32,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 100,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 21,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 84,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 6,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 94,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 51,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 119,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 76,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 134,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 4,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 116,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 64,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 81,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 62,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 29,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 2,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 27,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 102,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 48,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 33,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 129,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 78,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 124,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 98,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 34,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 116,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 104,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 83,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 15,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 59,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 121,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 75,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 22,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 130,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 122,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 113,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 14,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 58,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 134,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 2,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 54,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 4,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 41,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 0,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 118,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 72,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 1,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 29,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 76,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 31,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 59,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 77,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 101,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 107,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 128,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 58,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 107,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 111,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 131,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 39,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 104,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 42,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 16,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 127,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 105,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 47,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 12,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 47,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 68,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 16,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 89,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 7,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 44,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 91,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 42,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 131,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 22,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 53,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 62,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 53,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 85,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 14,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 99,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 14,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 91,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 124,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 48,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 9,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 52,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 109,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 75,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 37,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 39,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 115,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 39,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 89,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 6,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 122,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 48,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 96,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 33,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 97,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 8,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 97,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 105,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 15,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 47,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 73,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 87,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 99,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 101,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 122,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 37,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 68,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 24,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 111,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 37,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 94,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 139,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 111,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 39,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 75,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 42,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 64,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 8,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 93,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 14,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 8,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 24,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 102,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 9,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 17,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 81,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 130,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 38,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 68,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 137,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 63,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 84,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 56,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 106,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 104,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 129,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 12,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 88,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 1,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 105,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 21,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 131,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 102,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 111,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 0,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 56,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 127,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 140,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 96,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 97,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 105,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 30,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 51,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 119,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 93,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 39,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 5,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 24,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 133,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 74,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 118,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 59,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 64,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 46,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 73,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 21,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 79,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 61,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 76,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 81,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 62,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 40,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 53,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 65,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 56,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 112,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 16,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 71,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 101,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 105,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 17,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 140,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 120,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 50,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 55,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 90,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 23,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 131,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 1,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 43,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 104,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 125,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 32,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 49,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 91,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 3,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 67,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 3,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 78,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 75,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 65,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 102,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 92,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 119,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 123,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 124,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 25,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 47,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 30,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 78,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 15,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 138,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 140,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 90,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 132,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 37,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 126,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 34,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 5,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 137,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 79,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 3,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 125,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 33,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 31,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 95,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 56,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 74,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 125,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 129,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 102,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 21,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 55,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 114,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 118,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 40,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 120,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 118,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 41,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 47,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 36,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 55,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 1,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 19,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 111,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 123,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 73,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 120,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 78,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 58,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 122,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 112,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 117,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 17,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 97,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 130,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 14,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 0,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 134,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 136,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 72,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 129,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 133,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 38,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 129,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 75,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 100,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 47,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 63,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 63,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 76,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 69,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 32,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 96,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 50,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 96,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 32,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 81,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 66,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 119,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 95,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 140,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 27,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 45,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 88,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 53,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 37,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 25,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 127,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 32,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 83,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 121,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 125,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 121,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 81,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 131,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 57,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 129,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 41,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 53,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 25,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 87,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 87,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 38,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 71,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 97,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 83,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 50,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 128,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 52,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 56,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 129,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 80,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 124,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 58,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 57,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 112,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 123,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 16,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 51,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 43,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 7,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 137,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 52,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 120,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 98,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 25,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 14,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 113,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 15,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 62,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 48,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 116,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 118,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 37,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 57,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 86,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 113,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 63,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 101,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 104,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 44,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 67,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 75,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 59,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 127,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 25,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 119,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 81,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 57,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 81,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 67,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 3,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 3,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 31,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 9,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 9,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 39,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 113,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 132,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 70,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 36,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 78,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 94,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 29,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 69,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 99,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 8,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 81,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 104,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 43,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 24,
+        "id_publicacao": 26,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 56,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 132,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 131,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 124,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 132,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 80,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 139,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 58,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 130,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 134,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 113,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 113,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 49,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 102,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 119,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 67,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 70,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 59,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 61,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 71,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 19,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 118,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 105,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 63,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 3,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 48,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 131,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 71,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 50,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 91,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 67,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 100,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 106,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 126,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 127,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 115,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 16,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 61,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 104,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 43,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 53,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 103,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 93,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 53,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 122,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 58,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 80,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 14,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 37,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 77,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 15,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 66,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 54,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 41,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 21,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 117,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 134,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 12,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 24,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 26,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 38,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 31,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 16,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 33,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 128,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 112,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 62,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 25,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 138,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 128,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 98,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 139,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 49,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 54,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 6,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 94,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 41,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 8,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 17,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 82,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 57,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 56,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 64,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 18,
+        "id_publicacao": 15,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 63,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 135,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 65,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 67,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 43,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 135,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 120,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 3,
+        "id_publicacao": 82,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 107,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 77,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 95,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 108,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 45,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 38,
+        "id_publicacao": 102,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 98,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 95,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 69,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 132,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 10,
+        "id_publicacao": 1,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 31,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 90,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 20,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 39,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 99,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 94,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 80,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 70,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 72,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 27,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 35,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 102,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 85,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 134,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 130,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 33,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 12,
+        "id_publicacao": 51,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 105,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 38,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 113,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 95,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 139,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 90,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 12,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 19,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 26,
+        "id_publicacao": 94,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 17,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 47,
+        "id_publicacao": 46,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 36,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 12,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 49,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 41,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 92,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 8,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 136,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 109,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 9,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 57,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 109,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 53,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 55,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 112,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 105,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 130,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 48,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 37,
+        "id_publicacao": 12,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 32,
+        "id_publicacao": 18,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 4,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 12,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 12,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 0,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 74,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 25,
+        "id_publicacao": 54,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 11,
+        "id_publicacao": 130,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 74,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 0,
+        "id_publicacao": 62,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 42,
+        "id_publicacao": 43,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 14,
+        "id_publicacao": 28,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 111,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 107,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 8,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 6,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 92,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 40,
+        "id_publicacao": 26,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 29,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 76,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 89,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 60,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 15,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 6,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 117,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 96,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 58,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 140,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 48,
+        "id_publicacao": 127,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 140,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 130,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 23,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 27,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 21,
+        "id_publicacao": 65,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 34,
+        "id_publicacao": 0,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 86,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 48,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 75,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 107,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 31,
+        "id_publicacao": 76,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 43,
+        "id_publicacao": 137,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 36,
+        "id_publicacao": 61,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 81,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 27,
+        "id_publicacao": 34,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 44,
+        "id_publicacao": 4,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 49,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 106,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 7,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 28,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 133,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 45,
+        "id_publicacao": 69,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 20,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 5,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 52,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 13,
+        "id_publicacao": 124,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 9,
+        "id_publicacao": 10,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 49,
+        "id_publicacao": 104,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 7,
+        "id_publicacao": 30,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 126,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 39,
+        "id_publicacao": 50,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 41,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 57,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 133,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 6,
+        "id_publicacao": 77,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 2,
+        "id_publicacao": 26,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 75,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 19,
+        "id_publicacao": 73,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 114,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 4,
+        "id_publicacao": 116,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 15,
+        "id_publicacao": 108,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 23,
+        "id_publicacao": 108,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 29,
+        "id_publicacao": 134,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 17,
+        "id_publicacao": 114,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 35,
+        "id_publicacao": 128,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 30,
+        "id_publicacao": 99,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 22,
+        "id_publicacao": 89,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 46,
+        "id_publicacao": 122,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 16,
+        "id_publicacao": 76,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 20,
+        "id_publicacao": 45,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 28,
+        "id_publicacao": 71,
+        "like": false,
+        "dislike": true
+    },
+    {
+        "id_utilizador": 33,
+        "id_publicacao": 128,
+        "like": true,
+        "dislike": false
+    },
+    {
+        "id_utilizador": 1,
+        "id_publicacao": 11,
+        "like": false,
+        "dislike": true
+    }
+]

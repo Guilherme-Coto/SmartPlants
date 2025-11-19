@@ -28,7 +28,7 @@ function compareStrings(a, b) {
 
 //função assicrona que carrega as plantas do JSON 
 async function carregarPlantas() {
-  const resposta = await fetch('/../plantas.json');
+  const resposta = await fetch('../Conteudos/plantas.json');
   plantas_db = await resposta.json();
 }
 
