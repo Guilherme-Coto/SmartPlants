@@ -24,7 +24,7 @@ nav{
 
 }
 
-nav a{
+nav a,.notificacao-container{
     display: flex;
     align-items: center;
     justify-content: center;
