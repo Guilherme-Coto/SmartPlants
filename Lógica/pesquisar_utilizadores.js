@@ -26,6 +26,9 @@ function mostraUtilizadores(utilizadores_pesquisar){
     for(let i = 0; i < utilizadores_pesquisar.length; i++){
         if(user_atual.id != utilizadores_pesquisar[i].id){
             const div_utilizador = document.createElement("div");
+            div_utilizador.addEventListener("click", function(){
+                entrarPerfilOutro(utilizadores_pesquisar[i].id); //evento para mostrar outro perfil   
+            })
             const div_clickavel = document.createElement("div");
             div_utilizador.classList.add("utilizador_pesquisa");
             const nome = document.createElement("span");
@@ -110,4 +113,10 @@ function deixaDeSeguirUtilizador(id_seguido){
     localStorage.setItem("seguidores", JSON.stringify(seguidores)); //guarda no localstorage
 
     pesquisaUtilizador();
+}
+
+//Função que abre o perfil de outro utilizador
+function entrarPerfilOutro(id){
+    localStorage.setItem("perfil_pesquisado", id);
+    window.location.href = "../Paginas/social_perfil_outros.html";
 }
