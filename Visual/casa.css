@@ -207,7 +207,21 @@ h3{color: white;}
 
 }
 
+#btn_nova_tarefa{
+    background-color: #325c4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
 
+#btn_nova_tarefa:hover{
+    background-color: #27493d; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
 /* ----- GRID RESPONSIVO DAS TAREFAS ----- */
 #lista_tarefa {
     display: grid;

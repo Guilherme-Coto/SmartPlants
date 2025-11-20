@@ -240,20 +240,19 @@ button:hover {
 }
 
 #btn_nova_rega, #btn_logout{
-  background-color: #325c4d; /* verde escuro */
+    background-color: #325c4d;
     color: white;
     border: none;
     border-radius: 8px;
     padding: 10px 20px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    transition: background 0.2s, box-shadow 0.2s;
 }
 #btn_nova_rega:hover, #btn_logout:hover{    
     background-color: #27493d; 
 
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25
-    );
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
 #btn_nova_rega:disabled{
