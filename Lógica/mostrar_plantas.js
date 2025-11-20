@@ -19,6 +19,7 @@ const AGUA_INFO = "info_agua";
 const FERTILIZANTE_INFO = "info_fert";
 const BTN_FECHAR_INFO = "btnFecharInfo";
 const BTN_REGAR = "btnRegar";
+const BTN_FERTILIZAR = "btnFertilizar";
 
 /* Eventos */
 
@@ -210,6 +211,10 @@ function detalhesPlanta(id){
         regarPlanta(id);
     });
 
+    document.getElementById(BTN_FERTILIZAR).addEventListener("click", function(){
+        fertilizaPlanta(id);
+    });
+
     dialog.showModal();
 }
 
@@ -247,6 +252,19 @@ function regarPlanta(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
     plantas.find(p => p.id == id).estado_rega = 100;
     localStorage.setItem("plantas", JSON.stringify(plantas));    
+    recarregaPopUpInfos(id);
+}
+
+//Esta função coloca fertilizante na planta
+function fertilizaPlanta(id){
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+    plantas.find(p => p.id == id).estado_fertilizante = 100;
+    localStorage.setItem("plantas", JSON.stringify(plantas)); 
+    recarregaPopUpInfos(id);
+}
+
+//Função auxiliar para não repetir código de recarga
+function recarregaPopUpInfos(id){
     fechaDialogDetalhes();
     destroiCarregamento();
     carregaPlantas();
