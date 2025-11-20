@@ -19,16 +19,15 @@
     min-height: 40vh;
 }
 
-#adicionar_imagem,#submit{
+#submit{
     padding: 1% 1.5%;
     border: none;
-    background-color: #8fc46e;
+    background-color: #325c4d;
     color: white;
     cursor: pointer;
     transition: 0.2s;  
 
 }
 
-#adicionar_imagem:hover,#submit:hover{    
-    background-color: #7eb35d;
-}
+#submit:hover{    
+    background-color: #1f3f34;}
