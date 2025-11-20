@@ -37,7 +37,10 @@
             <a href="definicoes.html"><i class="fa-solid fa-gear"></i> </a>
         </nav>
 
+
         <div class="home">
+
+            <!-- Mini Jardim -->
             <div class="topo">
                 <img id="imagem_fundo1" src="../Imagens/Outros/fundo1.jpg">
                 <div id="mini-jardim-area">
@@ -47,6 +50,9 @@
                     <a id="verTudo" href="meu_jardim.html">Ver tudo</a>
                 </div>
             </div>
+
+
+            <!-- Tarefas -->
             <div class="baixo">
                 <div id="tarefas-area">
                     <div class="tarefas-header">
@@ -58,56 +64,53 @@
                     </div>
                     
                 </div>
+                
+                <dialog id="dialog_tarefa">
+                    <form id="form_tarefa">
+                        <h2>Nova Tarefa</h2>
+
+
+
+                        <label for="nome_tarefa"><h4>Nome da tarefa: </h4></label>
+                        <input type="text" id="nome_tarefa" name="nome_tarefa" required>
+
+                        <section>
+                        <label> <h4>Descrição da tarefa: </h4></label>
+                        <textarea id="descricao_tarefa" required></textarea>
+                        </section>
+                        
+                        <section>
+                        <label>Data:</label>
+                        <input type="date" id="dia_tarefa" required>
+                        </section>
+                        
+                        <section>
+                        <label>Hora:</label>
+                        <input type="time" id="hora_tarefa" required>
+                        </section>
+                    
+
+                        <menu>
+                            <button id="btn_guardar_tarefa" type="submit">Guardar</button>
+                            <button id="btn_cancelar_tarefa" type="button">Cancelar</button>
+                        </menu>
+                    </form>
+                </dialog>
+                
+                <dialog id="dialog_eliminar_tarefa">
+                    <p>Tem a certeza que quer eliminar esta tarefa?</p>
+                    <menu>
+                        <button id="btn_confirmar_eliminar_tarefa">Eliminar</button>
+                        <button id="btn_cancelar_eliminar_tarefa">Cancelar</button>
+                    </menu>
+                </dialog>
+
+
             </div>
 
             
 
 
         </div>
-
-        
-
-        <dialog id="dialog_tarefa">
-                <form id="form_tarefa">
-                    <h2>Nova Tarefa</h2>
-
-
-
-                    <label for="nome_tarefa"><h4>Nome da tarefa: </h4></label>
-                    <input type="text" id="nome_tarefa" name="nome_tarefa" required>
-
-                    <section>
-                    <label> <h4>Descrição da tarefa: </h4></label>
-                    <textarea id="descricao_tarefa" required></textarea>
-                    </section>
-                    
-                    <section>
-                    <label>Data:</label>
-                    <input type="date" id="dia_tarefa" required>
-                    </section>
-                    
-                    <section>
-                    <label>Hora:</label>
-                    <input type="time" id="hora_tarefa" required>
-                    </section>
-                   
-
-                    <menu>
-                        <button id="btn_guardar_tarefa" type="submit">Guardar</button>
-                        <button id="btn_cancelar_tarefa" type="button">Cancelar</button>
-                    </menu>
-                </form>
-            </dialog>
-            
-            <dialog id="dialog_eliminar_tarefa">
-                 <p>Tem a certeza que quer eliminar esta tarefa?</p>
-                <menu>
-                    <button id="btn_confirmar_eliminar_tarefa">Eliminar</button>
-                    <button id="btn_cancelar_eliminar_tarefa">Cancelar</button>
-                </menu>
-            </dialog>
-
-
-
     </body>
 </html>

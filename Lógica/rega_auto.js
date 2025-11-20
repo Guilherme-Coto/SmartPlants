@@ -223,12 +223,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     
 
-    btnEditar.classList.add("btn_rega");
+  btnEditar.classList.add("btn_rega_editar");
     btnEditar.addEventListener("click", () => { 
       editarRega(rega);
     });
 
-    btnEliminar.classList.add("btn_rega");
+  btnEliminar.classList.add("btn_rega_eliminar"); 
     btnEliminar.addEventListener("click", () => {
       eliminarRega(rega)
     });
