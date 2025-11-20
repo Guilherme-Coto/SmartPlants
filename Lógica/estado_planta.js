@@ -5,7 +5,7 @@
 /* Eventos */
 document.addEventListener("DOMContentLoaded", function(){
     setInterval(function(){
-        diminuiEstadoDasPlantas(5,5,5);
+        diminuiEstadoDasPlantas(5,5,2);
     }, 30000);
 });
 
@@ -18,11 +18,13 @@ function diminuiEstadoDasPlantas(percentagem_rega, percentagem_luz, percentagem_
     for(let i = 0; i < plantas.length; i++){
         if(plantas[i].id_utilizador == user_atual.id){
             if(plantas[i].estado_rega > 0){ //limita a 0
-                plantas[i].estado_rega-=percentagem_rega;
+                plantas[i].estado_rega -= percentagem_rega;
+            }
+            if(plantas[i].estado_fertilizante > 0){
+                plantas[i].estado_fertilizante -= percentagem_fertilizante;
             }
         }
     }
-
     
     localStorage.setItem("plantas", JSON.stringify(plantas)); //volta a guardar as plantas no localstorage
 }
