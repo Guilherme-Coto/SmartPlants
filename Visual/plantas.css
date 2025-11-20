@@ -30,6 +30,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 3;
 }
 
 #lista_plantas > a > button:hover {

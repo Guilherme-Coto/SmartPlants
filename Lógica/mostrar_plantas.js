@@ -62,14 +62,16 @@ function carregaPlantas(){
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent="Eliminar";
         btnEliminar.classList.add("btn_planta");
-        btnEliminar.addEventListener("click", function() {
+        btnEliminar.addEventListener("click", function(event) {
+            event.stopPropagation(); // evita abrir o popup da info
             mostrarDialogParaEliminar(plantas_user[i].id);
         });
 
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
         btnEditar.classList.add("btn_planta");
-        btnEditar.addEventListener("click", function() {
+        btnEditar.addEventListener("click", function(event) {
+            event.stopPropagation(); // evita abrir o popup da info
             mostrarDialogParaEditar(plantas_user[i].id);
         });
 
