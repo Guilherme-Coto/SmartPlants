@@ -3,34 +3,108 @@ import { Planta } from "../Modelos/Planta.js";
 import { Publicacao } from "../Modelos/Publicacao.js";
 import { Utilizador } from "../Modelos/Utilizador.js";
 import { Mensagem } from "../Modelos/Mensagem.js";
+import { Comentario } from "../Modelos/Comentario.js";
+import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
+let users_db = []
+let posts_db = []
+let comentarios_db = []
+let likes_db = []
 
 document.addEventListener("DOMContentLoaded", function(){
     if(!localStorage.getItem("inicio")){
-        let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; 
-        let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; 
-        let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
-
-        let utilizador = new Utilizador(0, "Alberto", "alberto@gmail.com", "123", "ImagemPerfil1");
-        let utilizador2 = new Utilizador(1, "Zumbelina", "zumbelina@gmail.com", "123", "ImagemPerfil4");
-
-        utilizadores.push(utilizador);
-        utilizadores.push(utilizador2);
-
-        let publicacao = new Publicacao(0,0,"As 3 Melhores Plantas para Quartos com Pouca Luz", "Eu acho que plantas são bastante interessantes");
-        let publicacao2 = new Publicacao(1,1,"Plantas Amigas da Seca para Jardins no Sul do País", "Com a situação de seca extrema que se vive no Alentejo e no Algarve, acho fundamental discutir o uso de plantas de baixa manutenção hídrica nos nossos espaços exteriores. Temos de evitar relvados e espécies exóticas que exigem demasiada água. Tenho investido em plantas nativas ou adaptadas ao clima mediterrânico, como a Esteva (Cistus ladanifer), o Alecrim (Rosmarinus officinalis) e certas variedades de Lavanda. Elas sobrevivem perfeitamente com pouca rega, florescem lindamente e ainda ajudam a biodiversidade local. Quais são as vossas favoritas e onde as compram?");
-
-        publicacoes.push(publicacao);
-        publicacoes.push(publicacao2);
-
-        let mensagem = new Mensagem(0,0,2,"Olá, conseguias ajudar-me com uma planta?");
-
-        mensagens.push(mensagem)
-
-        localStorage.setItem("utilizadores", JSON.stringify(utilizadores));
-        localStorage.setItem("publicacoes", JSON.stringify(publicacoes));
-        localStorage.setItem("mensagens", JSON.stringify(mensagens));
-
+        carregaUtilizadoresIniciais();
+        carregaPublicacoesIniciais();
+        carregaComentariosIniciais();
+        carregaLikesDislikesIniciais();
         localStorage.setItem("inicio", false);
     }
 });
+
+/* Funções que carregam contéudos dos ficheiros JSON */
+
+//função assicrona que carrega os utilizadores do JSON 
+async function carregaUtilizadoresJSON() {
+  const resposta = await fetch('../Conteudos/utilizadores.json');
+  users_db = await resposta.json();
+}
+
+//função assicrona que carrega as publicações do JSON
+async function carregaPublicacoesJSON() {
+    const resposta = await fetch('../Conteudos/posts.json');
+    posts_db = await resposta.json();
+}
+
+//função assicrona que carrega os comentários do JSON
+async function carregaComentariosJSON() {
+    const resposta = await fetch('../Conteudos/comentarios.json');
+    comentarios_db = await resposta.json();
+}
+
+//função assicrona que carrega os likes e dislikes do JSON
+async function carregaLikesDislikesJSON() {
+    const resposta = await fetch('../Conteudos/likes.json');
+    likes_db = await resposta.json();
+}
+
+/* Funções que adicionam contéudos ao localstorage */
+
+//função assicrona que coloca os utilizadores dentro do localstorage
+async function carregaUtilizadoresIniciais(){
+    await carregaUtilizadoresJSON();
+    
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
+
+    for(let i = 0; i < users_db.length; i++){
+        let id = utilizadores.length > 0 ? utilizadores[utilizadores.length - 1].id + 1 : 0;
+        const utilizador = new Utilizador(id, users_db[i].nome, users_db[i].email, users_db[i].password, users_db[i].foto);
+        utilizadores.push(utilizador);
+    }
+
+    localStorage.setItem("utilizadores", JSON.stringify(utilizadores));
+}
+
+//função assicrona que coloca as publicações dentro do localstorage
+async function carregaPublicacoesIniciais() {
+    await carregaPublicacoesJSON();
+
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || [];
+
+    for(let i = 0; i < posts_db.length; i++){
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        const publicacao = new Publicacao(id, posts_db[i].id_utilizador, posts_db[i].titulo, posts_db[i].conteudo);
+        publicacoes.push(publicacao);        
+    }
+
+    localStorage.setItem("publicacoes", JSON.stringify(publicacoes));
+}
+
+//função assicrona que coloca os comentários dentro do localstorage
+async function carregaComentariosIniciais() {
+    await carregaComentariosJSON();
+
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || [];
+
+    for(let i = 0; i < comentarios_db.length; i++){
+        let id = comentarios.length > 0 ? comentarios[comentarios.length - 1].id + 1 : 0;
+        const comentario = new Comentario(id, comentarios_db[i].id_utilizador, comentarios_db[i].id_publicacao, comentarios_db[i].conteudo);
+        comentarios.push(comentario);
+    }
+
+    localStorage.setItem("comentarios", JSON.stringify(comentarios));
+}
+
+//função assicrona que coloca os likes e dislikes das publicações no localstorage
+async function carregaLikesDislikesIniciais() {
+    await carregaLikesDislikesJSON();
+    
+    let likes_dislikes = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+
+    for(let i = 0; i < likes_db.length; i++){
+        let id = likes_db.length > 0 ? likes_db[likes_db.length - 1].id + 1 : 0;
+        const like_dislike = new Like_Dislike(id, likes_db[i].id_utilizador, likes_db[i].id_publicacao, likes_db[i].like, likes_db[i].dislike);
+        likes_dislikes.push(like_dislike);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(likes_dislikes));
+}

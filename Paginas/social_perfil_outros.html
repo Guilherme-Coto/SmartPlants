@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../Visual/social_geral.css">
+    <link rel="stylesheet" href="../Visual/perfil.css">
+    <script src="../Lógica/autenticacao.js"></script>
+    <script type="module" src="../Lógica/perfil.js"></script>
+    <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
+    <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+    <title>Social Plants</title>
+</head>
+<body>
+    <nav> 
+            <a href="casa.html"> Smart Plants </a>
+            <a href="social_casa.html" > Social Plants </a>
+            <p></p>
+            <a href="social_publicar.html"> Novo Post </a>
+            <a href="social_pesquisa.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="social_mensagens.html" >  <img src="../Imagens/Icons/mensagens.png"></a>
+            <a href="social_perfil_pessoal.html"  class="active"> <img src="../Imagens/Icons/user.png"> </a>
+            <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
+            <a href="definicoes.html"><i class="fa-solid fa-gear"></i></a>
+    </nav>
+   <section class="top">
+        <div class="imagemPerfil"> 
+            <img id="imagemPerfil" src="../Imagens/ImagemPerfil/imagemPerfil1.jpg">
+        </div>
+        <div class="info">
+            <div class="p1">
+                <h2 id="nome_perfil">Xx_miau_xX</h2>
+                <p>A seguir: <span id="spn_seguidos">[]</span></p>
+                <p>Seguidores: <span id="spn_seguidores">[]</span></p>
+                <p id="numero_posts">Posts: 3</p> 
+            </div>
+            <div class="p2"> <p id="bio">bio</p> </div>
+            <div class="p3">  <p>//////////////////---  Nível 3</p> </div>
+        </div>
+        <button id="btn_editar_conta">Editar Conta</button>
+        <dialog id="dialog_editar_conta">
+            <form id="form_editar_conta">
+                <label for="nome_utilizador">Nome: </label>
+                <input type="text" id="nome_utilizador" name="nome_utilizador_r" required><br>
+                <div class="imagens-opcoes" id="imagens_editar">
+                    <img id="imagemPerfil1" src="../Imagens/ImagemPerfil/imagemPerfil1.jpg" alt="Imagem 1">
+                    <img id="imagemPerfil2" src="../Imagens/ImagemPerfil/imagemPerfil2.jpg" alt="Imagem 2">
+                    <img id="imagemPerfil3" src="../Imagens/ImagemPerfil/imagemPerfil3.jpg" alt="Imagem 3">
+                    <img id="imagemPerfil4" src="../Imagens/ImagemPerfil/imagemPerfil4.jpg" alt="Imagem 4">
+                    <img id="imagemPerfil5" src="../Imagens/ImagemPerfil/imagemPerfil5.jpg" alt="Imagem 5">
+                </div>
+                <input type="submit">
+            </form>
+        </dialog>
+    </section>
+    <section id="posts_pessoais"> 
+        <h2> Posts </h2>
+        <p> </p>      
+    </section>
+</body>
+</html>

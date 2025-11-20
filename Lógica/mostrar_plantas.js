@@ -32,6 +32,8 @@ function carregaPlantas(){
         //cria os elementos com as informações da planta
         const nomePlanta = document.createElement("span");
         nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
+        const fotoPlanta = document.createElement("img");
+        fotoPlanta.src = `../Imagens/Plantas/${plantas_user[i].foto}`;
         const especiePlanta = document.createElement("span");
         especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
         const estadoRega = document.createElement("span");
@@ -68,6 +70,7 @@ function carregaPlantas(){
 
         //adiciona à div da planta
         entradaLista.appendChild(nomePlanta);
+        entradaLista.appendChild(fotoPlanta);
         entradaLista.appendChild(especiePlanta);
         entradaLista.appendChild(estadoRega); /*Adcionei agr dps mudasse*/ 
         entradaLista.appendChild(estadoLuz); /*Adcionei agr dps mudasse*/ 
