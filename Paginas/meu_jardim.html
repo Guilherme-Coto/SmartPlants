@@ -8,6 +8,7 @@
     <script type="module" src="../Lógica/mostrar_plantas.js"></script>
     <script src="../Lógica/autenticacao.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
+    <script src="../Lógica/estado_planta.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     <title>Meu Jardim</title>
 </head>
@@ -24,23 +25,24 @@
 
     <section>
         <div id="lista_plantas">
-            <a href="adicionar_planta.html"><button>+</button></a>
-            <dialog id="dialog_eliminar"></dialog>
-            <!--Dialog de editar uma planta-->
-            <dialog id="dialog_editar">
-                <h3>Quer editar a sua planta?</h3>
-                <form>
-                    <label for="txtEditarNome">Nome da Planta: </label>
-                    <input type="text" id="txtEditarNome">
-                    <label for="txtEditarEspecie">Espécie da Planta: </label>
-                    <select id="txtEditarEspecie"></select>
-                    <div>
-                        <button id="btnEditarPlanta">Confirmar</button>
-                        <button id="btnCancelarEditar">Cancelar</button>
-                    </div>
-                </form>
-            </dialog>
+            <a id="a_adicionar" href="adicionar_planta.html"><button>+</button></a>
         </div>
+
+        <dialog id="dialog_eliminar"></dialog>
+        <!--Dialog de editar uma planta-->
+        <dialog id="dialog_editar">
+            <h3>Quer editar a sua planta?</h3>
+            <form>
+                <label for="txtEditarNome">Nome da Planta: </label>
+                <input type="text" id="txtEditarNome">
+                <label for="txtEditarEspecie">Espécie da Planta: </label>
+                <select id="txtEditarEspecie"></select>
+                <div>
+                    <button id="btnEditarPlanta">Confirmar</button>
+                    <button id="btnCancelarEditar">Cancelar</button>
+                </div>
+            </form>
+        </dialog>
 
         <!-- POPUP com os detalhes da planta -->
         <dialog id="dialog_info" class="dialog_info">
@@ -52,6 +54,7 @@
                 <p><strong>Água:</strong> <span id="info_agua"></span>%</p>
                 <p><strong>Fertilizante:</strong> <span id="info_fert"></span>%</p>
                 <button id="btnFecharInfo">Fechar</button>
+                <button id="btnRegar">Regar</button>
             </div>
         </dialog>
     </section>    

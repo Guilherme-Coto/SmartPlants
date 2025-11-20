@@ -95,7 +95,7 @@ function adicionarPlanta(especie){
     let nome = document.getElementById(TXT_NOME).value;
     let foto = plantas_db.find(p => p.especie == especie).imagem;
 
-    let planta = new Planta(id, nome,especie, 100,100,100,100,foto,user_atual.id);
+    let planta = new Planta(id, nome,especie, 100,foto,user_atual.id);
     plantas.push(planta);
 
     //Guarda as plantas

@@ -1,4 +1,4 @@
-import { Planta } from "../Modelos/Planta.js";
+//Script responsável por mostrar as plantas e operações inerentes
 
 "use strict";
 
@@ -18,11 +18,18 @@ const LUZ_INFO = "info_luz";
 const AGUA_INFO = "info_agua";
 const FERTILIZANTE_INFO = "info_fert";
 const BTN_FECHAR_INFO = "btnFecharInfo";
+const BTN_REGAR = "btnRegar";
 
 /* Eventos */
 
 //Evento do carregamento da página
-document.addEventListener("DOMContentLoaded", carregaPlantas);
+document.addEventListener("DOMContentLoaded", function(){
+    carregaPlantas();
+    setInterval(function(){
+        destroiCarregamento();
+        carregaPlantas();
+    }, 30000);
+});
 
 document.getElementById(BTN_FECHAR_INFO).addEventListener("click", fechaDialogDetalhes);
 
@@ -194,6 +201,9 @@ function detalhesPlanta(id){
     document.getElementById(AGUA_INFO).textContent = planta.estado_rega;
     document.getElementById(FERTILIZANTE_INFO).textContent = planta.estado_fertilizante;
 
+    document.getElementById(BTN_REGAR).addEventListener("click", function(){
+        regarPlanta(id);
+    });
 
     dialog.showModal();
 }
@@ -201,5 +211,39 @@ function detalhesPlanta(id){
 //Esta função fecha a dialog dos detalhes da planta
 function fechaDialogDetalhes(){
     const dialog = document.getElementById(DIALOG_INFORMACOES);
+    
+    //clonar o botão para remover os eventos
+    const btnRegar = document.getElementById(BTN_REGAR);
+    const clone = btnRegar.cloneNode(true)
+
+
     dialog.close();
+}
+
+//Esta função vai "destroir" a página das plantas
+function destroiCarregamento(){
+    const lista = document.getElementById(LISTA_PLANTAS);
+    let ultimoFilho = lista.lastElementChild;
+
+    //clona o <a> já que ele vai ser removido
+    const aManter = document.getElementById("a_adicionar");
+    const clone = aManter.cloneNode(true)
+
+    while(ultimoFilho){
+        lista.removeChild(ultimoFilho);
+        ultimoFilho = lista.lastElementChild;
+    }
+
+    lista.append(clone); //volta a meter o clone do a
+}
+
+//Esta função rega a planta
+function regarPlanta(id){
+    let plantas = JSON.parse(localStorage.getItem("plantas"));
+    plantas.find(p => p.id == id).estado_rega = 100;
+    localStorage.setItem("plantas", JSON.stringify(plantas));    
+    fechaDialogDetalhes();
+    destroiCarregamento();
+    carregaPlantas();
+    detalhesPlanta(id);
 }
