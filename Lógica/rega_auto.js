@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let diaSelecionado = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(chk => chk.value);
     let horaSelecionada = document.getElementById('hora_rega').value; 
 
-    let contadorChave = `contador_regas${user_atual.id}`;
+    
     const idRega = parseInt(localStorage.getItem("contador_regas") || "0") + 1;
     localStorage.setItem("contador_regas", idRega); //contador para cada rega ter um id diferente
 
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function mostrarRegasLista(rega){
 
     const regaDiv = document.createElement("div");
-    regaDiv.classList.add("rega-item");
+    regaDiv.classList.add("rega_item");
     listaRega.appendChild(regaDiv);
 
     const nomeSpan = document.createElement("span");
@@ -214,16 +214,19 @@ document.addEventListener('DOMContentLoaded', () => {
     btnEditar.textContent = "Editar";
     divBotoes.appendChild(btnEditar);
 
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    divBotoes.appendChild(btnEliminar);
+    
+
+    //os event listeners sao aqui pq foram criados dentro da funcao
+
+    
+
     btnEditar.classList.add("btn_rega");
     btnEditar.addEventListener("click", () => { 
       editarRega(rega);
     });
-
-    //os event listeners sao aqui pq foram criados dentro da funcao
-
-    const btnEliminar = document.createElement("button");
-    btnEliminar.textContent = "Eliminar";
-    divBotoes.appendChild(btnEliminar);
 
     btnEliminar.classList.add("btn_rega");
     btnEliminar.addEventListener("click", () => {

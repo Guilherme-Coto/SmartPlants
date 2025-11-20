@@ -131,10 +131,6 @@ function mostrarDialogParaEliminar(id){
     dialog_eliminar.showModal();
 }
 
-
-
-
-
 //Função que mostra uma dialog de form para editar a planta
 function mostrarDialogParaEditar(id){
     let dialog_editar = document.getElementById(DIALOG_EDITAR);
