@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Visual/geral.css">
+    <link rel="stylesheet" href="../Visual/registo.css">
     <script type="module" src="../Lógica/operacoes_utilizadores.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
@@ -19,7 +20,7 @@
             <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
             <a href="definicoes.html" ><i class="fa-solid fa-gear"></i> </a>
     </nav>
-    <section>
+    <section class="box">
         <h1>Login</h1>
         <form id="form_login">
             <label for="email_utilizador_r">Email: </label>
@@ -27,9 +28,9 @@
             <label for="password_utilizador_r">Password: </label>
             <input type="password" id="password_utilizador_r" name="password_utilizador_r" required><br>
             <span id="spn_erro"></span><br>
-            <input type="submit">
+            <input type="submit" value="Confirmar">        
         </form>
-        <a href="registo.html">Não tem conta? Crie um utilizador aqui aqui!</a>
+        <a class="trocar" href="registo.html">Não tem conta? Crie um utilizador aqui aqui!</a>
     </section>
 </body>
 </html>

@@ -1,6 +1,9 @@
 .imagens-opcoes {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    
 }
 
 .imagens-opcoes img {
@@ -14,6 +17,56 @@
 }
 
 .imagens-opcoes img.selecionada {
-    border-color: #4CAF50; 
+    border-color: #182c25; 
     transform: scale(1.05);
+}
+
+.box{
+    margin: auto;
+    margin-top:  15vh;
+    padding: 5vh;
+    width: 70%;
+    border: 1px solid #182c25;
+    border-radius: 20px;
+    box-shadow: 0 5px 6px 0 rgba(0,0,0,0.5);
+
+}
+
+.box h1{
+    color: #2c4c3b;
+}
+
+.box input[type="submit"]{
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    background-color: #182c25;
+    border: 2px solid #182c25;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+    margin-bottom: 1vh;
+
+}
+.box input[type="submit"]:hover{
+    background-color:rgb(51, 90, 76);
+    border: 2px solid #182c25;
+
+}
+
+#form_registo,#form_login{
+    display: flex;
+    flex-direction: column;
+    gap: 0.2vh;
+}
+
+.box span, label{
+    margin-bottom: 1vh;
+}
+
+.trocar{
+    text-decoration: none;
+    color: #2c4c3b;
+    font-style: italic;
 }
