@@ -52,6 +52,7 @@ body{
     position: relative;
     overflow: hidden;
     text-align: center;
+    margin-bottom: 5vh;
 }
 
 #imagem_fundo1{
@@ -75,8 +76,32 @@ body{
     z-index: 2;
     width: 90%;
     text-align: center;
-    overflow-x: auto; /* scroll se precisar */
+    overflow-x: auto; 
 }
+
+/* Scrollbar horizontal */
+#mini-jardim-area::-webkit-scrollbar {
+    margin: 2.5vh;
+    height: 1vh; 
+}
+
+/* fundo */
+#mini-jardim-area::-webkit-scrollbar-track {
+    background: rgb(61, 109, 84);
+    border-radius: 10px;
+}
+
+/* parte que desliza */
+#mini-jardim-area::-webkit-scrollbar-thumb {
+    background-color: rgba(42, 73, 57);
+    border-radius: 10px;
+}
+
+/* quando hover*/
+#mini-jardim-area::-webkit-scrollbar-thumb:hover {
+    background-color:#558069;
+}
+
 
 h3{color: white;}
 .mini-grid-top{
@@ -95,29 +120,33 @@ h3{color: white;}
     width: 20vh;
     height: 20vh;
     display: flex;
+ 
     flex-direction: column;
     align-items: center;
-    justify-content: center; /* centraliza o conteúdo verticalmente */
-    background-color: rgba(73, 124, 98, 0.5); /* só para visualização */
+    justify-content: center; 
+    background-color: rgba(220, 241, 220, 0.8); 
     border-radius: 8px;
     border: 2px solid #182c25;
     box-sizing: border-box;
     overflow-x:hidden;
+    transition: 0.4s;
 }
 .mini-add {
-    font-size: 32px; /* tamanho do + */
+    font-size: 32px;
     justify-content: center;
     align-items: center;
+    cursor: pointer;
 }
 .mini-planta img {
-    width: 12vh;   /* menor que o quadrado */
+    width: 12vh;  
     height: 12vh;
     object-fit: cover;
 
 }
 
 .mini-planta span{
-  color:white;
+  color:rgba(42, 73, 57);
+  font-weight: bold;
   font-size: 12px;
   margin-top: 1vh;
 }
@@ -139,8 +168,296 @@ h3{color: white;}
     padding: 6px 10px;
     border-radius: 6px;
     transition: 0.5s;
+    margin-bottom: 1vh;
 }
 #verTudo:hover{
     background-color: rgba(42, 73, 57, 0.5); 
     border: 2px solid #325c4d;
 }
+
+
+
+/*  -- TAREFAS --  */
+
+.tarefas-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    margin-bottom: 2vh;
+}
+
+#tarefas-area {
+    margin: auto;
+    width: 80%; 
+    padding: 5vh 0;
+}
+
+#tarefas-box {
+    margin-top: 2vh;
+    display: grid;
+    gap: 2vh 3vh;    
+                      
+}
+
+.tarefa_conteudo{
+    display: grid;
+    grid-template-columns: auto 1fr ;
+    gap: 1.5vh;
+    align-items: start;
+
+}
+
+#btn_nova_tarefa{
+    background-color: #325c4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+#btn_nova_tarefa:hover{
+    background-color: #27493d; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+/* ----- GRID RESPONSIVO DAS TAREFAS ----- */
+#lista_tarefa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2vh; /* espaço entre as tarefas */
+    width: 100%;
+}
+
+/* ----- CARD DAS TAREFAS ----- */
+#lista_tarefa .tarefa_item {
+    background-color: #e3f0e8;
+    overflow-x: auto;
+    border-left: 5px solid #325c4d;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#lista_tarefa .tarefa_item::-webkit-scrollbar {
+    margin: 2.5vh;
+    height: 1vh; 
+}
+
+/* fundo */
+#lista_tarefa .tarefa_item::-webkit-scrollbar-track {
+    background: rgb(61, 109, 84);
+    border-radius: 10px;
+}
+
+/* parte que desliza */
+#lista_tarefa .tarefa_item::-webkit-scrollbar-thumb {
+    background-color: rgba(42, 73, 57);
+    border-radius: 10px;
+}
+
+/* quando hover*/
+#lista_tarefa .tarefa_item::-webkit-scrollbar-thumb:hover {
+    background-color:#558069;
+}
+
+/* Hover das tarefas */
+#lista_tarefa .tarefa_item:hover {
+    transform: translateY(-5px); /* O levantar das tarefas*/
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* Nome da tarefa */
+#lista_tarefa .tarefa_item span:nth-child(1) {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #2c4c3b;
+}
+
+/* Descrição da tarefa */
+#lista_tarefa .tarefa_item span:nth-child(2) {
+    font-size: 0.95rem;
+    color: #3a5a47;
+}
+
+/* Data e hora */
+#lista_tarefa .tarefa_item span:nth-child(3),
+#lista_tarefa .tarefa_item span:nth-child(4) {
+    font-size: 0.85rem;
+    color: #555;
+    text-align: right;
+}
+
+/* Grupo de botões */
+#lista_tarefa .tarefa_item .grupo_botoes_tarefa {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1vh;
+    margin-top: 10px;
+}
+
+/* Botões editar e eliminar */
+#lista_tarefa .tarefa_item .btn_tarefa {
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+#lista_tarefa .tarefa_item .btn_tarefa:first-child {
+    background-color: #325c4d;
+    color: white;
+}
+
+#lista_tarefa .tarefa_item .btn_tarefa:first-child:hover {
+    background-color: #27493d;
+}
+
+#lista_tarefa .tarefa_item .btn_tarefa:last-child {
+    background-color: rgb(139, 46, 35);
+    color: white;
+}
+
+#lista_tarefa .tarefa_item .btn_tarefa:last-child:hover {
+    background-color: #752017;
+}
+
+
+
+dialog {
+    border: none;
+    padding: 3vh;
+    border-radius: 15px;
+    background: #c1ddcf;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    animation: aparecer 0.2s ease-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ----- BACKDROP (fundo escurecido) ----- */
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* ----- FORMULÁRIO DO DIALOG ----- */
+#form_tarefa {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 4vh;
+    width: 20vw;
+}
+
+#form_tarefa h2 {
+    color: #2c4c3b;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+/* ----- LABELS ----- */
+#form_tarefa label h4,
+#form_tarefa section label {
+    color: #2c4c3b;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+/* ----- INPUTS E TEXTAREA ----- */
+#form_tarefa input,
+#form_tarefa textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #2c4c3b;
+    background: white;
+    resize: none;
+}
+
+#form_tarefa textarea {
+    height: 80px;
+}
+
+/* ----- MENU DE BOTÕES DO FORM DO DIALOG ----- */
+#dialog_tarefa menu,
+#dialog_eliminar_tarefa menu {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px 20px;
+    margin: 0;
+}
+
+/* ----- BOTÕES ----- */
+#dialog_tarefa button,
+#dialog_eliminar_tarefa button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+    transition: 0.2s;
+}
+
+/* Botão Guardar */
+#btn_guardar_tarefa {
+    background: #325c4d;
+    color: white;
+}
+
+#btn_guardar_tarefa:hover {
+    background: #27493d;
+}
+
+/* Botão Cancelar */
+#btn_cancelar_tarefa{
+    background: #6f7271;
+    color: white;}
+#btn_cancelar_tarefa:hover{
+    background: #555857;
+
+}
+
+#btn_cancelar_eliminar_tarefa {
+    background: #325c4d;
+    color: white;
+}
+
+
+#btn_cancelar_eliminar_tarefa:hover {
+    background: #27493d;
+}
+
+/* Botão Eliminar (Vermelho) */
+#btn_confirmar_eliminar_tarefa {
+    background: rgb(139, 46, 35);
+    color: white;
+}
+
+#btn_confirmar_eliminar_tarefa:hover {
+    background: #752017;
+}
+
+/* ----- DIALOG DE CONFIRMAÇÃO ----- */
+#dialog_eliminar_tarefa {
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+}
+
+#dialog_eliminar_tarefa p {
+    margin-bottom: 20px;
+    color: #2c4c3b;
+    font-weight: bold;
+}
+
+

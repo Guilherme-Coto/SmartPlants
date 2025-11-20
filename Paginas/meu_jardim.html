@@ -21,6 +21,7 @@
             <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
             <a href="definicoes.html" ><i class="fa-solid fa-gear"></i> </a>
     </nav>
+
     <section>
         <div id="lista_plantas">
             <a href="adicionar_planta.html"><button>+</button></a>
@@ -40,6 +41,19 @@
                 </form>
             </dialog>
         </div>
+
+        <!-- POPUP com os detalhes da planta -->
+        <dialog id="dialog_info" class="dialog_info">
+            <div class="info_content">
+                <img id="info_img">
+                <h2 id="info_nome"></h2>
+                <p><strong>Espécie:</strong> <span id="info_especie"></span></p>
+                <p><strong>Luz:</strong> <span id="info_luz"></span>%</p>
+                <p><strong>Água:</strong> <span id="info_agua"></span>%</p>
+                <p><strong>Fertilizante:</strong> <span id="info_fert"></span>%</p>
+                <button id="btnFecharInfo">Fechar</button>
+            </div>
+        </dialog>
     </section>    
 </body>
 </html>

@@ -5,7 +5,8 @@ export class Utilizador{
         this.email = email;
         this.password = password; 
         this.foto = foto;
-        this.biografia = "Olá, já estou no Social Plants!";      
+        this.biografia = "Olá, já estou no Social Plants!";  
+        this.notificacoes = [];        
     }
 
     //Método que retorna o nome do utilizador

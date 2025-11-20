@@ -16,6 +16,9 @@ const TXT_EDITAR = "nome_utilizador";
 const DIV_IMAGENS = "imagens_editar";
 const SPAN_SEGUIDOS = "spn_seguidos";
 const SPAN_SEGUIDORES = "spn_seguidores";
+const DIALOG_ELIMINAR_PUBLICACAO = "dialog_eliminar_publicacao";
+const BTN_APAGAR_PUBLICACAO = "btnApagar";
+const BTN_CANCELAR = "btnCancelar";
 
 let imagemSelecionada;
 
@@ -44,11 +47,17 @@ function carregaPublicacoesFeed(){
         const conteudo = document.createElement("p");
         conteudo.textContent = publicacoes_pessoais[i].conteudo;
 
+        const btnApagarPost = document.createElement("button");
+        btnApagarPost.textContent = "Eliminar";
+        btnApagarPost.addEventListener("click", function(){
+            apagarPublicacaoDialog(publicacoes_pessoais[i].id); //função para apagar a publicação
+        });
+
 
         post.appendChild(titulo);
         post.appendChild(hr);
         post.appendChild(conteudo);
- 
+        post.appendChild(btnApagarPost);
 
         feed.appendChild(post);
     }
@@ -82,24 +91,38 @@ function abrirDialogEditar(){
 
     document.getElementById(TXT_EDITAR).value = user_atual.nome;
 
-    const imagens = document.getElementById(DIV_IMAGENS).querySelectorAll("img"); //vai buscar as imagens todas
-    
-    for(let i = 0;i < imagens.length; i++){
-        imagens[i].addEventListener("click", function(){
-            imagens.forEach(i => i.classList.remove("selecionada")); //remove a imagem selecionada anterior
-            imagens[i].classList.add("selecionada"); //seleciona a nova imagem
-            imagemSelecionada = imagens[i].id; //guarda o id da imagem
+    const imagensDiv = document.getElementById(DIV_IMAGENS);
+    imagensDiv.innerHTML = ""; // limpar imagens antigas
+
+    for (let i = 1; i <= 11; i++) {
+        const img = document.createElement("img");
+        img.src = `../Imagens/ImagemPerfil/imagemPerfil${i}.jpg`;
+        img.id = `imagemPerfil${i}`;
+        img.classList.add("img_pfp");
+
+        imagensDiv.appendChild(img);
+    }
+
+    const imagens = imagensDiv.querySelectorAll("img");
+
+    imagens.forEach(img => {
+        img.addEventListener("click", function () {
+            imagens.forEach(i => i.classList.remove("selecionada"));
+            img.classList.add("selecionada");
+            imagemSelecionada = img.id;
         });
 
-
-        if (imagens[i].id == user_atual.foto){
-            imagens[i].click(); //seleciona a antiga 
+        // selecionar a imagem atual do utilizador
+        if (img.id === user_atual.foto) {
+            img.classList.add("selecionada");
+            imagemSelecionada = img.id;
         }
-    }
+    });
 
     dialog.showModal();
 }
 
+//função responsável por editar informações da conta do utilizador
 function editarConta(){
     let dialog = document.getElementById(DIALOG_EDITAR_CONTA);
 
@@ -114,4 +137,48 @@ function editarConta(){
     localStorage.setItem("user_atual", JSON.stringify(utilizadores[index])); //define o utilizador com sessão iniciada
     
     dialog.close();
+}
+
+//função responsável por eliminar as informações de uma publicação
+function apagarPublicacaoDialog(id){
+    const dialog = document.getElementById(DIALOG_ELIMINAR_PUBLICACAO);
+    const btnApagar = document.getElementById(BTN_APAGAR_PUBLICACAO);
+    const btnCancelar = document.getElementById(BTN_CANCELAR);
+
+    btnApagar.addEventListener("click", function(){
+        apagarPublicacao(id);
+    });
+    btnCancelar.addEventListener("click", cancelarEliminar);
+
+    dialog.showModal();
+}
+
+//função responsável por eliminar a publicação
+function apagarPublicacao(id){
+    substituiBotoes();
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+    publicacoes.splice(id, 1);
+    localStorage.setItem("publicacoes", JSON.stringify(publicacoes));
+    document.getElementById(DIALOG_ELIMINAR_PUBLICACAO).close();
+    
+    location.reload(); //atualiza a página
+}
+
+//função responsável por fechar a dialog
+function cancelarEliminar(){
+    substituiBotoes();
+    document.getElementById(DIALOG_ELIMINAR_PUBLICACAO).close();
+}
+
+//função responsável por substituir os botões
+function substituiBotoes(){
+    //muda o botão de apagar
+    const btnApagar = document.getElementById(BTN_APAGAR_PUBLICACAO);
+    const novoBtn = btnApagar.cloneNode(true);
+    btnApagar.parentNode.replaceChild(novoBtn, btnApagar);
+
+    //muda o botão de cancelar
+    const btnCancelar = document.getElementById(BTN_CANCELAR);
+    const novoBtn2 = btnApagar.cloneNode(true);
+    btnCancelar.parentNode.replaceChild(novoBtn2, btnCancelar);
 }

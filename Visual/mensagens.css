@@ -5,7 +5,7 @@ body{
 }
 
 .mensagens{
-    background-color: rgb(243, 250, 241);
+    background-color: #e3f0e8;
     width: 90%;
 
     margin: auto;
@@ -96,27 +96,27 @@ h2{
     width: 100%;
 }
 
-#enviar,#adicionar_imagem{
+#enviar{
     margin-left: 10px;
     padding: 2% 3%;
     border: none;
-    background-color: #8fc46e;
+    background-color: #325c4d;
     color: white;
     cursor: pointer;
     transition: 0.2s;   
 }
 
-#enviar:hover,#adicionar_imagem:hover{   
-    background-color: #7eb35d;
+#enviar:hover{   
+    background-color: #1f3f34;
 }
 
 .active_user{    
-    background-color: rgb(220, 239, 213);
+    background-color: rgb(160, 190, 170);
 }
 
 
 .mensagem_propria,.mensagem_outro{
-    background-color: #8fc46e;
+
     border-radius: 30px;
 
     display: flex;
@@ -136,7 +136,8 @@ h2{
 
 }
 .mensagem_propria{
-    background-color: #8fc46e;
+    background-color: #1f3f34;
+    color: white;
     margin-left: auto;
     margin-right: 0;
     margin-bottom: 1%;

@@ -9,12 +9,22 @@ const DIALOG_EDITAR = "dialog_editar";
 const BTN_EDITAR = "btnEditarPlanta";
 const BTN_CANCELAR_EDITAR = "btnCancelarEditar";
 const TXT_EDITAR_NOME = "txtEditarNome"
+//informações da dialog de informações
+const DIALOG_INFORMACOES = "dialog_info";
+const IMG_INFO = "info_img";
+const NOME_INFO = "info_nome";
+const ESPECIE_INFO = "info_especie";
+const LUZ_INFO = "info_luz";
+const AGUA_INFO = "info_agua";
+const FERTILIZANTE_INFO = "info_fert";
+const BTN_FECHAR_INFO = "btnFecharInfo";
 
 /* Eventos */
 
 //Evento do carregamento da página
 document.addEventListener("DOMContentLoaded", carregaPlantas);
 
+document.getElementById(BTN_FECHAR_INFO).addEventListener("click", fechaDialogDetalhes);
 
 //Função que carrega as plantas todas que estão guardadas no localstorage
 function carregaPlantas(){
@@ -28,10 +38,15 @@ function carregaPlantas(){
         //cria a div para a planta e adiciona a classe de estilo
         const entradaLista = document.createElement("div"); 
         entradaLista.classList.add("planta");
+        entradaLista.addEventListener("click", function(){
+            detalhesPlanta(plantas_user[i].id);
+        });
 
         //cria os elementos com as informações da planta
         const nomePlanta = document.createElement("span");
         nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
+        const fotoPlanta = document.createElement("img");
+        fotoPlanta.src = `../Imagens/Plantas/${plantas_user[i].foto}`;
         const especiePlanta = document.createElement("span");
         especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
         const estadoRega = document.createElement("span");
@@ -41,33 +56,33 @@ function carregaPlantas(){
         const estadoFertilizante = document.createElement("span");
         estadoFertilizante.textContent = "Fertilizante: " + plantas_user[i].estado_fertilizante + "%"; /*Adcionei agr dps mudasse*/
 
-
-
-        
         //cria a div dos botões
         const divBotoes = document.createElement("div");
 
         const btnEliminar = document.createElement("button");
         btnEliminar.textContent="Eliminar";
         btnEliminar.classList.add("btn_planta");
-        btnEliminar.addEventListener("click", function() {
+        btnEliminar.addEventListener("click", function(event) {
+            event.stopPropagation(); // evita abrir o popup da info
             mostrarDialogParaEliminar(plantas_user[i].id);
         });
 
         const btnEditar = document.createElement("button");
         btnEditar.textContent = "Editar";
         btnEditar.classList.add("btn_planta");
-        btnEditar.addEventListener("click", function() {
+        btnEditar.addEventListener("click", function(event) {
+            event.stopPropagation(); // evita abrir o popup da info
             mostrarDialogParaEditar(plantas_user[i].id);
         });
 
         //adiciona os botões à div de botões
-        divBotoes.appendChild(btnEliminar);
         divBotoes.appendChild(btnEditar);
+        divBotoes.appendChild(btnEliminar);
         divBotoes.classList.add("grupo_botoes");
 
         //adiciona à div da planta
         entradaLista.appendChild(nomePlanta);
+        entradaLista.appendChild(fotoPlanta);
         entradaLista.appendChild(especiePlanta);
         entradaLista.appendChild(estadoRega); /*Adcionei agr dps mudasse*/ 
         entradaLista.appendChild(estadoLuz); /*Adcionei agr dps mudasse*/ 
@@ -128,10 +143,6 @@ function mostrarDialogParaEliminar(id){
     dialog_eliminar.showModal();
 }
 
-
-
-
-
 //Função que mostra uma dialog de form para editar a planta
 function mostrarDialogParaEditar(id){
     let dialog_editar = document.getElementById(DIALOG_EDITAR);
@@ -153,7 +164,7 @@ function mostrarDialogParaEditar(id){
 
 //Esta função fecha a dialog de eliminar
 function fecharDialogEliminar(){
-    let dialog = document.getElementById(DIALOG_ELIMINAR);
+    const dialog = document.getElementById(DIALOG_ELIMINAR);
     let ultimoFilho = dialog.lastElementChild;
 
     while(ultimoFilho){
@@ -166,6 +177,29 @@ function fecharDialogEliminar(){
 
 //Esta função fecha a dialog de editar
 function fecharDialogEditar(){
-    let dialog_editar = document.getElementById(DIALOG_EDITAR);
+    const dialog_editar = document.getElementById(DIALOG_EDITAR);
     dialog_editar.close();
+}
+
+//Esta função mostra uma dialog com detalhes da planta
+function detalhesPlanta(id){
+    const dialog = document.getElementById(DIALOG_INFORMACOES);
+    const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id);
+
+    //atribuição das informações
+    document.getElementById(IMG_INFO).src = `../Imagens/Plantas/${planta.foto}`;
+    document.getElementById(NOME_INFO).textContent = planta.nome;
+    document.getElementById(ESPECIE_INFO).textContent = planta.especie;
+    document.getElementById(LUZ_INFO).textContent = planta.estado_luz;
+    document.getElementById(AGUA_INFO).textContent = planta.estado_rega;
+    document.getElementById(FERTILIZANTE_INFO).textContent = planta.estado_fertilizante;
+
+
+    dialog.showModal();
+}
+
+//Esta função fecha a dialog dos detalhes da planta
+function fechaDialogDetalhes(){
+    const dialog = document.getElementById(DIALOG_INFORMACOES);
+    dialog.close();
 }

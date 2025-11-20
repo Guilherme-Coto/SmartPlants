@@ -6,7 +6,10 @@
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/casa.css">
     <script src="../Lógica/autenticacao.js"></script>
+    <script type="module" src="../Lógica/notificacoes_logic.js"></script>
+    <script type="module" src="../Lógica/load_notificacoes.js"></script>
     <script type="module" src="../Lógica/cria_info.js"></script>
+    <script type="module" src="../Lógica/tarefas.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script type="module" src="../Lógica/mini_jardim.js" defer></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
@@ -19,11 +22,25 @@
             <a href="meu_jardim.html"> Meu Jardim </a>
             <p></p>
             <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
-            <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
+            <div class="notificacao-container">
+                <a id="notif-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notif-badge" class="badge">0</span> </a>
+                <div id="notif-popup" class="notif-popup hidden">
+                    <div class="notif-header">
+                    <h4>Notificações</h4>
+                    <span id="mark-all-read">Marcar todas como lidas</span>
+                    </div>
+                    <ul id="notif-list"></ul>
+                </div>
+            </div>
             <a href="definicoes.html"><i class="fa-solid fa-gear"></i> </a>
         </nav>
 
+
         <div class="home">
+
+            <!-- Mini Jardim -->
             <div class="topo">
                 <img id="imagem_fundo1" src="../Imagens/Outros/fundo1.jpg">
                 <div id="mini-jardim-area">
@@ -33,17 +50,67 @@
                     <a id="verTudo" href="meu_jardim.html">Ver tudo</a>
                 </div>
             </div>
+
+
+            <!-- Tarefas -->
             <div class="baixo">
                 <div id="tarefas-area">
-                    <h2>Tarefas</h2>
-                    <div id="tarefas-box">Nenhuma tarefa ainda.</div>
-                    <button class="btn-add-tarefa funcao_nao_implementada">+</button>
+                    <div class="tarefas-header">
+                        <h2>Tarefas</h2>
+                        <button id = "btn_nova_tarefa" class="btn_nova_tarefa">Adicionar Nova Tarefa</button>
+                    </div>
+                    <div id="tarefas-box"> 
+                        <div id="lista_tarefa"> </div>
+                    </div>
+                    
                 </div>
+                
+                <dialog id="dialog_tarefa">
+                    <form id="form_tarefa">
+                        <h2>Nova Tarefa</h2>
+
+
+
+                        <label for="nome_tarefa"><h4>Nome da tarefa: </h4></label>
+                        <input type="text" id="nome_tarefa" name="nome_tarefa" required>
+
+                        <section>
+                        <label> <h4>Descrição da tarefa: </h4></label>
+                        <textarea id="descricao_tarefa" required></textarea>
+                        </section>
+                        
+                        <section>
+                        <label>Data:</label>
+                        <input type="date" id="dia_tarefa" required>
+                        </section>
+                        
+                        <section>
+                        <label>Hora:</label>
+                        <input type="time" id="hora_tarefa" required>
+                        </section>
+                    
+
+                        <menu>
+                            <button id="btn_guardar_tarefa" type="submit">Guardar</button>
+                            <button id="btn_cancelar_tarefa" type="button">Cancelar</button>
+                        </menu>
+                    </form>
+                </dialog>
+                
+                <dialog id="dialog_eliminar_tarefa">
+                    <p>Tem a certeza que quer eliminar esta tarefa?</p>
+                    <menu>
+                        <button id="btn_confirmar_eliminar_tarefa">Eliminar</button>
+                        <button id="btn_cancelar_eliminar_tarefa">Cancelar</button>
+                    </menu>
+                </dialog>
+
+
             </div>
 
+            
+
+
         </div>
-
-
-
     </body>
 </html>

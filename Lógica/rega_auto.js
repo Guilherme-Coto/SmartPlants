@@ -30,6 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let regaEliminar = null; //var da rega a ser eliminada
   let regaEditar = null; //var da rega a ser editada
 
+  if (!localStorage.getItem("contador_regas")){//inicializa contador de regas caso ainda nao exista
+    localStorage.setItem("contador_regas", "0");
+  }
+
   
   const estadoGuardado = localStorage.getItem("rega_automatica");//estado guardado (sim, nao ou null) na local storage, para nao mudar quando se sai da pagina
   if (estadoGuardado === "sim") {
@@ -47,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function atualizarEstado() {
       const estado = radioSim.checked ? "sim" : "nao";
       localStorage.setItem("rega_automatica", estado);
-      btnNovaRega.disabled = !radioSim.checked;  // muda o estado do botao, se sim nao tiver checked o botao fica disabled
+      btnNovaRega.disabled = !radioSim.checked;  // muda o estado do botao, se o botao sim, nao tiver checked o botao fica disabled
   }
 
   //event listeners para os botoes sim e nao
@@ -89,10 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   //event listeners para o botao sim eliminar rega
   btnConfirmarEliminar.addEventListener("click", () =>{
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    const chave = `regas_${user_atual.id}`;
+
     if (regaEliminar){
       regas = regas.filter(r => r.id !== regaEliminar.id); //rescrever o array regas, apenas com as regas que nao tem o id da rega a eliminar
       
-      localStorage.setItem("regas", JSON.stringify(regas));//atualiza na local storage o novo array
+      localStorage.setItem(chave, JSON.stringify(regas));//atualiza na local storage o novo array
       
       listaRega.innerHTML = "";//limpa a lista no html
 
@@ -119,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function carregarPlantasRega(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
-
+  
     plantasOpcoesRega.innerHTML=""; //limpa as opcoes antigas pra rescrever novas caso haja alguma alteracao nas plantas
 
     let plantasRega = JSON.parse(localStorage.getItem("plantas")) || []; //vai buscar as plantas a local storage, caso ainda nao tenha plantas cria um array vazio
@@ -146,6 +153,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function adicionarRega(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    const chave = `regas_${user_atual.id}`;
+
+    let regasUser = JSON.parse(localStorage.getItem(chave)) || [];
 
     //valores recebidos pela dialogbox
     let nomeRegaSelecionado = document.getElementById('nome_rega').value.trim();
@@ -153,12 +163,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let diaSelecionado = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(chk => chk.value);
     let horaSelecionada = document.getElementById('hora_rega').value; 
 
+    
+    const idRega = parseInt(localStorage.getItem("contador_regas") || "0") + 1;
+    localStorage.setItem("contador_regas", idRega); //contador para cada rega ter um id diferente
 
-    let rega = new Rega(nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada, user_atual.id);//cria um objeto novo rega
+    let rega = new Rega(idRega, nomeRegaSelecionado, plantaSelecionadas, diaSelecionado, horaSelecionada, user_atual.id);//cria um objeto novo rega
 
-    regas.push(rega); //coloca a nova rega no array regas
+    regasUser.push(rega); //coloca a nova rega no array regas
 
-    localStorage.setItem("regas", JSON.stringify(regas)); //coloca na local storage
+    localStorage.setItem(chave, JSON.stringify(regasUser)); //coloca na local storage
+
+    regas = regasUser;
 
     mostrarRegasLista(rega); //chama funcao mostrarRegasLista
 
@@ -171,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function mostrarRegasLista(rega){
 
     const regaDiv = document.createElement("div");
-    regaDiv.classList.add("rega-item");
+    regaDiv.classList.add("rega_item");
     listaRega.appendChild(regaDiv);
 
     const nomeSpan = document.createElement("span");
@@ -198,18 +213,21 @@ document.addEventListener('DOMContentLoaded', () => {
     btnEditar.textContent = "Editar";
     divBotoes.appendChild(btnEditar);
 
-    btnEditar.classList.add("btn_rega");
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    divBotoes.appendChild(btnEliminar);
+    
+
+    //os event listeners sao aqui pq foram criados dentro da funcao
+
+    
+
+  btnEditar.classList.add("btn_rega_editar");
     btnEditar.addEventListener("click", () => { 
       editarRega(rega);
     });
 
-    //os event listeners sao aqui pq foram criados dentro da funcao
-
-    const btnEliminar = document.createElement("button");
-    btnEliminar.textContent = "Eliminar";
-    divBotoes.appendChild(btnEliminar);
-
-    btnEliminar.classList.add("btn_rega");
+  btnEliminar.classList.add("btn_rega_eliminar"); 
     btnEliminar.addEventListener("click", () => {
       eliminarRega(rega)
     });
@@ -221,9 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function carregarRegas(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
-    const regasGuardadas = JSON.parse(localStorage.getItem("regas")) || [];
-    regas = regasGuardadas; //guarda no array local
-    regas = regas.filter(r => r.id_utilizador == user_atual.id);
+    const chave = `regas_${user_atual.id}`;
+
+    regas = JSON.parse(localStorage.getItem(chave)) || [];
+    listaRega.innerHTML = "";
+
+  
     regas.forEach(r => mostrarRegasLista(r));//mostra no html todas as regas guardadas
   }
 
@@ -246,6 +267,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   function guardarRegaEditada(){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    const chave = `regas_${user_atual.id}`;
+
+
     //guarda e atualiza os valores alterados na edicao da rega
     regaEditar.nome = document.getElementById('nome_rega').value.trim();
     regaEditar.planta =  Array.from(plantasOpcoesRega.selectedOptions).map(opt => opt.value);
@@ -253,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
     regaEditar.hora = document.getElementById('hora_rega').value; 
 
     //atualiza no array das regas na local storage
-    localStorage.setItem("regas", JSON.stringify(regas));
+    localStorage.setItem(chave, JSON.stringify(regas));
 
     //limpa e rescreve a lista no html
     listaRega.innerHTML = "";
