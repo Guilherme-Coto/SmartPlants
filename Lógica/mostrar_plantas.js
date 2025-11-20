@@ -43,6 +43,7 @@ function carregaPlantas(){
         });
 
         //cria os elementos com as informações da planta
+    
         const nomePlanta = document.createElement("span");
         nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
         const fotoPlanta = document.createElement("img");
@@ -119,8 +120,10 @@ function mostrarDialogParaEliminar(id){
     //Aqui não é feita a criação de uma nova lista, porque para a chamada desta função deve existir uma entrada no localstorage
     let plantas = JSON.parse(localStorage.getItem("plantas"));
 
+    let planta = plantas.findIndex(p => p.id == id);
+
     let spanMensagem = document.createElement("span");
-    spanMensagem.textContent = "Tem a certeza que quer eliminar " + plantas[id].nome + "?"; 
+    spanMensagem.textContent = "Tem a certeza que quer eliminar " + planta.nome + "?"; 
 
     const divBotoes = document.createElement("div");
     const btnConfirmar = document.createElement("button");
@@ -148,6 +151,8 @@ function mostrarDialogParaEditar(id){
     let dialog_editar = document.getElementById(DIALOG_EDITAR);
     let btnEditar = document.getElementById(BTN_EDITAR);
     let plantas = JSON.parse(localStorage.getItem("plantas"));
+
+
     let id_editar = plantas.findIndex(p => p.id == id)
 
     btnEditar.addEventListener("click", function(){
