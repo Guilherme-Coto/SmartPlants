@@ -55,3 +55,4 @@ function carregaPerfilOutro(){
     document.getElementById(SPAN_SEGUIDOS).textContent = seguidos_count;
     document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes.length;
 }
+
