@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Visual/geral.css">
     <link rel="stylesheet" href="../Visual/plantas.css">
+    <link rel="stylesheet" href="../Visual/notificacoes.css">
+
     <script type="module" src="../Lógica/mostrar_plantas.js"></script>
+    <script type="module" src="../Lógica/notificacoes_logic.js"></script>
+    <script type="module" src="../Lógica/load_notificacoes.js"></script>
     <script src="../Lógica/autenticacao.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script src="../Lógica/estado_planta.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
+    
     <title>Meu Jardim</title>
 </head>
 <body>
@@ -19,7 +24,18 @@
             <a href="meu_jardim.html" class="active"> Meu Jardim </a>
             <p></p>
             <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
-            <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
+            <div class="notificacao-container">
+                <a id="notif-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notif-badge" class="badge">0</span> </a>
+                <div id="notif-popup" class="notif-popup hidden">
+                    <div class="notif-header">
+                    <h4>Notificações</h4>
+                    <span id="mark-all-read">Marcar todas como lidas</span>
+                    </div>
+                    <ul id="notif-list"></ul>
+                </div>
+            </div>
             <a href="definicoes.html" ><i class="fa-solid fa-gear"></i> </a>
     </nav>
 

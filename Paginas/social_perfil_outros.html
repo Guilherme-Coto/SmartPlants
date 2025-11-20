@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../Visual/perfil.css">
     <script src="../Lógica/autenticacao.js"></script>
     <script type="module" src="../Lógica/perfil_outros.js"></script>
+    <script type="module" src="../Lógica/notificacoes_logic.js"></script>
+    <script type="module" src="../Lógica/load_notificacoes.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script src="../Lógica/estado_planta.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
@@ -21,7 +23,18 @@
             <a href="social_pesquisa.html" class="active"><i class="fa-solid fa-magnifying-glass"></i></a>
             <a href="social_mensagens.html" >  <img src="../Imagens/Icons/mensagens.png"></a>
             <a href="social_perfil_pessoal.html" > <img src="../Imagens/Icons/user.png"> </a>
-            <a class="funcao_nao_implementada"><i class="fa-regular fa-bell"></i></a>
+            <div class="notificacao-container">
+                <a id="notif-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notif-badge" class="badge">0</span> </a>
+                <div id="notif-popup" class="notif-popup hidden">
+                    <div class="notif-header">
+                    <h4>Notificações</h4>
+                    <span id="mark-all-read">Marcar todas como lidas</span>
+                    </div>
+                    <ul id="notif-list"></ul>
+                </div>
+            </div>
             <a href="definicoes.html"><i class="fa-solid fa-gear"></i></a>
     </nav>
    <section class="top">
