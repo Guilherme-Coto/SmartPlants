@@ -202,9 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
     regaDiv.appendChild(horaSpan);
 
     const plantaSpan = document.createElement("span");
-    plantaSpan.textContent= `Plantas: ${rega.planta.join(", ")}`;
+    plantaSpan.textContent = `Plantas: ${rega.planta.join(",")}`
     regaDiv.appendChild(plantaSpan);
-
 
     const divBotoes = document.createElement("div");
     divBotoes.classList.add("grupo_botoes");
