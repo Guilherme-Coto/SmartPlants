@@ -145,3 +145,22 @@ i{
     border: 2px solid rgb(177, 192, 165);
     border-radius: 8px;
 }
+
+/* Card das plantas */
+#plantas_outros{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+
+.plantas_utilizador{
+    border: solid black 2px;
+}
+
+.plantas_utilizador p{
+    text-align: center;
+}
+
+.plantas_utilizador img{
+    width: 10vh;
+    height: 10vh;
+}

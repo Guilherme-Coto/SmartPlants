@@ -9,6 +9,7 @@ const IMG_PERFIL = "imagemPerfil";
 const NUMERO_POSTS = "numero_posts";
 const SPAN_SEGUIDOS = "spn_seguidos";
 const SPAN_SEGUIDORES = "spn_seguidores";
+const DIV_PLANTAS_OUTROS = "plantas_outros";
 
 /* Eventos */ 
 document.addEventListener("DOMContentLoaded", () => {
@@ -45,6 +46,24 @@ function carregaPerfilOutro(){
         feed.appendChild(post);
     }
 
+    //vai buscar as plantas de outro
+    let plantas_outros = carregaPlantasOutroUtilizador(id);
+    const div_plantas = document.getElementById(DIV_PLANTAS_OUTROS);
+
+    //vai percorrer as plantas do outro utilizador
+    for(let i = 0; i < plantas_outros.length; i++){
+        const div = document.createElement("div");
+        div.classList.add("plantas_utilizador");
+        const nome = document.createElement("p");
+        nome.textContent = plantas_outros[i].nome;
+        const img = document.createElement("img");
+        img.src = `../Imagens/Plantas/${plantas_outros[i].foto}`;
+
+        div.appendChild(nome);
+        div.appendChild(img);
+        div_plantas.appendChild(div);
+    }
+
     let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
     
     //contagem dos seguidores e dos seguidos
@@ -56,3 +75,8 @@ function carregaPerfilOutro(){
     document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes.length;
 }
 
+//função que carrega plantas de um determinado utilizador
+function carregaPlantasOutroUtilizador(id){
+    let plantas_utilizador = JSON.parse(localStorage.getItem("plantas")).filter(p => p.id_utilizador == id) || [];
+    return plantas_utilizador;
+}
