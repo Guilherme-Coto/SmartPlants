@@ -1,0 +1,1502 @@
+[
+    {
+        "nome": "Trapoeraba Especial",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 0
+    },
+    {
+        "nome": "Orquídea Fofa",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 0
+    },
+    {
+        "nome": "Peperómia Linda",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 0
+    },
+    {
+        "nome": "Gerânio Rara",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 0
+    },
+    {
+        "nome": "Buganvília Pequena",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 0
+    },
+    {
+        "nome": "Suculenta Especial",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 1
+    },
+    {
+        "nome": "Buganvília Especial",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 1
+    },
+    {
+        "nome": "Cróton Verde",
+        "especie": "Cróton",
+        "foto": "croton.png",
+        "id_utilizador": 1
+    },
+    {
+        "nome": "Espada-de-são-jorge Pequena",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 1
+    },
+    {
+        "nome": "Azaleia Pequena",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 1
+    },
+    {
+        "nome": "Buganvília Fofa",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 2
+    },
+    {
+        "nome": "Buganvília Pequena",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 2
+    },
+    {
+        "nome": "Cacto Verde",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 2
+    },
+    {
+        "nome": "Azaleia Pequena",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 2
+    },
+    {
+        "nome": "Espada-de-são-jorge Verde",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 2
+    },
+    {
+        "nome": "Begónia Rara",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 3
+    },
+    {
+        "nome": "Azaleia Pequena",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 3
+    },
+    {
+        "nome": "Suculenta Verde",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 3
+    },
+    {
+        "nome": "Pilea Rara",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 3
+    },
+    {
+        "nome": "Peperómia Verde",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 3
+    },
+    {
+        "nome": "Espada-de-são-jorge Especial",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 4
+    },
+    {
+        "nome": "Buganvília Fofa",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 4
+    },
+    {
+        "nome": "Cacto Fofa",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 4
+    },
+    {
+        "nome": "Alecrim Linda",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 4
+    },
+    {
+        "nome": "Aloe vera Fofa",
+        "especie": "Aloe vera",
+        "foto": "aloe_vera.png",
+        "id_utilizador": 4
+    },
+    {
+        "nome": "Buganvília Verde",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 5
+    },
+    {
+        "nome": "Suculenta Linda",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 5
+    },
+    {
+        "nome": "Camélia Fofa",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 5
+    },
+    {
+        "nome": "Figueira-lira Rara",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 5
+    },
+    {
+        "nome": "Hibisco Verde",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 5
+    },
+    {
+        "nome": "Planta-aranha Fofa",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 6
+    },
+    {
+        "nome": "Pilea Rara",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 6
+    },
+    {
+        "nome": "Cróton Especial",
+        "especie": "Cróton",
+        "foto": "croton.png",
+        "id_utilizador": 6
+    },
+    {
+        "nome": "Hera Rara",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 6
+    },
+    {
+        "nome": "Hera Pequena",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 6
+    },
+    {
+        "nome": "Manjericão Verde",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 7
+    },
+    {
+        "nome": "Manjericão Especial",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 7
+    },
+    {
+        "nome": "Aloe vera Rara",
+        "especie": "Aloe vera",
+        "foto": "aloe_vera.png",
+        "id_utilizador": 7
+    },
+    {
+        "nome": "Manjericão Especial",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 7
+    },
+    {
+        "nome": "Samambaia Verde",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 7
+    },
+    {
+        "nome": "Buganvília Rara",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 8
+    },
+    {
+        "nome": "Hibisco Pequena",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 8
+    },
+    {
+        "nome": "Gerânio Linda",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 8
+    },
+    {
+        "nome": "Samambaia Linda",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 8
+    },
+    {
+        "nome": "Alecrim Linda",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 8
+    },
+    {
+        "nome": "Azaleia Pequena",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 9
+    },
+    {
+        "nome": "Suculenta Especial",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 9
+    },
+    {
+        "nome": "Manjericão Especial",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 9
+    },
+    {
+        "nome": "Cravo Verde",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 9
+    },
+    {
+        "nome": "Buganvília Verde",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 9
+    },
+    {
+        "nome": "Espada-de-são-jorge Especial",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 10
+    },
+    {
+        "nome": "Pilea Rara",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 10
+    },
+    {
+        "nome": "Samambaia Fofa",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 10
+    },
+    {
+        "nome": "Buganvília Pequena",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 10
+    },
+    {
+        "nome": "Manjericão Pequena",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 10
+    },
+    {
+        "nome": "Hera Especial",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 11
+    },
+    {
+        "nome": "Lavanda Linda",
+        "especie": "Lavanda",
+        "foto": "lavanda.png",
+        "id_utilizador": 11
+    },
+    {
+        "nome": "Cravo Rara",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 11
+    },
+    {
+        "nome": "Begónia Fofa",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 11
+    },
+    {
+        "nome": "Cacto Rara",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 11
+    },
+    {
+        "nome": "Cróton Verde",
+        "especie": "Cróton",
+        "foto": "croton.png",
+        "id_utilizador": 12
+    },
+    {
+        "nome": "Zamioculca Especial",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 12
+    },
+    {
+        "nome": "Hibisco Linda",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 12
+    },
+    {
+        "nome": "Cravo Linda",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 12
+    },
+    {
+        "nome": "Suculenta Fofa",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 12
+    },
+    {
+        "nome": "Azaleia Fofa",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 13
+    },
+    {
+        "nome": "Planta-aranha Especial",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 13
+    },
+    {
+        "nome": "Trapoeraba Verde",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 13
+    },
+    {
+        "nome": "Manjericão Especial",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 13
+    },
+    {
+        "nome": "Alecrim Rara",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 13
+    },
+    {
+        "nome": "Alecrim Especial",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 14
+    },
+    {
+        "nome": "Hibisco Pequena",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 14
+    },
+    {
+        "nome": "Manjericão Rara",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 14
+    },
+    {
+        "nome": "Azaleia Especial",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 14
+    },
+    {
+        "nome": "Buganvília Pequena",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 14
+    },
+    {
+        "nome": "Begónia Rara",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 15
+    },
+    {
+        "nome": "Hibisco Linda",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 15
+    },
+    {
+        "nome": "Hera Especial",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 15
+    },
+    {
+        "nome": "Gerânio Rara",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 15
+    },
+    {
+        "nome": "Hibisco Linda",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 15
+    },
+    {
+        "nome": "Peperómia Pequena",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 16
+    },
+    {
+        "nome": "Lírio-da-paz Linda",
+        "especie": "Lírio-da-paz",
+        "foto": "lirio_da_paz.png",
+        "id_utilizador": 16
+    },
+    {
+        "nome": "Peperómia Linda",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 16
+    },
+    {
+        "nome": "Zamioculca Pequena",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 16
+    },
+    {
+        "nome": "Camélia Verde",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 16
+    },
+    {
+        "nome": "Zamioculca Linda",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 17
+    },
+    {
+        "nome": "Pilea Pequena",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 17
+    },
+    {
+        "nome": "Costela-de-adão Linda",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 17
+    },
+    {
+        "nome": "Planta-aranha Pequena",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 17
+    },
+    {
+        "nome": "Orquídea Verde",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 17
+    },
+    {
+        "nome": "Begónia Fofa",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 18
+    },
+    {
+        "nome": "Manjericão Linda",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 18
+    },
+    {
+        "nome": "Buganvília Pequena",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 18
+    },
+    {
+        "nome": "Camélia Fofa",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 18
+    },
+    {
+        "nome": "Hibisco Pequena",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 18
+    },
+    {
+        "nome": "Figueira-lira Linda",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 19
+    },
+    {
+        "nome": "Alecrim Linda",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 19
+    },
+    {
+        "nome": "Buganvília Linda",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 19
+    },
+    {
+        "nome": "Cacto Rara",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 19
+    },
+    {
+        "nome": "Buganvília Verde",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 19
+    },
+    {
+        "nome": "Rosa Pequena",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 20
+    },
+    {
+        "nome": "Cacto Verde",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 20
+    },
+    {
+        "nome": "Gerânio Linda",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 20
+    },
+    {
+        "nome": "Manjericão Linda",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 20
+    },
+    {
+        "nome": "Manjericão Rara",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 20
+    },
+    {
+        "nome": "Hibisco Verde",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 21
+    },
+    {
+        "nome": "Camélia Verde",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 21
+    },
+    {
+        "nome": "Manjericão Verde",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 21
+    },
+    {
+        "nome": "Buganvília Fofa",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 21
+    },
+    {
+        "nome": "Cróton Especial",
+        "especie": "Cróton",
+        "foto": "croton.png",
+        "id_utilizador": 21
+    },
+    {
+        "nome": "Pilea Rara",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 22
+    },
+    {
+        "nome": "Lavanda Pequena",
+        "especie": "Lavanda",
+        "foto": "lavanda.png",
+        "id_utilizador": 22
+    },
+    {
+        "nome": "Aloe vera Verde",
+        "especie": "Aloe vera",
+        "foto": "aloe_vera.png",
+        "id_utilizador": 22
+    },
+    {
+        "nome": "Peperómia Verde",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 22
+    },
+    {
+        "nome": "Costela-de-adão Rara",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 22
+    },
+    {
+        "nome": "Dracena Fofa",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 23
+    },
+    {
+        "nome": "Cróton Rara",
+        "especie": "Cróton",
+        "foto": "croton.png",
+        "id_utilizador": 23
+    },
+    {
+        "nome": "Zamioculca Pequena",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 23
+    },
+    {
+        "nome": "Cravo Rara",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 23
+    },
+    {
+        "nome": "Hibisco Verde",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 23
+    },
+    {
+        "nome": "Trapoeraba Especial",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 24
+    },
+    {
+        "nome": "Suculenta Especial",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 24
+    },
+    {
+        "nome": "Samambaia Fofa",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 24
+    },
+    {
+        "nome": "Rosa Rara",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 24
+    },
+    {
+        "nome": "Planta-aranha Rara",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 24
+    },
+    {
+        "nome": "Alecrim Verde",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 25
+    },
+    {
+        "nome": "Planta-aranha Pequena",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 25
+    },
+    {
+        "nome": "Planta-aranha Pequena",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 25
+    },
+    {
+        "nome": "Cravo Fofa",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 25
+    },
+    {
+        "nome": "Cacto Fofa",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 25
+    },
+    {
+        "nome": "Gerânio Pequena",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 26
+    },
+    {
+        "nome": "Begónia Fofa",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 26
+    },
+    {
+        "nome": "Cravo Fofa",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 26
+    },
+    {
+        "nome": "Costela-de-adão Rara",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 26
+    },
+    {
+        "nome": "Camélia Verde",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 26
+    },
+    {
+        "nome": "Figueira-lira Fofa",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 27
+    },
+    {
+        "nome": "Lírio-da-paz Fofa",
+        "especie": "Lírio-da-paz",
+        "foto": "lirio_da_paz.png",
+        "id_utilizador": 27
+    },
+    {
+        "nome": "Zamioculca Linda",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 27
+    },
+    {
+        "nome": "Gerânio Verde",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 27
+    },
+    {
+        "nome": "Figueira-lira Verde",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 27
+    },
+    {
+        "nome": "Camélia Rara",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 28
+    },
+    {
+        "nome": "Hera Linda",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 28
+    },
+    {
+        "nome": "Espada-de-são-jorge Especial",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 28
+    },
+    {
+        "nome": "Costela-de-adão Especial",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 28
+    },
+    {
+        "nome": "Suculenta Especial",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 28
+    },
+    {
+        "nome": "Manjericão Pequena",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 29
+    },
+    {
+        "nome": "Zamioculca Especial",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 29
+    },
+    {
+        "nome": "Espada-de-são-jorge Verde",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 29
+    },
+    {
+        "nome": "Lírio-da-paz Especial",
+        "especie": "Lírio-da-paz",
+        "foto": "lirio_da_paz.png",
+        "id_utilizador": 29
+    },
+    {
+        "nome": "Espada-de-são-jorge Rara",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 29
+    },
+    {
+        "nome": "Hortelã Fofa",
+        "especie": "Hortelã",
+        "foto": "hortela.png",
+        "id_utilizador": 30
+    },
+    {
+        "nome": "Espada-de-são-jorge Rara",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 30
+    },
+    {
+        "nome": "Dracena Rara",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 30
+    },
+    {
+        "nome": "Rosa Rara",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 30
+    },
+    {
+        "nome": "Hortelã Pequena",
+        "especie": "Hortelã",
+        "foto": "hortela.png",
+        "id_utilizador": 30
+    },
+    {
+        "nome": "Zamioculca Fofa",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 31
+    },
+    {
+        "nome": "Lavanda Fofa",
+        "especie": "Lavanda",
+        "foto": "lavanda.png",
+        "id_utilizador": 31
+    },
+    {
+        "nome": "Manjericão Pequena",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 31
+    },
+    {
+        "nome": "Orquídea Fofa",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 31
+    },
+    {
+        "nome": "Buganvília Rara",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 31
+    },
+    {
+        "nome": "Jasmim Pequena",
+        "especie": "Jasmim",
+        "foto": "jasmin.png",
+        "id_utilizador": 32
+    },
+    {
+        "nome": "Gerânio Verde",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 32
+    },
+    {
+        "nome": "Pilea Verde",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 32
+    },
+    {
+        "nome": "Trapoeraba Rara",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 32
+    },
+    {
+        "nome": "Lírio-da-paz Linda",
+        "especie": "Lírio-da-paz",
+        "foto": "lirio_da_paz.png",
+        "id_utilizador": 32
+    },
+    {
+        "nome": "Camélia Rara",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 33
+    },
+    {
+        "nome": "Planta-aranha Pequena",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 33
+    },
+    {
+        "nome": "Manjericão Fofa",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 33
+    },
+    {
+        "nome": "Zamioculca Verde",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 33
+    },
+    {
+        "nome": "Peperómia Verde",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 33
+    },
+    {
+        "nome": "Dracena Fofa",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 34
+    },
+    {
+        "nome": "Pilea Linda",
+        "especie": "Pilea",
+        "foto": "pilea.png",
+        "id_utilizador": 34
+    },
+    {
+        "nome": "Costela-de-adão Especial",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 34
+    },
+    {
+        "nome": "Rosa Fofa",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 34
+    },
+    {
+        "nome": "Jasmim Rara",
+        "especie": "Jasmim",
+        "foto": "jasmin.png",
+        "id_utilizador": 34
+    },
+    {
+        "nome": "Hortelã Fofa",
+        "especie": "Hortelã",
+        "foto": "hortela.png",
+        "id_utilizador": 35
+    },
+    {
+        "nome": "Costela-de-adão Pequena",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 35
+    },
+    {
+        "nome": "Camélia Rara",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 35
+    },
+    {
+        "nome": "Costela-de-adão Verde",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 35
+    },
+    {
+        "nome": "Planta-aranha Pequena",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 35
+    },
+    {
+        "nome": "Manjericão Linda",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 36
+    },
+    {
+        "nome": "Gerânio Especial",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 36
+    },
+    {
+        "nome": "Dracena Especial",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 36
+    },
+    {
+        "nome": "Orquídea Verde",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 36
+    },
+    {
+        "nome": "Lírio-da-paz Verde",
+        "especie": "Lírio-da-paz",
+        "foto": "lirio_da_paz.png",
+        "id_utilizador": 36
+    },
+    {
+        "nome": "Aloe vera Linda",
+        "especie": "Aloe vera",
+        "foto": "aloe_vera.png",
+        "id_utilizador": 37
+    },
+    {
+        "nome": "Azaleia Pequena",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 37
+    },
+    {
+        "nome": "Costela-de-adão Verde",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 37
+    },
+    {
+        "nome": "Cravo Linda",
+        "especie": "Cravo",
+        "foto": "cravo.png",
+        "id_utilizador": 37
+    },
+    {
+        "nome": "Samambaia Linda",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 37
+    },
+    {
+        "nome": "Trapoeraba Verde",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 38
+    },
+    {
+        "nome": "Planta-aranha Fofa",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 38
+    },
+    {
+        "nome": "Begónia Especial",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 38
+    },
+    {
+        "nome": "Hibisco Linda",
+        "especie": "Hibisco",
+        "foto": "hibisco.png",
+        "id_utilizador": 38
+    },
+    {
+        "nome": "Alecrim Linda",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 38
+    },
+    {
+        "nome": "Hortelã Pequena",
+        "especie": "Hortelã",
+        "foto": "hortela.png",
+        "id_utilizador": 39
+    },
+    {
+        "nome": "Gerânio Pequena",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 39
+    },
+    {
+        "nome": "Zamioculca Fofa",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 39
+    },
+    {
+        "nome": "Samambaia Especial",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 39
+    },
+    {
+        "nome": "Gerânio Pequena",
+        "especie": "Gerânio",
+        "foto": "geranio.png",
+        "id_utilizador": 39
+    },
+    {
+        "nome": "Dracena Especial",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 40
+    },
+    {
+        "nome": "Rosa Verde",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 40
+    },
+    {
+        "nome": "Cacto Fofa",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 40
+    },
+    {
+        "nome": "Hera Verde",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 40
+    },
+    {
+        "nome": "Zamioculca Especial",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 40
+    },
+    {
+        "nome": "Espada-de-são-jorge Fofa",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 41
+    },
+    {
+        "nome": "Costela-de-adão Verde",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 41
+    },
+    {
+        "nome": "Trapoeraba Pequena",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 41
+    },
+    {
+        "nome": "Alecrim Especial",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 41
+    },
+    {
+        "nome": "Trapoeraba Fofa",
+        "especie": "Trapoeraba",
+        "foto": "trapoeraba.png",
+        "id_utilizador": 41
+    },
+    {
+        "nome": "Rosa Pequena",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 42
+    },
+    {
+        "nome": "Lavanda Rara",
+        "especie": "Lavanda",
+        "foto": "lavanda.png",
+        "id_utilizador": 42
+    },
+    {
+        "nome": "Cacto Verde",
+        "especie": "Cacto",
+        "foto": "cacto.png",
+        "id_utilizador": 42
+    },
+    {
+        "nome": "Costela-de-adão Linda",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 42
+    },
+    {
+        "nome": "Zamioculca Pequena",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 42
+    },
+    {
+        "nome": "Espada-de-são-jorge Linda",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 43
+    },
+    {
+        "nome": "Suculenta Especial",
+        "especie": "Suculenta",
+        "foto": "suculenta.png",
+        "id_utilizador": 43
+    },
+    {
+        "nome": "Camélia Pequena",
+        "especie": "Camélia",
+        "foto": "camelia.png",
+        "id_utilizador": 43
+    },
+    {
+        "nome": "Alecrim Pequena",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 43
+    },
+    {
+        "nome": "Dracena Fofa",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 43
+    },
+    {
+        "nome": "Buganvília Pequena",
+        "especie": "Buganvília",
+        "foto": "buganvilia.png",
+        "id_utilizador": 44
+    },
+    {
+        "nome": "Rosa Linda",
+        "especie": "Rosa",
+        "foto": "rosa.png",
+        "id_utilizador": 44
+    },
+    {
+        "nome": "Dracena Pequena",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 44
+    },
+    {
+        "nome": "Dracena Linda",
+        "especie": "Dracena",
+        "foto": "dracena.png",
+        "id_utilizador": 44
+    },
+    {
+        "nome": "Figueira-lira Verde",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 44
+    },
+    {
+        "nome": "Zamioculca Pequena",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 45
+    },
+    {
+        "nome": "Espada-de-são-jorge Especial",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 45
+    },
+    {
+        "nome": "Azaleia Verde",
+        "especie": "Azaleia",
+        "foto": "azaleia.png",
+        "id_utilizador": 45
+    },
+    {
+        "nome": "Figueira-lira Pequena",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 45
+    },
+    {
+        "nome": "Manjericão Rara",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 45
+    },
+    {
+        "nome": "Figueira-lira Rara",
+        "especie": "Figueira-lira",
+        "foto": "figueira_lira.png",
+        "id_utilizador": 46
+    },
+    {
+        "nome": "Begónia Rara",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 46
+    },
+    {
+        "nome": "Zamioculca Fofa",
+        "especie": "Zamioculca",
+        "foto": "zamioculca.png",
+        "id_utilizador": 46
+    },
+    {
+        "nome": "Planta-aranha Especial",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 46
+    },
+    {
+        "nome": "Orquídea Fofa",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 46
+    },
+    {
+        "nome": "Planta-aranha Verde",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 47
+    },
+    {
+        "nome": "Manjericão Especial",
+        "especie": "Manjericão",
+        "foto": "manjericao.png",
+        "id_utilizador": 47
+    },
+    {
+        "nome": "Begónia Linda",
+        "especie": "Begónia",
+        "foto": "begonia.png",
+        "id_utilizador": 47
+    },
+    {
+        "nome": "Peperómia Rara",
+        "especie": "Peperómia",
+        "foto": "peperomia.png",
+        "id_utilizador": 47
+    },
+    {
+        "nome": "Alecrim Verde",
+        "especie": "Alecrim",
+        "foto": "alecrim.png",
+        "id_utilizador": 47
+    },
+    {
+        "nome": "Samambaia Linda",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 48
+    },
+    {
+        "nome": "Hortelã Fofa",
+        "especie": "Hortelã",
+        "foto": "hortela.png",
+        "id_utilizador": 48
+    },
+    {
+        "nome": "Costela-de-adão Especial",
+        "especie": "Costela-de-adão",
+        "foto": "costela_de_adao.png",
+        "id_utilizador": 48
+    },
+    {
+        "nome": "Orquídea Especial",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 48
+    },
+    {
+        "nome": "Samambaia Especial",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 48
+    },
+    {
+        "nome": "Orquídea Verde",
+        "especie": "Orquídea",
+        "foto": "orquidea.png",
+        "id_utilizador": 49
+    },
+    {
+        "nome": "Samambaia Verde",
+        "especie": "Samambaia",
+        "foto": "samambaia.png",
+        "id_utilizador": 49
+    },
+    {
+        "nome": "Planta-aranha Pequena",
+        "especie": "Planta-aranha",
+        "foto": "planta_aranha.png",
+        "id_utilizador": 49
+    },
+    {
+        "nome": "Hera Verde",
+        "especie": "Hera",
+        "foto": "hera.png",
+        "id_utilizador": 49
+    },
+    {
+        "nome": "Espada-de-são-jorge Especial",
+        "especie": "Espada-de-são-jorge",
+        "foto": "espada_sao_jorge.png",
+        "id_utilizador": 49
+    }
+]

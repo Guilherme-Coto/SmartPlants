@@ -11,6 +11,7 @@ let posts_db = []
 let comentarios_db = []
 let likes_db = []
 let seguidores_db = []
+let plantas_users_db = []
 
 document.addEventListener("DOMContentLoaded", function(){
     if(!localStorage.getItem("inicio")){
@@ -19,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function(){
         carregaComentariosIniciais();
         carregaLikesDislikesIniciais();
         carregaSeguidoresIniciais();
+        carregaPlantasUtilizadores();
         localStorage.setItem("inicio", false);
     }
 });
@@ -53,6 +55,12 @@ async function carregaLikesDislikesJSON() {
 async function carregaSeguidoresJSON(){
     const resposta = await fetch('../Conteudos/seguidos.json');
     seguidores_db = await resposta.json();
+}
+
+//função assicrona que carrega as plantas dos utilizadores do JSON
+async function carregaPlantasUtilizadoresJSON(){
+    const resposta = await fetch('../Conteudos/plantas_iniciais.json');
+    plantas_users_db = await resposta.json();
 }
 
 /* Funções que adicionam contéudos ao localstorage */
@@ -130,4 +138,29 @@ async function carregaSeguidoresIniciais(){
     }
 
     localStorage.setItem("seguidores", JSON.stringify(seguidores));
+}
+
+//função assicrona que coloca as plantas dos utilizadores no localstorage
+async function carregaPlantasUtilizadores(){
+    await carregaPlantasUtilizadoresJSON();
+
+    let plantas = JSON.parse(localStorage.getItem("plantas")) || [];
+    let favoritos = JSON.parse(localStorage.getItem("favoritos")) || []; //representa a lista de favoritos
+
+    for(let i = 0; i < plantas_users_db.length; i++){
+        let id = plantas.length > 0 ? plantas[plantas.length - 1].id + 1 : 0;
+        const planta = new Planta(id, plantas_users_db[i].nome, plantas_users_db[i].especie, 100, plantas_users_db[i].foto, plantas_users_db[i].id_utilizador);
+        plantas.push(planta);   
+
+
+        let favorito_user = favoritos.find(f => f.id_utilizador == plantas_users_db[i].id_utilizador); //vai buscar a entrada
+        if(!favorito_user){
+            favoritos.push({"id_utilizador" : plantas_users_db[i].id_utilizador, "plantas": []}); //cria a nova entrada caso não exista
+        }
+
+        favoritos.find(f => f.id_utilizador == plantas_users_db[i].id_utilizador).plantas.push(plantas_users_db[i]);
+    }
+
+    localStorage.setItem("plantas", JSON.stringify(plantas));
+    localStorage.setItem("favoritos", JSON.stringify(favoritos));
 }
