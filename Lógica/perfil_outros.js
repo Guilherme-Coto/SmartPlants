@@ -77,6 +77,6 @@ function carregaPerfilOutro(){
 
 //função que carrega plantas de um determinado utilizador
 function carregaPlantasOutroUtilizador(id){
-    let plantas_utilizador = JSON.parse(localStorage.getItem("plantas")).filter(p => p.id_utilizador == id) || [];
+    let plantas_utilizador = JSON.parse(localStorage.getItem("favoritos")).find(f => f.id_utilizador == id).plantas || [];
     return plantas_utilizador;
 }
