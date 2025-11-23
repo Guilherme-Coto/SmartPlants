@@ -19,6 +19,13 @@ const SPAN_SEGUIDORES = "spn_seguidores";
 const DIALOG_ELIMINAR_PUBLICACAO = "dialog_eliminar_publicacao";
 const BTN_APAGAR_PUBLICACAO = "btnApagar";
 const BTN_CANCELAR = "btnCancelar";
+const BTN_GERIR_FAVORITOS = "btn_gerir_favoritos";
+const DIALOG_GERIR_FAVORITOS = "dialog_gerir_favoritos";
+const DIV_FAVORITOS = "div_favoritos";
+const DIALOG_ERRO = "dialog_erro";
+const P_ERRO = "p_erro";
+const BTN_FECHAR = "btn_fechar";
+const DIV_PLANTAS_PROPRIO = "plantas_proprio";
 
 let imagemSelecionada;
 
@@ -27,6 +34,8 @@ document.addEventListener("DOMContentLoaded", function(){
     carregaPerfilUtilizador();
     document.getElementById(BTN_EDITAR_CONTA).addEventListener("click", abrirDialogEditar)
     document.getElementById(FORM_EDITAR_CONTA).addEventListener("submit", editarConta);
+    document.getElementById(BTN_GERIR_FAVORITOS).addEventListener("click", abrirDialogGerirPlantas);
+    document.getElementById(BTN_FECHAR).addEventListener("click", fechaDialogErro);
 });
 
 //Função que carrega as publicações no feed pessoal
@@ -82,6 +91,8 @@ function carregaPerfilUtilizador(){
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
     document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes_pessoais.length;
+
+    carregaPlantasUtilizador();
 }
 
 //Função responsável por abrir a dialog de editar o perfil
@@ -181,4 +192,155 @@ function substituiBotoes(){
     const btnCancelar = document.getElementById(BTN_CANCELAR);
     const novoBtn2 = btnApagar.cloneNode(true);
     btnCancelar.parentNode.replaceChild(novoBtn2, btnCancelar);
+}
+
+//função abrir dialog para adicionar plantas aos favoritos
+function abrirDialogGerirPlantas(){
+    fechaDialogGerirPlantas();
+
+    const dialog = document.getElementById(DIALOG_GERIR_FAVORITOS);
+    const div_favoritos = document.getElementById(DIV_FAVORITOS);
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+
+    let plantas_user = JSON.parse(localStorage.getItem("plantas")).filter(p => p.id_utilizador == user_atual.id);
+
+    for(let i = 0; i < plantas_user.length; i++){
+        const div = document.createElement("div");
+        const nomePlanta = document.createElement("span");
+        nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
+        const fotoPlanta = document.createElement("img");
+        fotoPlanta.src = `../Imagens/Plantas/${plantas_user[i].foto}`;
+        const especiePlanta = document.createElement("span");
+        especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
+        const btnFavorito = document.createElement("button");
+
+        div.appendChild(nomePlanta);
+        div.appendChild(fotoPlanta);
+        div.appendChild(especiePlanta);
+        div.appendChild(btnFavorito);
+
+
+        if(favoritos.find(f => f.plantas.find(p => p.id == plantas_user[i].id))){
+            btnFavorito.textContent = "Favorita";
+            btnFavorito.disabled = true;
+
+            const btnRemover = document.createElement("button");
+            btnRemover.textContent = "Remover dos Favoritos";
+            btnRemover.addEventListener("click", function(){
+                removeDosFavoritos(plantas_user[i].id);
+            });
+
+            div.appendChild(btnRemover);
+        }
+        else{
+            btnFavorito.textContent = "Adicionar aos Favoritos";
+            btnFavorito.addEventListener("click", function(){
+                colocaNosFavoritos(plantas_user[i].id);
+            });
+        }
+
+
+
+        div_favoritos.appendChild(div);
+    }
+
+    dialog.showModal();
+}
+
+//função que fecha a dialog de gerir favoritos
+function fechaDialogGerirPlantas(){
+    const div_favoritos = document.getElementById(DIV_FAVORITOS);
+
+    let ultimoFilho = div_favoritos.lastElementChild;
+
+    while(ultimoFilho){
+        div_favoritos.removeChild(ultimoFilho);
+        ultimoFilho = div_favoritos.lastElementChild;
+    }
+
+    document.getElementById(DIALOG_GERIR_FAVORITOS).close();
+}
+
+//função que coloca uma planta nos favoritos
+function colocaNosFavoritos(id){
+    let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+
+    let planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id); 
+
+    let favorito_user = favoritos.find(f => f.id_utilizador == user_atual.id); //vai buscar a entrada
+    if(!favorito_user){
+        favoritos.push({"id_utilizador" : user_atual.id, "plantas": []}); //cria a nova entrada caso não exista
+    }
+
+    favoritos.find(f => f.id_utilizador == user_atual.id).plantas.push(planta);
+    localStorage.setItem("favoritos", JSON.stringify(favoritos));
+
+    fechaDialogGerirPlantas();
+    carregaPlantasUtilizador();
+    abrirDialogGerirPlantas();
+}
+
+//função que remove uma planta dos favoritos
+function removeDosFavoritos(id){
+    let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+
+    let id_remover =  favoritos.find(f => f.id_utilizador == user_atual.id).plantas.findIndex(p => p.id == id);
+
+    console.log(id_remover);
+
+    favoritos.find(f => f.id_utilizador == user_atual.id).plantas.splice(id_remover, 1);
+    localStorage.setItem("favoritos", JSON.stringify(favoritos));
+
+    fechaDialogGerirPlantas();
+    carregaPlantasUtilizador();
+    abrirDialogGerirPlantas();
+}
+
+//função que abre uma dialog de erro
+function abreDialogErro(erro){
+    document.getElementById(P_ERRO).textContent = erro;
+    document.getElementById(DIALOG_ERRO).showModal();
+}
+
+//função que fecha a dialog de erro
+function fechaDialogErro(){
+    document.getElementById(DIALOG_ERRO).close();
+}
+
+//função que carrega as plantas favoritas do utilizador
+function carregaPlantasUtilizador(){
+    descarregaPlantasUtilizador();
+
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    const plantas_favoritas = JSON.parse(localStorage.getItem("favoritos")).find(f => f.id_utilizador == user_atual.id).plantas || []
+    const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
+
+    //vai percorrer as plantas do outro utilizador
+    for(let i = 0; i < plantas_favoritas.length; i++){
+        const div = document.createElement("div");
+        div.classList.add("plantas_utilizador");
+        const nome = document.createElement("p");
+        nome.textContent = plantas_favoritas[i].nome;
+        const img = document.createElement("img");
+        img.src = `../Imagens/Plantas/${plantas_favoritas[i].foto}`;
+
+        div.appendChild(nome);
+        div.appendChild(img);
+        div_plantas.appendChild(div);
+    }
+}
+
+//função que retira as plantas
+function descarregaPlantasUtilizador(){
+    const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
+    
+    let ultimoFilho = div_plantas.lastElementChild;
+
+    while(ultimoFilho){
+        div_plantas.removeChild(ultimoFilho);
+        ultimoFilho = div_plantas.lastElementChild;
+    }
 }
