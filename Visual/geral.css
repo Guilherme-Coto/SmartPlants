@@ -6,6 +6,7 @@ body{
 }
 
 
+
 nav{
     position:  fixed;
     top: 0;
@@ -15,7 +16,7 @@ nav{
 
     margin: 0;
     display: grid;
-    grid-template-columns: 12% 12% 12% 49% 5% 5% 5%;
+    grid-template-columns: 12% 12% 12% 24% 10% 5% 5% 5% 5% 5% 5%;
     z-index: 5;
     background-color: #182c25;
     color: white;
@@ -24,6 +25,12 @@ nav{
 
 }
 
+nav img{
+    max-width: 4.5vh;
+    max-height: 4.5vh;
+    min-width: 2vh;
+    min-height: 2vh;
+}
 nav a,.notificacao-container{
     display: flex;
     align-items: center;
@@ -53,6 +60,7 @@ i{
     margin: 0;
     padding: 0;
 }
+
 
 
 .pesquisa{
