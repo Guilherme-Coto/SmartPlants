@@ -134,6 +134,10 @@ document.addEventListener('DOMContentLoaded', () => {
         descricaoTarefaSpan.textContent = tarefa.descricao;
         tarefaDiv.appendChild(descricaoTarefaSpan)
 
+        const concluirAteSpan = document.createElement("span");
+        concluirAteSpan.textContent = "Concluir até: ";
+        tarefaDiv.appendChild(concluirAteSpan);
+
         const diaTarefaSpan = document.createElement("span");
         diaTarefaSpan.textContent= `Dia: ${tarefa.dia}`;
         tarefaDiv.appendChild(diaTarefaSpan);

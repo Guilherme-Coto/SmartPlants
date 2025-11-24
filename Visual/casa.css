@@ -246,7 +246,8 @@ h3{color: white;}
 
 /* Data e hora */
 #lista_tarefa .tarefa_item span:nth-child(3),
-#lista_tarefa .tarefa_item span:nth-child(4) {
+#lista_tarefa .tarefa_item span:nth-child(4),
+#lista_tarefa .tarefa_item span:nth-child(5) {
     font-size: 0.85rem;
     color: #555;
     text-align: right;
