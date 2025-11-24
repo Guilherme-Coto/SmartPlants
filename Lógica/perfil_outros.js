@@ -53,6 +53,7 @@ function carregaPerfilOutro(){
 
     //vai buscar as plantas de outro
     let plantas_outros = carregaPlantasOutroUtilizador(id);
+    console.log(plantas_outros);
     const div_plantas = document.getElementById(DIV_PLANTAS_OUTROS);
 
     //vai percorrer as plantas do outro utilizador
@@ -88,8 +89,8 @@ function carregaPerfilOutro(){
 
 //função que carrega plantas de um determinado utilizador
 function carregaPlantasOutroUtilizador(id){
-    let plantas_utilizador = JSON.parse(localStorage.getItem("favoritos")).find(f => f.id_utilizador == id).plantas || [];
-    return plantas_utilizador;
+    let plantas_utilizador = JSON.parse(localStorage.getItem("favoritos")).find(f => f.id_utilizador == id);
+    return plantas_utilizador ? plantas_utilizador.plantas : [];
 }
 
 //função que carrega as dicas
