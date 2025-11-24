@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function(){
     setInterval(function(){
         destroiCarregamento();
         carregaPlantas();
-    }, 30000);
+    }, 3000);
 });
 
 document.getElementById(BTN_FECHAR_INFO).addEventListener("click", fechaDialogDetalhes);
@@ -194,40 +194,49 @@ function fecharDialogEditar(){
 }
 
 //Esta função mostra uma dialog com detalhes da planta
+let intervalDetalhes = null;
+
 function detalhesPlanta(id){
     const dialog = document.getElementById(DIALOG_INFORMACOES);
     const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id);
 
-    //atribuição das informações
+    // atribuição inicial (mantém foto, nome, espécie)
     document.getElementById(IMG_INFO).src = `../Imagens/Plantas/${planta.foto}`;
     document.getElementById(NOME_INFO).textContent = planta.nome;
     document.getElementById(ESPECIE_INFO).textContent = planta.especie;
+
+    // primeira atualização dos estados
+    atualizarPopupEstados(id);
+
+    // botões
+    document.getElementById(BTN_REGAR).addEventListener("click", () => regarPlanta(id));
+    document.getElementById(BTN_FERTILIZAR).addEventListener("click", () => fertilizaPlanta(id));
+
+    dialog.showModal();
+
+    intervalDetalhes = setInterval(() => atualizarPopupEstados(id), 3000);
+}
+
+function atualizarPopupEstados(id){
+    const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id);
+    if (!planta) return;
+
     document.getElementById(LUZ_INFO).textContent = planta.estado_luz;
     document.getElementById(AGUA_INFO).textContent = planta.estado_rega;
     document.getElementById(FERTILIZANTE_INFO).textContent = planta.estado_fertilizante;
-
-    document.getElementById(BTN_REGAR).addEventListener("click", function(){
-        regarPlanta(id);
-    });
-
-    document.getElementById(BTN_FERTILIZAR).addEventListener("click", function(){
-        fertilizaPlanta(id);
-    });
-
-    dialog.showModal();
 }
 
-//Esta função fecha a dialog dos detalhes da planta
 function fechaDialogDetalhes(){
     const dialog = document.getElementById(DIALOG_INFORMACOES);
-    
-    //clonar o botão para remover os eventos
-    const btnRegar = document.getElementById(BTN_REGAR);
-    const clone = btnRegar.cloneNode(true)
-
-
     dialog.close();
+
+    // parar o intervalo quando fecha
+    if (intervalDetalhes) {
+        clearInterval(intervalDetalhes);
+        intervalDetalhes = null;
+    }
 }
+
 
 //Esta função vai "destroir" a página das plantas
 function destroiCarregamento(){
@@ -246,21 +255,36 @@ function destroiCarregamento(){
     lista.append(clone); //volta a meter o clone do a
 }
 
-//Esta função rega a planta
+// Esta função rega a planta
 function regarPlanta(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
-    plantas.find(p => p.id == id).estado_rega = 100;
+    let planta = plantas.find(p => p.id == id);
+    planta.estado_rega = 100;
+
+    // Resetar flags de notificação da rega
+    if (planta.notifFlags && planta.notifFlags.estado_rega) {
+        planta.notifFlags.estado_rega = { limiar50: false, limiar20: false, limiar0: false };
+    }
+
     localStorage.setItem("plantas", JSON.stringify(plantas));    
     recarregaPopUpInfos(id);
 }
 
-//Esta função coloca fertilizante na planta
+// Esta função coloca fertilizante na planta
 function fertilizaPlanta(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
-    plantas.find(p => p.id == id).estado_fertilizante = 100;
+    let planta = plantas.find(p => p.id == id);
+    planta.estado_fertilizante = 100;
+
+    // Resetar flags de notificação do fertilizante
+    if (planta.notifFlags && planta.notifFlags.estado_fertilizante) {
+        planta.notifFlags.estado_fertilizante = { limiar50: false, limiar20: false, limiar0: false };
+    }
+
     localStorage.setItem("plantas", JSON.stringify(plantas)); 
     recarregaPopUpInfos(id);
 }
+
 
 //Função auxiliar para não repetir código de recarga
 function recarregaPopUpInfos(id){

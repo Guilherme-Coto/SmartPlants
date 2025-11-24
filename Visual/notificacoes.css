@@ -110,3 +110,23 @@
     color: #888;
     font-size: 12px;
 }
+
+#popupNotificacao {
+    position: fixed;
+    top: 1rem;
+    right: 50%;
+    transform: translateX(50%);
+    background: #2e6331;
+    color: #eaf7e9;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 9999;
+}
+#popupNotificacao.mostrar {
+    opacity: 1;
+    transform: translateX(50%) translateY(10px);
+}
