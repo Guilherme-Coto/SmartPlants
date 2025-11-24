@@ -72,12 +72,14 @@
 }
 
 .planta img {
+    margin-top: 1vh;
     width: 100%;
     height: 18vh;
     object-fit: contain;
     border-radius: 0.6rem;
     margin-bottom: 0.8rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    background-color: white;
 }
 
 /* Grupo de botões */
@@ -137,6 +139,36 @@
     animation: aparecer 0.3s ease-out;
 }
 
+.info_content {
+    text-align: center;
+}
+.info_content {
+    text-align: center;
+}
+
+#btnFecharInfo {
+    display: inline-block;  /* mantém no fluxo */
+    width: 2.2rem;
+    height: 2.2rem;
+    background-color: #6d2424;
+    color: #f1c3c3;
+    border: none;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    margin: 0 0 1rem 0; /* margem inferior para afastar a imagem */
+}
+#btnFecharInfo:hover {
+    background-color: #853a3a;
+}
+
+
+#btnFecharInfo:hover {
+    background-color: #853a3a;
+}
+
 @keyframes aparecer {
     from { transform: scale(0.95); opacity: 0; }
     to   { transform: scale(1); opacity: 1; }
@@ -149,6 +181,7 @@
     border-radius: 0.8rem;
     margin-bottom: 1rem;
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+
 }
 
 #info_nome {
@@ -186,6 +219,7 @@
     transition: 0.2s;
 }
 
+
 /* Botão regar */
 #btnRegar {
     background-color: #2e6331;
@@ -204,14 +238,7 @@
     background-color: #4a6a3a;
 }
 
-/* Botão fechar */
-#btnFecharInfo {
-    background-color: #6d2424;
-    color: #f1c3c3;
-}
-#btnFecharInfo:hover {
-    background-color: #853a3a;
-}
+
 
 /* ============================
    DIALOG EDITAR & ELIMINAR
