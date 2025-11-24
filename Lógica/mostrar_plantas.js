@@ -40,7 +40,6 @@ function carregaPlantas(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
 
     let plantas_user = plantas.filter(p => p.id_utilizador == user_atual.id);    
-    console.log(plantas_user);
 
     for(let i = 0; i < plantas_user.length; i++){
         //cria a div para a planta e adiciona a classe de estilo

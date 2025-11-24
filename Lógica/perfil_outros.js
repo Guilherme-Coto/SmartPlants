@@ -1,4 +1,7 @@
 //Script responsável pela lógica de mostrar o perfil de um utilizador
+import { Dica } from "../Modelos/Dica.js";
+
+
 
 "use strict";
 
@@ -10,6 +13,8 @@ const NUMERO_POSTS = "numero_posts";
 const SPAN_SEGUIDOS = "spn_seguidos";
 const SPAN_SEGUIDORES = "spn_seguidores";
 const DIV_PLANTAS_OUTROS = "plantas_outros";
+const DIALOG_IDEIAS = "dialog_dicas";
+const TXT_DICA = "txt_dica";
 
 /* Eventos */ 
 document.addEventListener("DOMContentLoaded", () => {
@@ -58,9 +63,15 @@ function carregaPerfilOutro(){
         nome.textContent = plantas_outros[i].nome;
         const img = document.createElement("img");
         img.src = `../Imagens/Plantas/${plantas_outros[i].foto}`;
+        const btnIdeias = document.createElement("button");
+        btnIdeias.textContent = "Dicas";
+        btnIdeias.addEventListener("click", function(){
+            carregaDicas(plantas_outros[i].id);
+        });
 
         div.appendChild(nome);
         div.appendChild(img);
+        div.appendChild(btnIdeias);
         div_plantas.appendChild(div);
     }
 
@@ -79,4 +90,65 @@ function carregaPerfilOutro(){
 function carregaPlantasOutroUtilizador(id){
     let plantas_utilizador = JSON.parse(localStorage.getItem("favoritos")).find(f => f.id_utilizador == id).plantas || [];
     return plantas_utilizador;
+}
+
+//função que carrega as dicas
+function carregaDicas(id){
+    const dicas_planta = (JSON.parse(localStorage.getItem("dicas")) || []).filter(d => d.id_planta == id); //vai buscar as dicas desta planta
+    const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id); //vai buscar a planta associada a estas dicas
+    const utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar os utilizadores
+
+    const dialog_dicas = document.getElementById(DIALOG_IDEIAS);
+    const divInfosPlanta = document.createElement("div");
+
+    const planta_p = document.createElement("p");
+    const especie_p = document.createElement("p");
+    planta_p.textContent = planta.nome;
+    especie_p.textContent = planta.especie;
+
+    divInfosPlanta.appendChild(planta_p);
+    divInfosPlanta.appendChild(especie_p);
+
+    const divDicas = document.createElement("div");
+    
+    for(let i = 0; i < dicas_planta.length; i++){
+        const divDica = document.createElement("div");
+        const nome_utilizador = document.createElement("p");
+        nome_utilizador.textContent = utilizadores.find(u => u.id == dicas_planta[i].id_utilizador).nome;
+        const conteudo = document.createElement("p");
+        conteudo.textContent = dicas_planta[i].conteudo;
+
+        divDica.appendChild(nome_utilizador);
+        divDica.appendChild(conteudo);
+        divDicas.appendChild(divDica);
+    }
+
+    const input = document.createElement("input");
+    input.id = TXT_DICA;
+    const button = document.createElement("button");
+    button.textContent = "Enviar";
+    button.addEventListener("click", function(){
+        adicionarDica(id);
+    });
+
+    dialog_dicas.appendChild(divInfosPlanta);
+    dialog_dicas.appendChild(divDicas);
+    dialog_dicas.appendChild(input);
+    dialog_dicas.appendChild(button);
+    dialog_dicas.showModal();
+
+}
+
+//função que adiciona uma "dica" às plantas
+function adicionarDica(id_planta){
+    const dicas = JSON.parse(localStorage.getItem("dicas")) || []
+
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    const texto = document.getElementById(TXT_DICA).value;
+
+    const id = dicas.length > 0 ? dicas[dicas.length - 1].id + 1 : 0;
+    const dica = new Dica(id, user_atual.id, id_planta, texto);
+    dicas.push(dica);
+
+    localStorage.setItem("dicas", JSON.stringify(dicas));
 }

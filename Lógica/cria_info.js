@@ -158,7 +158,7 @@ async function carregaPlantasUtilizadores(){
             favoritos.push({"id_utilizador" : plantas_users_db[i].id_utilizador, "plantas": []}); //cria a nova entrada caso não exista
         }
 
-        favoritos.find(f => f.id_utilizador == plantas_users_db[i].id_utilizador).plantas.push(plantas_users_db[i]);
+        favoritos.find(f => f.id_utilizador == plantas_users_db[i].id_utilizador).plantas.push(planta);
     }
 
     localStorage.setItem("plantas", JSON.stringify(plantas));
