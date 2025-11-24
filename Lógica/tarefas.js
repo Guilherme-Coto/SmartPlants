@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dialogTarefa = document.getElementById('dialog_tarefa');
     const btnCancelarTarefa = document.getElementById('btn_cancelar_tarefa');
     const formTarefa = document.getElementById('form_tarefa');
+    const plantasOpcoesTarefa = document.getElementById('plantas_opcoes_tarefa')
 
     //elementos do dialog eliminar 
     const dialogEliminarTarefa = document.getElementById('dialog_eliminar_tarefa');
@@ -85,7 +86,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+
+
+
+
+    function carregarPlantasRega(){
+        let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
     
+        plantasOpcoesRega.innerHTML=""; //limpa as opcoes antigas pra rescrever novas caso haja alguma alteracao nas plantas
+
+        let plantasRega = JSON.parse(localStorage.getItem("plantas")) || []; //vai buscar as plantas a local storage, caso ainda nao tenha plantas cria um array vazio
+        plantasRega = plantasRega.filter(pr => pr.id_utilizador == user_atual.id);
+
+        if (plantasRega.length === 0){ //se nao houver nenhuma planta ainda
+        const opcao = document.createElement("option");
+        opcao.textContent = "Nenhuma planta adicionada, tens que adicionar uma planta para criares uma rega automática" //cria uma opcao com este aviso
+        opcao.disabled = true;//opcao eh disabled pq nao eh uma planta
+        plantasOpcoesRega.appendChild(opcao);//adiciona a option ao html
+        return;
+        }else{
+        plantasRega.forEach(planta => {
+            const opcao2=document.createElement("option");//cria uma opcao para cada planta
+            opcao2.value = planta.nome; //pega no valor
+            opcao2.textContent = planta.nome;//escreve o nome da planta na opcao
+            plantasOpcoesRega.appendChild(opcao2);//adiciona a option ao html
+            
+        });
+        }
+
+    }
+
+
+
+    
+
+
+
+
+
+
+
+
+
 
 
     function adicionarTarefa(){
@@ -97,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
         //valores recebidos pela dialogbox
         let nomeTarefaSelecionado = document.getElementById('nome_tarefa').value.trim();
         let descricaoTarefaSelecionado = document.getElementById('descricao_tarefa').value.trim();
+        let plantaSelecionadas =  Array.from(plantasOpcoesTarefa.selectedOptions).map(opt => opt.value);
         let diaTarefaSelecionada = document.getElementById('dia_tarefa').value; 
         let horaTarefaSelecionada = document.getElementById('hora_tarefa').value; 
     
@@ -104,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const idTarefa = parseInt(localStorage.getItem("contador_tarefas") || "0") + 1;
         localStorage.setItem("contador_tarefas", idTarefa); //contador para cada tarefa ter um id diferente
     
-        let tarefa = new Tarefa(idTarefa, nomeTarefaSelecionado, descricaoTarefaSelecionado, diaTarefaSelecionada, horaTarefaSelecionada, user_atual.id);//cria um objeto novo tarefa
+        let tarefa = new Tarefa(idTarefa, nomeTarefaSelecionado, descricaoTarefaSelecionado, plantasOpcoesTarefa, diaTarefaSelecionada, horaTarefaSelecionada, user_atual.id);//cria um objeto novo tarefa
     
         tarefasUser.push(tarefa); //coloca a nova tarefa no array tarefas
     
