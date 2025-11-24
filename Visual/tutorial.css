@@ -1,20 +1,27 @@
 .aplicacao{
-    background-color: rgb(243, 250, 241);
-    width: 90%;
+    background-color: rgba(42, 73, 57);
+    width: 80%;
     margin: auto;
     margin-bottom: 5vh;
     padding: 1vh;
+    border-radius: 20px ;
+
 
 }
 
 
+h2{
+    margin-left: 4vw;
+    color: rgba(220, 241, 220);
+}
 
 .plantas{
-    background-color: rgb(243, 250, 241);
-    width: 90%;
+    background-color: rgba(42, 73, 57);
+    width: 80%;
     margin: auto;
     margin-bottom: 5vh;
     padding: 1vh;
+    border-radius: 20px ;
     
 
 }
@@ -22,4 +29,14 @@
 ul{
         list-style-type: none;
 
+}
+
+li{
+    background-color: rgba(220, 241, 220); 
+    width: 90%;
+    border-radius: 20px ;
+    padding: 2vw;
+    margin: auto;
+    margin-top: 1vh;
+    margin-bottom: 1vh;
 }
