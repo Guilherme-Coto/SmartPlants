@@ -39,10 +39,114 @@
     
 }
 
-#btn_editar_conta{
+
+
+
+/* Tem as plantas do utilizador */
+#div_plantas {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    width: 90%;
+    margin: 0 auto;
+    padding: 1vh;
+    align-items: center;
+}
+
+/* Scrollbar horizontal igual ao mini-jardim */
+#div_plantas::-webkit-scrollbar {
+    height: 1vh;
+}
+
+#div_plantas::-webkit-scrollbar-track {
+    background: rgb(61, 109, 84);
+    border-radius: 10px;
+}
+
+#div_plantas::-webkit-scrollbar-thumb {
+    background-color: rgba(42, 73, 57);
+    border-radius: 10px;
+}
+
+#div_plantas::-webkit-scrollbar-thumb:hover {
+    background-color:#558069;
+}
+
+
+
+
+.plantas_utilizador {
+    width: 20vh;
+    height: 20vh;
+    background-color: rgb(220, 241, 220); /* 100% opacidade */
+    border-radius: 8px;
+    border: 2px solid #182c25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* força o botão ficar em baixo */
+    padding: 1vh;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+
+
+/* Nome da planta */
+.plantas_utilizador p {
+    margin: 0;
+    font-weight: bold;
+    text-align: center;
+    color: #2a4939;
+}
+
+
+
+/* Imagem centrada */
+.plantas_utilizador img {
+    width: 10vh;
+    height: 10vh;
+    object-fit: cover;
+}
+
+
+
+/* Botão das dicas */
+.plantas_utilizador button {
+    width: 80%;
+    padding: 0.8vh;
+    background-color: #2a4939;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.plantas_utilizador button:hover {
+    background-color: #3f6a55;
+}
+
+
+.botoes {
+    grid-column: 1 / span 2; 
+    display: flex;
+    justify-content: right;
+    gap: 2vh;
+    margin-top: 2vh;
+    margin-right: 1vw;
+
+}
+
+
+#btn_editar_conta,#btn_gerir_favoritos{
     margin: 1vh;
     text-align: center;
-    width: 80%;
+    width: 20vh;
+    height: 5vh;
     margin-top: 10px;
     margin-right: 10px;
     padding: 10px 15px;
@@ -53,4 +157,7 @@
     cursor: pointer;
     font-weight: 500;
     transition: background 0.3s;
+}
+#btn_editar_conta:hover,#btn_gerir_favoritos:hover{
+    background-color: #3f6a55;
 }
