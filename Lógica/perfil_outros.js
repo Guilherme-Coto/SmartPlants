@@ -94,6 +94,8 @@ function carregaPlantasOutroUtilizador(id){
 
 //função que carrega as dicas
 function carregaDicas(id){
+    descarregaDicas();
+
     const dicas_planta = (JSON.parse(localStorage.getItem("dicas")) || []).filter(d => d.id_planta == id); //vai buscar as dicas desta planta
     const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id); //vai buscar a planta associada a estas dicas
     const utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar os utilizadores
@@ -136,7 +138,19 @@ function carregaDicas(id){
     dialog_dicas.appendChild(input);
     dialog_dicas.appendChild(button);
     dialog_dicas.showModal();
+}
 
+//função que fecha a dialog das dicas
+function descarregaDicas(){
+    const dialog = document.getElementById(DIALOG_IDEIAS);   
+    let ultimoFilho = dialog.lastElementChild;
+
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+
+    dialog.close();
 }
 
 //função que adiciona uma "dica" às plantas
@@ -151,4 +165,6 @@ function adicionarDica(id_planta){
     dicas.push(dica);
 
     localStorage.setItem("dicas", JSON.stringify(dicas));
+
+    carregaDicas(id_planta);
 }

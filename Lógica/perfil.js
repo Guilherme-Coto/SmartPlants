@@ -26,6 +26,7 @@ const DIALOG_ERRO = "dialog_erro";
 const P_ERRO = "p_erro";
 const BTN_FECHAR = "btn_fechar";
 const DIV_PLANTAS_PROPRIO = "plantas_proprio";
+const DIALOG_IDEIAS = "dialog_dicas"
 
 let imagemSelecionada;
 
@@ -203,7 +204,7 @@ function abrirDialogGerirPlantas(){
     const user_atual = JSON.parse(localStorage.getItem("user_atual"));
     const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
 
-    let plantas_user = JSON.parse(localStorage.getItem("plantas")).filter(p => p.id_utilizador == user_atual.id);
+    let plantas_user = (JSON.parse(localStorage.getItem("plantas")) || []).filter(p => p.id_utilizador == user_atual.id);
 
     for(let i = 0; i < plantas_user.length; i++){
         const div = document.createElement("div");
@@ -315,21 +316,31 @@ function carregaPlantasUtilizador(){
     descarregaPlantasUtilizador();
 
     const user_atual = JSON.parse(localStorage.getItem("user_atual"));
-    const plantas_favoritas = JSON.parse(localStorage.getItem("favoritos")).find(f => f.id_utilizador == user_atual.id).plantas || []
-    const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
+    let plantas_favoritas = (JSON.parse(localStorage.getItem("favoritos")) || []).find(f => f.id_utilizador == user_atual.id);
+   
+    if(plantas_favoritas){
+        plantas_favoritas = plantas_favoritas.plantas;
+        const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
 
-    //vai percorrer as plantas do outro utilizador
-    for(let i = 0; i < plantas_favoritas.length; i++){
-        const div = document.createElement("div");
-        div.classList.add("plantas_utilizador");
-        const nome = document.createElement("p");
-        nome.textContent = plantas_favoritas[i].nome;
-        const img = document.createElement("img");
-        img.src = `../Imagens/Plantas/${plantas_favoritas[i].foto}`;
+        //vai percorrer as plantas do outro utilizador
+        for(let i = 0; i < plantas_favoritas.length; i++){
+            const div = document.createElement("div");
+            div.classList.add("plantas_utilizador");
+            const nome = document.createElement("p");
+            nome.textContent = plantas_favoritas[i].nome;
+            const img = document.createElement("img");
+            img.src = `../Imagens/Plantas/${plantas_favoritas[i].foto}`;
+            const btnIdeias = document.createElement("button");
+            btnIdeias.textContent = "Ideias";
+            btnIdeias.addEventListener("click", function(){
+                carregaIdeias(plantas_favoritas[i].id);
+            });
 
-        div.appendChild(nome);
-        div.appendChild(img);
-        div_plantas.appendChild(div);
+            div.appendChild(nome);
+            div.appendChild(img);
+            div.appendChild(btnIdeias);
+            div_plantas.appendChild(div);
+        }
     }
 }
 
@@ -343,4 +354,54 @@ function descarregaPlantasUtilizador(){
         div_plantas.removeChild(ultimoFilho);
         ultimoFilho = div_plantas.lastElementChild;
     }
+}
+
+function carregaIdeias(id){
+    descarregaDicas();
+
+    const dicas_planta = (JSON.parse(localStorage.getItem("dicas")) || []).filter(d => d.id_planta == id); //vai buscar as dicas desta planta
+    const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id); //vai buscar a planta associada a estas dicas
+    const utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar os utilizadores
+
+    const dialog_dicas = document.getElementById(DIALOG_IDEIAS);
+    const divInfosPlanta = document.createElement("div");
+
+    const planta_p = document.createElement("p");
+    const especie_p = document.createElement("p");
+    planta_p.textContent = planta.nome;
+    especie_p.textContent = planta.especie;
+
+    divInfosPlanta.appendChild(planta_p);
+    divInfosPlanta.appendChild(especie_p);
+
+    const divDicas = document.createElement("div");
+    
+    for(let i = 0; i < dicas_planta.length; i++){
+        const divDica = document.createElement("div");
+        const nome_utilizador = document.createElement("p");
+        nome_utilizador.textContent = utilizadores.find(u => u.id == dicas_planta[i].id_utilizador).nome;
+        const conteudo = document.createElement("p");
+        conteudo.textContent = dicas_planta[i].conteudo;
+
+        divDica.appendChild(nome_utilizador);
+        divDica.appendChild(conteudo);
+        divDicas.appendChild(divDica);
+    }
+
+    dialog_dicas.appendChild(divInfosPlanta);
+    dialog_dicas.appendChild(divDicas);
+    dialog_dicas.showModal();
+}
+
+//função que fecha a dialog das dicas
+function descarregaDicas(){
+    const dialog = document.getElementById(DIALOG_IDEIAS);   
+    let ultimoFilho = dialog.lastElementChild;
+
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+
+    dialog.close();
 }
