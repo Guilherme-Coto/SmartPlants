@@ -205,15 +205,26 @@ function substituiBotoes(){
 //função abrir dialog para adicionar plantas aos favoritos
 function abrirDialogGerirPlantas(){
     fechaDialogGerirPlantas();
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let plantas_user = (JSON.parse(localStorage.getItem("plantas")) || []).filter(p => p.id_utilizador == user_atual.id);
 
     const dialog = document.getElementById(DIALOG_GERIR_FAVORITOS);
     adicionaBotaoFechar(dialog);
 
     const div_favoritos = document.getElementById(DIV_FAVORITOS);
-    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
     const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
 
-    let plantas_user = (JSON.parse(localStorage.getItem("plantas")) || []).filter(p => p.id_utilizador == user_atual.id);
+    //se existirem plantas para mostrar
+    if(plantas_user.length > 0){
+        for(let i = 0; i < plantas_user.length; i++){
+            const div = document.createElement("div");
+            const nomePlanta = document.createElement("span");
+            nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
+            const fotoPlanta = document.createElement("img");
+            fotoPlanta.src = `../Imagens/Plantas/${plantas_user[i].foto}`;
+            const especiePlanta = document.createElement("span");
+            especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
+            const btnFavorito = document.createElement("button");
 
     for(let i = 0; i < plantas_user.length; i++){
         const div = document.createElement("div");
@@ -234,15 +245,15 @@ function abrirDialogGerirPlantas(){
         info.appendChild(btnFavorito);
 
 
-        if(favoritos.find(f => f.plantas.find(p => p.id == plantas_user[i].id))){
-            btnFavorito.textContent = "Favorita";
-            btnFavorito.disabled = true;
+            if(favoritos.find(f => f.plantas.find(p => p.id == plantas_user[i].id))){
+                btnFavorito.textContent = "Favorita";
+                btnFavorito.disabled = true;
 
-            const btnRemover = document.createElement("button");
-            btnRemover.textContent = "Remover dos Favoritos";
-            btnRemover.addEventListener("click", function(){
-                removeDosFavoritos(plantas_user[i].id);
-            });
+                const btnRemover = document.createElement("button");
+                btnRemover.textContent = "Remover dos Favoritos";
+                btnRemover.addEventListener("click", function(){
+                    removeDosFavoritos(plantas_user[i].id);
+                });
 
             info.appendChild(btnRemover);            
         }
@@ -252,15 +263,6 @@ function abrirDialogGerirPlantas(){
                 colocaNosFavoritos(plantas_user[i].id);
             });
         }
-
-
-        div.appendChild(fotoPlanta);
-        div.appendChild(info);
-
-        div_favoritos.appendChild(div);
-    }
-
-    dialog.showModal();
 }
 
 //função que fecha a dialog de gerir favoritos
@@ -428,7 +430,6 @@ function descarregaDicas(){
 
 
 function adicionaBotaoFechar(dialog) {
-    // Evita adicionar mais de um botão
     if(dialog.querySelector(".dialog-fechar")) return;
 
     const btnFechar = document.createElement("button");
