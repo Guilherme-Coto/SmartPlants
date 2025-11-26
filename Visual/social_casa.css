@@ -55,13 +55,6 @@ h3{ margin-left: 6%;}
 }
 
 
-.verPost_btn{
-    border: 1px solid black;
-    background-color: white;
-    height: 3vh;
-
-    box-sizing: border-box;
-}
 
 .like_btn img,.dislike_btn img, .comentarios_btn img {
     width: 100%; 
@@ -171,9 +164,7 @@ h3{
   font-family: "Poppins", sans-serif;
 }
 
-#dialog_verpost::backdrop {
-  background: rgba(0, 0, 0, 0.5); /*  Para o fundo ficar escuro  */
-}
+
 
 
 /* Estrutura interna */
