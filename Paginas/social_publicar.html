@@ -49,6 +49,36 @@
             <label for="titulo_publicacao">Título: </label>
             <input type="text" id="titulo_publicacao" name="titulo_publicacao" required><br>
             <textarea id="conteudo_publicacao" name="conteudo_publicacao" placeholder="Escreva o que pensa..." required></textarea><br>
+            <fieldset>
+                <legend>Seleciona as tags associadas a este post</legend>
+                <div class="checkboxs" id="tags_publicacao">
+                    <div>
+                        <input type="checkbox" id="Geral" name="tags" checked />
+                        <label for="geral">Geral</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="Rega" name="tags" />
+                        <label for="rega">Rega</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="Plantação" name="tags" />
+                        <label for="plantacao">Plantação</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="Fertilização" name="tags" />
+                        <label for="fertilizacao">Fertilização</label>
+                    </div>  
+                    <div>
+                        <input type="checkbox" id="Iluminação" name="tags" />
+                        <label for="iluminacao">Iluminação</label>
+                    </div>  
+                    <div>
+                        <input type="checkbox" id="Cuidados" name="tags" />
+                        <label for="cuidados">Cuidados</label>
+                    </div>                  
+                </div>
+            </fieldset>
+            <br>
             <input id="submit" type="submit" value="Publicar">
         </form>
     </section>

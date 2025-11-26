@@ -1,51 +1,2679 @@
 [
-    {"id_utilizador": 2, "titulo": "Socorro! A minha Echeveria está a murchar e a ficar feia", "conteudo": "Olá a todos! Sou nova nestas andanças e apaixonei-me pelas suculentas, mas a minha Echeveria 'Perle von Nürnberg' está com um ar lastimável. A coitada está a crescer muito rápido, a esticar-se — o tal 'esticamento' — e as folhas de baixo estão a secar. Tenho-a numa varanda virada a sul, apanha sol direto de manhã, mas estou a achar que não é suficiente para ela se manter compacta. Será que a devia mudar para um sítio onde apanhe sol o dia todo, mesmo que seja o sol mais forte da tarde no Verão? Ou será que o problema é da rega? Eu só rego quando a terra está completamente seca, como me disseram. Se alguém de Lisboa ou arredores tiver uma dica de como dar mais luz sem a cozinhar, agradeço imenso! Não quero que a minha primeira suculenta morra!"},
-    {"id_utilizador": 7, "titulo": "A minha Haworthia está a ficar transparente!", "conteudo": "Olá pessoal. Tenho uma Haworthia cooperi que era linda, mas agora algumas folhas começaram a ficar meio transparentes e moles. Tenho-a numa prateleira dentro de casa, onde recebe luz indireta quase todo o dia. Será excesso de água? Reguei há uma semana, mas a terra ainda parece húmida. Alguém já passou por isto? Sou do Porto e aqui o tempo anda meio húmido… ajuda!"},
-    {"id_utilizador": 14, "titulo": "Como salvar um Sedum burrito a perder as folhas", "conteudo": "Boa tarde a todos! O meu Sedum burrito está sempre a deixar cair folhas ao mínimo toque. Tenho-o pendurado na cozinha, mas começo a desconfiar que a humidade esteja a prejudicar. É normal ele ser tão sensível ou estou a fazer algo de errado? Vale a pena mudá-lo para um local mais seco?"},
-    {"id_utilizador": 3, "titulo": "O meu Aloé vera tem manchas castanhas – é queimadura solar?", "conteudo": "Tenho um Aloé vera enorme na varanda, virada a oeste. Agora que o sol começa a bater mais forte, reparei em manchas castanhas nas folhas mais novas. Não sei se é queimadura ou falta de água. Alguém de Lisboa com experiência com aloés pode ajudar?"},
-    {"id_utilizador": 22, "titulo": "Kalanchoe thyrsiflora a perder o vermelho!", "conteudo": "A minha 'orelha de elefante' estava super vermelha nas bordas, mas agora está completamente verde. Mudei-a para dentro de casa por causa do frio, será por isso? Ela precisa mesmo de sol forte para manter a cor?"},
-    {"id_utilizador": 48, "titulo": "Ajuda! A minha Crassula ovata está a ficar amarela", "conteudo": "Olá pessoal. A minha árvore-do-jade está com folhas amareladas e algumas até caíram. Estou com medo que seja excesso de água, mas só rego quando a terra está seca. Será problema de drenagem? Alguém tem dicas?"},
-    {"id_utilizador": 17, "titulo": "A minha suculenta está a ficar muito alta e fraca", "conteudo": "Tenho uma Graptopetalum paraguayense que está super esticada e torta. Acho que é falta de luz, mas não sei onde colocá-la sem a queimar. Quem vive em apartamento e conseguiu resolver este problema?"},
-    {"id_utilizador": 9, "titulo": "As folhas da minha Sansevieria estão a tombar", "conteudo": "Tenho uma Espada-de-São-Jorge que estava impecável, mas agora duas folhas enormes estão a tombar. É normal quando ficam muito grandes? Ou deve ser falta de luz?"},
-    {"id_utilizador": 33, "titulo": "Terracota ou plástico para suculentas?", "conteudo": "Estou a reorganizar os vasos e estou com dúvida: terracota parece melhor para drenagem, mas seca demasiado rápido no verão. Quem tem suculentas no Algarve, qual é a vossa experiência?"},
-    {"id_utilizador": 16, "titulo": "As minhas Echeverias derreteram com a chuva!", "conteudo": "Deixei algumas Echeverias na varanda durante a última semana de chuva forte… e ficaram completamente moles! Existe alguma hipótese de recuperação ou já era?"},
-    {"id_utilizador": 11, "titulo": "Como recuperar um cactus que ficou murcho", "conteudo": "O meu cactus estava impecável, mas depois de um transplante começou a ficar murcho e enrugado. Demora muito a recuperar? Devo regar mais vezes?"},
-    {"id_utilizador": 27, "titulo": "Ajuda: cochonilhas nas minhas suculentas!", "conteudo": "Descobri cochonilhas brancas escondidas nas folhas da minha Crassula. O que recomendam usar? Já limpei com cotonete e álcool, mas elas voltam sempre."},
-    {"id_utilizador": 31, "titulo": "A minha Echeveria não cresce… porquê?", "conteudo": "Comprei há meses uma Echeveria elegans e ela está praticamente igual desde então. Está saudável mas não cresce. Será falta de fertilizante?"},
-    {"id_utilizador": 5, "titulo": "O meu cactus de Natal não floresceu este ano", "conteudo": "Tenho um cactus de Natal há 3 anos e desta vez não florou. Será por falta de frio? Ele está sempre dentro de casa num ambiente quentinho."},
-    {"id_utilizador": 40, "titulo": "Lithops a apodrecer – fiz porcaria?", "conteudo": "Comprei uns lithops e reguei duas vezes este mês. Agora estão moles… Acho que exagerei. Alguma forma de salvar ou já perdi?"},
-    {"id_utilizador": 29, "titulo": "Suculentas a esticar mesmo com luz – porquê?", "conteudo": "Tenho um grow light e ainda assim as minhas suculentas ficam esticadas. Será que a luz não é suficientemente forte?"},
-    {"id_utilizador": 4, "titulo": "As folhas da minha Portulacaria estão a cair", "conteudo": "Tenho uma 'mini jade' e quase todas as folhas começam a cair. O vaso tem boa drenagem e só rego quando seca. É normal na transição de estação?"},
-    {"id_utilizador": 23, "titulo": "Como proteger suculentas do frio no inverno", "conteudo": "Sou de Trás-os-Montes e aqui o frio aperta! Devo trazer todas as suculentas para dentro? Ou basta protegê-las com plástico?"},
-    {"id_utilizador": 13, "titulo": "Pachyphytum com manchas escuras", "conteudo": "O meu Pachyphytum começou a ganhar umas manchas escuras nas folhas mais antigas. Pode ser fungo? Humidade?"},
-    {"id_utilizador": 45, "titulo": "As raízes da minha Echeveria estão vermelhas", "conteudo": "Fui transplantar e reparei que as raízes tinham tom avermelhado. É normal ou sinal de podridão?"},
-    {"id_utilizador": 8, "titulo": "Qual o melhor substrato para suculentas em Portugal?", "conteudo": "Vejo muitas receitas diferentes. Querem partilhar as vossas misturas preferidas? Quero algo que funcione bem em clima húmido."},
-    {"id_utilizador": 32, "titulo": "Kalanchoe a crescer descontroladamente", "conteudo": "A minha Kalanchoe blossfeldiana está enorme! Mas toda torta. Devo podar? Como fazer sem a danificar?"},
-    {"id_utilizador": 19, "titulo": "Suculentas cheias de fungos após a chuva", "conteudo": "Deixei-as na rua e agora têm bolor branco na superfície do vaso. Algo perigoso ou apenas superficial?"},
-    {"id_utilizador": 46, "titulo": "Posso regar suculentas à noite?", "conteudo": "Dúvida rápida: no verão, com o calor, posso regar à noite ou prejudica as plantas?"},
-    {"id_utilizador": 6, "titulo": "Sedeveria Harry Butterfield a perder cor", "conteudo": "A minha estava super colorida e agora ficou verde clara. Falta de sol?"},
-    {"id_utilizador": 24, "titulo": "As minhas Echeverias ficam com folhas flácidas", "conteudo": "Mesmo com pouca rega, ficam sempre moles. Pode ser raízes fracas?"},
-    {"id_utilizador": 12, "titulo": "Fungos no substrato novo", "conteudo": "Troquei a terra e agora aparecem bolinhas brancas. É perigoso?"},
-    {"id_utilizador": 43, "titulo": "O meu cactus está a ficar branco", "conteudo": "Parece pó branco, mas não é cochonilha. Será queimadura?"},
-    {"id_utilizador": 30, "titulo": "Suculentas sempre com mosquitos!", "conteudo": "Aqueles mosquitinhos pretos vivem na minha terra. O que fazer?"},
-    {"id_utilizador": 21, "titulo": "A minha Echeveria apodreceu do centro", "conteudo": "De um dia para o outro ficou castanha. É rega excessiva?"},
-    {"id_utilizador": 10, "titulo": "Crassula perforata a secar nas pontas", "conteudo": "As pontas ficam castanhas. Será sol a mais?"},
-    {"id_utilizador": 28, "titulo": "Como propagar Echeverias no inverno", "conteudo": "As minhas folhas não enraízam nesta altura. Alguma dica?"},
-    {"id_utilizador": 37, "titulo": "Cactus a murchar depois de mudar de vaso", "conteudo": "Acho que mexi demasiado nas raízes. Ele recupera?"},
-    {"id_utilizador": 26, "titulo": "Podar uma Euphorbia milli?", "conteudo": "Está enorme e quero reduzir, mas tenho medo do látex tóxico. Como fazer?"},
-    {"id_utilizador": 15, "titulo": "Suculentas a perder brilho", "conteudo": "Ficam todas baças. Falta de nutrientes?"},
-    {"id_utilizador": 35, "titulo": "Manchas amarelas nas folhas novas", "conteudo": "Aparecem sempre nas mais recentes. Alguma ideia?"},
-    {"id_utilizador": 42, "titulo": "Regar por baixo funciona?", "conteudo": "Já ouvi dizer que é melhor para evitar fungos. Alguém usa?"},
-    {"id_utilizador": 1, "titulo": "Porque a minha Dudleya não cresce?", "conteudo": "Sempre ouvi dizer que são difíceis… mas a minha nem se mexe!"},
-    {"id_utilizador": 18, "titulo": "Senecio rowleyanus a morrer!", "conteudo": "As bolinhas ficam moles sempre que rego. O que faço mal?"},
-    {"id_utilizador": 47, "titulo": "Fertilizar suculentas – qual a frequência?", "conteudo": "Uns dizem uma vez por mês, outros quase nunca. Qual é certo?"},
-    {"id_utilizador": 20, "titulo": "Suculentas queimadas no verão", "conteudo": "O sol da tarde aqui no Alentejo é fortíssimo. Como proteger?"},
-    {"id_utilizador": 25, "titulo": "Echeveria cheia de raízes aéreas", "conteudo": "De repente está cheia de raízes no caule. Falta de água?"},
-    {"id_utilizador": 34, "titulo": "As minhas suculentas ficam sempre manchadas", "conteudo": "Marcas castanhas aparecem mesmo sem sol forte. Porquê?"},
-    {"id_utilizador": 41, "titulo": "Cactus com flores secas – devo cortar?", "conteudo": "As flores já passaram. Corto ou deixo cair?"},
-    {"id_utilizador": 36, "titulo": "Qual a melhor altura para transplantar", "conteudo": "Posso transplantar no inverno?"},
-    {"id_utilizador": 44, "titulo": "As raízes saem pelos furos do vaso", "conteudo": "Devo mudar de vaso já ou ainda pode esperar?"},
-    {"id_utilizador": 2, "titulo": "Ajuda: suculenta a encolher", "conteudo": "Era grande e agora parece mais pequena. Falta de água?"},
-    {"id_utilizador": 38, "titulo": "Agave com manchas brancas", "conteudo": "Parece pó. O que pode ser?"},
-    {"id_utilizador": 39, "titulo": "Suculentas pequenas não crescem", "conteudo": "Tenho várias bebés que não aumentam de tamanho. Normal?"}
+    {
+        "id_utilizador": 35,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Outros",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 3,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 11,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação",
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 20,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Outros",
+            "Plantação",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Fertilização",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Cuidados",
+            "Outros",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 12,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 20,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Plantação",
+            "Outros",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Cuidados",
+            "Fertilização",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Outros",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Cuidados",
+            "Rega",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Rega",
+            "Cuidados",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Cuidados",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 43,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 36,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Cuidados",
+            "Rega",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 7,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 35,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Rega",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 5,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Outros",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Rega",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 7,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Iluminação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 37,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Cuidados",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 0,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Cuidados",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Iluminação",
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação",
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 18,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 5,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Geral",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 15,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Rega",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 4,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 19,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 13,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Geral",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Plantação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 16,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 31,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Rega",
+            "Cuidados",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Cuidados",
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 35,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Cuidados",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Cuidados",
+            "Geral",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 0,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Fertilização",
+            "Outros",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Plantação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 7,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Geral",
+            "Cuidados",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Rega",
+            "Iluminação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 45,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Cuidados",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Geral",
+            "Fertilização",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Cuidados",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Outros",
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Geral",
+            "Cuidados",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Geral",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 43,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Outros",
+            "Iluminação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 13,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 16,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 43,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação",
+            "Rega",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 36,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Outros",
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 0,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Iluminação",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 19,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Rega",
+            "Cuidados",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 37,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral",
+            "Rega",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Outros",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 11,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Geral",
+            "Iluminação",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Plantação",
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Rega",
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Geral",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Plantação",
+            "Geral",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 37,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Cuidados",
+            "Outros",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 11,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 8,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Outros",
+            "Geral",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 37,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 3,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Rega",
+            "Outros",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 32,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Rega",
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 37,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Outros",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 41,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Geral",
+            "Rega",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 20,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Rega",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 25,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Fertilização",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Geral",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 46,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Rega",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral",
+            "Plantação",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 34,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Outros",
+            "Geral",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 43,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 2,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 46,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 19,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Rega",
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Plantação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Outros",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 46,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Plantação",
+            "Iluminação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 36,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Fertilização",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 19,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Outros",
+            "Plantação",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Cuidados",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Iluminação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 16,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Outros",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 12,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Plantação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 8,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Iluminação",
+            "Geral",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 0,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Fertilização",
+            "Outros",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 41,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Iluminação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 34,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Plantação",
+            "Outros",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 13,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Iluminação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Fertilização",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 20,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 31,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Outros",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 32,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Cuidados",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 10,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Fertilização",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Rega",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação",
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 45,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 18,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 46,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 25,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 26,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Fertilização",
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Geral",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Iluminação",
+            "Cuidados",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 45,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Fertilização",
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Fertilização",
+            "Cuidados",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 37,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 19,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Outros",
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 31,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação",
+            "Cuidados",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Geral",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 10,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Fertilização",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Outros",
+            "Fertilização",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 8,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Plantação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Rega",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 30,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 17,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 15,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Geral",
+            "Iluminação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 15,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 5,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 11,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Outros",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 8,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Iluminação",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 23,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros",
+            "Plantação",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 5,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Fertilização",
+            "Outros",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 19,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 30,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 46,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Fertilização",
+            "Geral",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 34,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Outros",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 16,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Plantação",
+            "Rega",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 14,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 10,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Outros",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 32,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Outros",
+            "Geral",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 10,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Fertilização",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Fertilização",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 35,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 5,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Outros",
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Fertilização",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Fertilização",
+            "Outros",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 15,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Outros",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 25,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Rega",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 44,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 32,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 20,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 39,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Outros",
+            "Fertilização",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 46,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Cuidados",
+            "Outros",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 8,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 2,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Rega",
+            "Plantação",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 31,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 36,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Geral",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 28,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 23,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Fertilização",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 45,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 12,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Fertilização",
+            "Plantação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 36,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 35,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Geral",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 14,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Geral",
+            "Fertilização",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 30,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 23,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Outros",
+            "Geral",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 30,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Iluminação",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 23,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 26,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 12,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 40,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Cuidados",
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 24,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Rega",
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 31,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Plantação",
+            "Rega",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 41,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Plantação",
+            "Fertilização",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 29,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Fertilização",
+            "Cuidados",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 45,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 42,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 36,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Geral",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 41,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Plantação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 34,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Fertilização",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 6,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 23,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Fertilização",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 45,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Iluminação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 16,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Iluminação",
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Geral",
+            "Iluminação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 4,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 14,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 3,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Geral",
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 7,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Fertilização",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 48,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Fertilização",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 8,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Rega",
+            "Iluminação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 0,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Rega",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 22,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 23,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Plantação",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 1,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Outros",
+            "Iluminação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 12,
+        "titulo": "Fertilização de plantas de interior",
+        "conteudo": "Olá pessoal, preciso de ajuda com a minha planta.",
+        "tags": [
+            "Cuidados",
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 32,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Plantação"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Rega",
+            "Iluminação",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 10,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Alguém sabe dicas para cuidar melhor da minha suculenta?",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Cuidados",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 9,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 35,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Cuidados",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Cuidado com excesso de água",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Rega",
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 11,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Gostaria de dicas de fertilização para plantas de interior.",
+        "tags": [
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 21,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Outros"
+        ]
+    },
+    {
+        "id_utilizador": 27,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "As folhas estão ficando moles e transparentes, ajuda!",
+        "tags": [
+            "Iluminação"
+        ]
+    },
+    {
+        "id_utilizador": 32,
+        "titulo": "Dicas para rega correta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Geral",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 47,
+        "titulo": "Minhas plantas estão murchando",
+        "conteudo": "Minha planta não recebe luz suficiente, alguma sugestão?",
+        "tags": [
+            "Cuidados"
+        ]
+    },
+    {
+        "id_utilizador": 31,
+        "titulo": "Nova plantação em casa",
+        "conteudo": "Quero evitar excesso de água, mas não sei a frequência ideal.",
+        "tags": [
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 11,
+        "titulo": "Suculentas com folhas amareladas",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Plantação",
+            "Fertilização"
+        ]
+    },
+    {
+        "id_utilizador": 38,
+        "titulo": "Mudança de vaso e solo",
+        "conteudo": "Como posso melhorar o crescimento das minhas plantas?",
+        "tags": [
+            "Plantação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 49,
+        "titulo": "Como melhorar a iluminação",
+        "conteudo": "Estou a tentar plantar novas mudas, alguém tem experiência?",
+        "tags": [
+            "Iluminação",
+            "Rega"
+        ]
+    },
+    {
+        "id_utilizador": 35,
+        "titulo": "Problema com a minha suculenta",
+        "conteudo": "Tenho notado mudanças nas folhas e não sei o que fazer.",
+        "tags": [
+            "Iluminação",
+            "Fertilização",
+            "Geral"
+        ]
+    },
+    {
+        "id_utilizador": 33,
+        "titulo": "Plantas a crescer devagar",
+        "conteudo": "Reguei recentemente, mas não tenho certeza se foi suficiente.",
+        "tags": [
+            "Outros",
+            "Fertilização"
+        ]
+    }
 ]

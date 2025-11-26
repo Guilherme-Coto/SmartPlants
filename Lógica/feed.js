@@ -31,12 +31,28 @@ function carregaFeed(){
 
     //vai percorrer toda a lista das publicações filtradas
     for(let i = 0; i < publicacoes_outros.length; i++){
-        //cria a div de um post
         const div = document.createElement("div");
         div.classList.add("post");
+
         const nome_utilizador = document.createElement("h4");
         nome_utilizador.classList.add("user");
-        nome_utilizador.textContent = utilizadores.find(u => u.id == publicacoes_outros[i].id_utilizador).nome; //atribui o nome do utilizador
+        nome_utilizador.textContent = utilizadores.find(u => u.id == publicacoes_outros[i].id_utilizador).nome;
+
+        const div_tags = document.createElement("div");
+        div_tags.classList.add("tags"); // para CSS
+        let tags = publicacoes_outros[i].tag || [];
+        for(let j = 0; j < tags.length; j++){
+            const span = document.createElement("span");
+            span.classList.add("tag");
+            span.textContent = tags[j];
+            div_tags.appendChild(span);
+        }
+
+        const header_post = document.createElement("div");
+        header_post.classList.add("header_post");
+        header_post.appendChild(nome_utilizador);
+        header_post.appendChild(div_tags);
+
         const titulo = document.createElement("h4");
         titulo.classList.add("titulo");
         titulo.textContent = publicacoes_outros[i].titulo;
@@ -44,7 +60,7 @@ function carregaFeed(){
         div_texto.classList.add("texto");
         const p_texto = document.createElement("p");
         p_texto.textContent = publicacoes_outros[i].conteudo;
-        div_texto.appendChild(p_texto); //adiciona o texto à div do texto
+        div_texto.appendChild(p_texto);
 
         const divBotoes = document.createElement("div");
         divBotoes.classList.add("btns");
@@ -53,12 +69,12 @@ function carregaFeed(){
         let count_dislike = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.dislike).length;
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_outros[i].id).length;
 
+        divBotoes.innerHTML = `<p>
+            <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
+            <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
+            <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
+        </p>`;
 
-        //estrutura dos botões no post
-        divBotoes.innerHTML = `<p><button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
-                                <button class="dislike_btn"> <img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-                                <button class="comentarios_btn"> <img src="../Imagens/Icons/comentarios.svg"></button>${count_comentario}</p>`
-        
         divBotoes.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes_outros[i].id);
         });
@@ -69,16 +85,14 @@ function carregaFeed(){
             verComentarios(publicacoes_outros[i].id);
         });
 
-        //adiciona os elementos à div post
-        div.appendChild(nome_utilizador);
+        div.appendChild(header_post);
         div.appendChild(titulo);
-        div.appendChild(div_texto)
+        div.appendChild(div_texto);
         div.appendChild(divBotoes);
 
         if(i % 2 == 0){
             div_esquerda.appendChild(div);
-        }
-        else{
+        } else {
             div_direita.appendChild(div);
         }
     }

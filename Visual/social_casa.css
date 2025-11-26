@@ -127,7 +127,27 @@ h3{ margin-left: 6%;}
     margin: 1vh;
 }
 
+.header_post {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: calc(100% - 2*3vh);
+    padding: 0 1.5vh;
+}
 
+.tags {
+    display: flex;
+    gap: 8px;
+}
+
+.tag {
+    background-color: #b7d3b0;
+    color: #2d4739;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
 
 h3{
     margin-left: 6%;

@@ -88,7 +88,7 @@ async function carregaPublicacoesIniciais() {
 
     for(let i = 0; i < posts_db.length; i++){
         let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
-        const publicacao = new Publicacao(id, posts_db[i].id_utilizador, posts_db[i].titulo, posts_db[i].conteudo);
+        const publicacao = new Publicacao(id, posts_db[i].id_utilizador, posts_db[i].titulo, posts_db[i].conteudo, posts_db[i].tags);
         publicacoes.push(publicacao);        
     }
 
