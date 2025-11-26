@@ -46,31 +46,37 @@ function carregaPublicacoesFeed(){
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
 
     let feed = document.getElementById(POSTS_PESSOAIS);
+    for (let i = 0; i < publicacoes_pessoais.length; i++) {
+            const post = document.createElement("div");
+            post.classList.add("post");
+            // Título
+            const titulo = document.createElement("h4");
+            titulo.classList.add("titulo");
+            titulo.textContent = publicacoes_pessoais[i].titulo;
+            // Conteúdo
+            const conteudo = document.createElement("p");
+            conteudo.classList.add("texto");
+            conteudo.textContent = publicacoes_pessoais[i].conteudo;
 
-    for(let i = 0; i < publicacoes_pessoais.length;i++){
-        const post = document.createElement("div");
-        post.classList.add("post");
+            // Botões
+            const btns = document.createElement("div");
+            btns.classList.add("btns");
 
-        const titulo = document.createElement("h4");
-        titulo.textContent = publicacoes_pessoais[i].titulo;
-        const hr = document.createElement("hr");
-        const conteudo = document.createElement("p");
-        conteudo.textContent = publicacoes_pessoais[i].conteudo;
+            const btnApagarPost = document.createElement("button");
+            btnApagarPost.textContent = "Eliminar";
+            btnApagarPost.addEventListener("click", function() {
+                apagarPublicacaoDialog(publicacoes_pessoais[i].id);
+            });
 
-        const btnApagarPost = document.createElement("button");
-        btnApagarPost.textContent = "Eliminar";
-        btnApagarPost.addEventListener("click", function(){
-            apagarPublicacaoDialog(publicacoes_pessoais[i].id); //função para apagar a publicação
-        });
+            btns.appendChild(btnApagarPost);
 
+            // Montagem do post
+            post.appendChild(titulo);
+            post.appendChild(conteudo);
+            post.appendChild(btns);
 
-        post.appendChild(titulo);
-        post.appendChild(hr);
-        post.appendChild(conteudo);
-        post.appendChild(btnApagarPost);
-
-        feed.appendChild(post);
-    }
+            feed.appendChild(post);
+        }
 }
 
 //Função responsável por carregar o perfil do utilizador
@@ -99,6 +105,7 @@ function carregaPerfilUtilizador(){
 //Função responsável por abrir a dialog de editar o perfil
 function abrirDialogEditar(){
     const dialog = document.getElementById(DIALOG_EDITAR_CONTA);
+    adicionaBotaoFechar(dialog);
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //vai buscar o utilizador atual
 
     document.getElementById(TXT_EDITAR).value = user_atual.nome;
@@ -200,6 +207,8 @@ function abrirDialogGerirPlantas(){
     fechaDialogGerirPlantas();
 
     const dialog = document.getElementById(DIALOG_GERIR_FAVORITOS);
+    adicionaBotaoFechar(dialog);
+
     const div_favoritos = document.getElementById(DIV_FAVORITOS);
     const user_atual = JSON.parse(localStorage.getItem("user_atual"));
     const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
@@ -208,18 +217,21 @@ function abrirDialogGerirPlantas(){
 
     for(let i = 0; i < plantas_user.length; i++){
         const div = document.createElement("div");
-        const nomePlanta = document.createElement("span");
-        nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
         const fotoPlanta = document.createElement("img");
         fotoPlanta.src = `../Imagens/Plantas/${plantas_user[i].foto}`;
+
+        const info = document.createElement("div");
+        info.classList.add("info-planta");
+        const nomePlanta = document.createElement("span");
+        nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
         const especiePlanta = document.createElement("span");
         especiePlanta.textContent = "Espécie: " + plantas_user[i].especie;
         const btnFavorito = document.createElement("button");
 
-        div.appendChild(nomePlanta);
-        div.appendChild(fotoPlanta);
-        div.appendChild(especiePlanta);
-        div.appendChild(btnFavorito);
+
+        info.appendChild(nomePlanta);
+        info.appendChild(especiePlanta);
+        info.appendChild(btnFavorito);
 
 
         if(favoritos.find(f => f.plantas.find(p => p.id == plantas_user[i].id))){
@@ -232,7 +244,7 @@ function abrirDialogGerirPlantas(){
                 removeDosFavoritos(plantas_user[i].id);
             });
 
-            div.appendChild(btnRemover);
+            info.appendChild(btnRemover);            
         }
         else{
             btnFavorito.textContent = "Adicionar aos Favoritos";
@@ -242,6 +254,8 @@ function abrirDialogGerirPlantas(){
         }
 
 
+        div.appendChild(fotoPlanta);
+        div.appendChild(info);
 
         div_favoritos.appendChild(div);
     }
@@ -364,7 +378,13 @@ function carregaIdeias(id){
     const utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar os utilizadores
 
     const dialog_dicas = document.getElementById(DIALOG_IDEIAS);
+
+    dialog_dicas.classList.add("dicas");
     const divInfosPlanta = document.createElement("div");
+
+    adicionaBotaoFechar(dialog_dicas);
+
+
 
     const planta_p = document.createElement("p");
     const especie_p = document.createElement("p");
@@ -404,4 +424,17 @@ function descarregaDicas(){
     }
 
     dialog.close();
+}
+
+
+function adicionaBotaoFechar(dialog) {
+    // Evita adicionar mais de um botão
+    if(dialog.querySelector(".dialog-fechar")) return;
+
+    const btnFechar = document.createElement("button");
+    btnFechar.textContent = "×"; // Símbolo de X
+    btnFechar.classList.add("dialog-fechar");
+    btnFechar.addEventListener("click", () => dialog.close());
+
+    dialog.appendChild(btnFechar);
 }
