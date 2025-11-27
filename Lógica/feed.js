@@ -11,13 +11,27 @@ const DIV_ESQUERDA = "esquerda";
 const DIV_DIREITA = "direita";
 const DIALOG_VER_POST = "dialog_verpost";
 const TXT_COMENTARIO = "txt_comentario";
+const CHECKBOX_TAGS = "tags_publicacao";
+
+let tags = [];
 
 /* Eventos */
-document.addEventListener("DOMContentLoaded", carregaFeed);
+document.addEventListener("DOMContentLoaded", function(){
+    carregaFeed(tags);
+    inicializaCheckBoxs();
+});
 
 //Função que carrega o feed do utilizador
-function carregaFeed(){
+function carregaFeed(tags_pesquisar){
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
+
+    console.log(tags_pesquisar);
+
+    if(tags.length > 0){
+        publicacoes = publicacoes.filter(p => tags_pesquisar.every(tag_p => p.tag.includes(tag_p)));
+    }
+
+
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let publicacoes_outros = publicacoes.filter(p => p.id_utilizador != user_atual.id); //filtra as publicações para não mostrar as do próprio
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
@@ -275,4 +289,28 @@ function dislike(id_post){
 
     destroiFeed();
     carregaFeed();
+}
+
+//Atribui eventos de change na checkbox
+function inicializaCheckBoxs(){
+    let checkboxs = document.getElementById(CHECKBOX_TAGS).querySelectorAll("input");
+
+    for(let i = 0; i < checkboxs.length; i++){
+        checkboxs[i].addEventListener("change", filtra);
+    }
+}
+
+//Filtra as publicações por tag
+function filtra(){
+    let checkboxs = document.getElementById(CHECKBOX_TAGS).querySelectorAll("input");
+    tags = [];
+
+    for(let i = 0; i < checkboxs.length; i++){
+        if(checkboxs[i].checked){
+            tags.push(checkboxs[i].id);
+        }
+    }
+
+    destroiFeed();
+    carregaFeed(tags);
 }
