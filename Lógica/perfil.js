@@ -3,6 +3,8 @@
 "use strict";
 
 import { Publicacao } from "../Modelos/Publicacao.js";
+import { Comentario } from "../Modelos/Comentario.js";
+import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
 /* IDs dos elementos do HTML */
 const POSTS_PESSOAIS = "posts_pessoais";    
@@ -27,6 +29,8 @@ const P_ERRO = "p_erro";
 const BTN_FECHAR = "btn_fechar";
 const DIV_PLANTAS_PROPRIO = "plantas_proprio";
 const DIALOG_IDEIAS = "dialog_dicas"
+const DIALOG_VER_POST = "dialog_verpost";
+const TXT_COMENTARIO = "txt_comentario";
 
 let imagemSelecionada;
 
@@ -45,38 +49,68 @@ function carregaPublicacoesFeed(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
 
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+
+
     let feed = document.getElementById(POSTS_PESSOAIS);
     for (let i = 0; i < publicacoes_pessoais.length; i++) {
-            const post = document.createElement("div");
-            post.classList.add("post");
-            // Título
-            const titulo = document.createElement("h4");
-            titulo.classList.add("titulo");
-            titulo.textContent = publicacoes_pessoais[i].titulo;
-            // Conteúdo
-            const conteudo = document.createElement("p");
-            conteudo.classList.add("texto");
-            conteudo.textContent = publicacoes_pessoais[i].conteudo;
+        const post = document.createElement("div");
+        post.classList.add("post");
+        // Título
+        const titulo = document.createElement("h4");
+        titulo.classList.add("titulo");
+        titulo.textContent = publicacoes_pessoais[i].titulo;
+        // Conteúdo
+        const conteudo = document.createElement("p");
+        conteudo.classList.add("texto");
+        conteudo.textContent = publicacoes_pessoais[i].conteudo;
 
-            // Botões
-            const btns = document.createElement("div");
-            btns.classList.add("btns");
+        // Botões
+        const btns = document.createElement("div");
+        btns.classList.add("btns");
+        const btn = document.createElement("div");
+        btn.classList.add("btn");
 
-            const btnApagarPost = document.createElement("button");
-            btnApagarPost.textContent = "Eliminar";
-            btnApagarPost.addEventListener("click", function() {
-                apagarPublicacaoDialog(publicacoes_pessoais[i].id);
-            });
+        const btnApagarPost = document.createElement("button");
+        btnApagarPost.textContent = "Eliminar";
+        btnApagarPost.addEventListener("click", function() {
+            apagarPublicacaoDialog(publicacoes_pessoais[i].id);
+        });
 
-            btns.appendChild(btnApagarPost);
 
-            // Montagem do post
-            post.appendChild(titulo);
-            post.appendChild(conteudo);
-            post.appendChild(btns);
+        let count_like = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_pessoais[i].id && rld.like).length;
+        let count_dislike = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_pessoais[i].id && rld.dislike).length;
+        let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_pessoais[i].id).length;
 
-            feed.appendChild(post);
-        }
+
+        btns.innerHTML = `<p>
+        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
+        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
+        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
+        </p>`;
+
+        btns.querySelector(".like_btn").addEventListener("click", function(){
+            like(publicacoes_pessoais[i].id);
+        });
+        btns.querySelector(".dislike_btn").addEventListener("click", function(){
+            dislike(publicacoes_pessoais[i].id);
+        });
+        btns.querySelector(".comentarios_btn").addEventListener("click", function(){
+            verComentarios(publicacoes_pessoais[i].id);
+        });
+
+        btn.appendChild(btnApagarPost);
+
+
+        // Montagem do post
+        post.appendChild(titulo);
+        post.appendChild(conteudo);
+        post.appendChild(btns);
+        post.appendChild(btn);
+
+        feed.appendChild(post);
+    }
 }
 
 //Função responsável por carregar o perfil do utilizador
@@ -439,4 +473,175 @@ function adicionaBotaoFechar(dialog) {
     btnFechar.addEventListener("click", () => dialog.close());
 
     dialog.appendChild(btnFechar);
+}
+
+//Função responsável por mostrar um dado post
+function verComentarios(id){
+    const dialog = document.getElementById(DIALOG_VER_POST);
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar a lista de utilizadores ao localhost
+
+    let publicaco_atual = publicacoes.find(p => p.id == id); //encontra a publicação atual
+
+    const divPost = document.createElement("div");
+
+    const user = document.createElement("p");
+    user.textContent = utilizadores.find(u => u.id == publicaco_atual.id_utilizador).nome; //atribui o nome do utilizador
+    const titulo = document.createElement("p");
+    titulo.textContent = publicaco_atual.titulo;
+    const conteudo = document.createElement("p");
+    conteudo.textContent = publicaco_atual.conteudo;
+
+    //estrutura de mostrar o post
+    divPost.appendChild(user);
+    divPost.appendChild(titulo);
+    divPost.appendChild(conteudo);
+
+    const divComentarios = document.createElement("div");
+
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+    //vai buscar os comentários deste post
+    let comentarios_post = comentarios.filter(c => c.id_publicacao == publicaco_atual.id);
+
+    for(let i = 0; i < comentarios_post.length; i++){
+        const user = utilizadores.find(u => u.id == comentarios_post[i].id_utilizador);
+
+        const divComentario = document.createElement("div");
+        divComentario.classList.add("comentario");
+        const spanUser = document.createElement("span");
+        spanUser.textContent = user.nome;
+        const imgUser = document.createElement("img");
+        imgUser.src = "../Imagens/ImagemPerfil/" + user.foto + ".jpg";
+        const comentario = document.createElement("p");
+        comentario.textContent = comentarios_post[i].conteudo;
+
+        divComentario.appendChild(spanUser);
+        divComentario.appendChild(comentario);
+        divComentarios.appendChild(divComentario);
+    }
+
+    const txtComentario = document.createElement("input");
+    txtComentario.type = "text";
+    txtComentario.id = TXT_COMENTARIO;
+    const btnEnviarComentario = document.createElement("button");
+    btnEnviarComentario.textContent = "Enviar comentário";
+    btnEnviarComentario.addEventListener("click", function(){
+        enviarComentario(publicaco_atual.id)
+    });
+    
+    //botão de fechar
+    const btnFechar = document.createElement("button");
+    btnFechar.textContent = "Voltar";
+    btnFechar.addEventListener("click", fechaDialogVerPost);
+
+    divComentarios.appendChild(txtComentario);
+    divComentarios.appendChild(btnEnviarComentario);
+    divComentarios.appendChild(btnFechar);
+
+    dialog.appendChild(divPost);
+    dialog.appendChild(divComentarios);
+    dialog.showModal();
+}
+
+//Função responsável por enviar comentário
+function enviarComentario(id_post){
+    let texto = document.getElementById(TXT_COMENTARIO).value;
+    
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+    let id = comentarios.length > 0 ? comentarios[comentarios.length - 1].id + 1 : 0; //cálculo do id
+
+    let comentario = new Comentario(id, user_atual.id, id_post, texto);
+    comentarios.push(comentario); //adiciona o novo comentário à lista
+    localStorage.setItem("comentarios", JSON.stringify(comentarios)); //salva no localstorage
+
+    fechaDialogVerPost();
+    destroiFeed();
+    carregaPublicacoesFeed();
+    verComentarios(id_post);
+}
+
+//Função que fecha a dialog
+function fechaDialogVerPost(){
+    const dialog = document.getElementById(DIALOG_VER_POST);
+    let ultimoFilho = dialog.lastElementChild;
+
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+    dialog.close();
+}
+
+//Função que dá like
+function like(id_post){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
+
+    if(index != -1){
+        if(relacoes_like_dislike[index].like == false){
+            relacoes_like_dislike[index].like = true;
+            relacoes_like_dislike[index].dislike = false;
+        }
+        else{
+            relacoes_like_dislike[index].like = false;
+        }
+    }
+    else{
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, true, false);
+        relacoes_like_dislike.push(nova_relacao);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
+
+    destroiFeed();
+    carregaPublicacoesFeed();
+}
+
+//Função que dá like
+function dislike(id_post){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
+
+    console.log(index);
+
+    if(index != -1){
+        if(relacoes_like_dislike[index].dislike == false){
+            relacoes_like_dislike[index].dislike = true;
+            relacoes_like_dislike[index].like = false;
+        }
+        else{
+            relacoes_like_dislike[index].dislike = false;
+        }
+    }
+    else{
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, false, true);
+        relacoes_like_dislike.push(nova_relacao);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
+
+    destroiFeed();
+    carregaPublicacoesFeed();
+}
+
+
+//Função que carrega as publicações no feed pessoal
+function destroiFeed(){
+    let feed = document.getElementById(POSTS_PESSOAIS);
+    let ultimoFilho = feed.lastElementChild;
+
+    while(ultimoFilho){
+        feed.removeChild(ultimoFilho);
+        ultimoFilho = feed.lastElementChild;
+    }
 }

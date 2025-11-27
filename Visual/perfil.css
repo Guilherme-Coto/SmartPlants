@@ -24,6 +24,11 @@
     padding: 4%;
 }
 
+h2{
+    width: 80%;
+    margin: auto;
+}
+
 
 #posts_pessoais{
     display:grid;
@@ -371,7 +376,6 @@ dialog::backdrop {
 
 
 
-
 /*  -- FEED PESSOAL --  */
 
 #feed {
@@ -413,13 +417,13 @@ dialog::backdrop {
 }
 
 /* Botões do post */
-.post .btns {
+.post .btn {
     display: flex;
     justify-content: flex-end;
     gap: 0.5vh;
 }
 
-.post .btns button {
+.post .btn button {
     padding: 6px 12px;
     background-color: #3b6b3b;
     color: white;
@@ -430,7 +434,7 @@ dialog::backdrop {
     transition: background 0.3s;
 }
 
-.post .btns button:hover {
+.post .btn button:hover {
     background-color: #2d4739;
 }
 
