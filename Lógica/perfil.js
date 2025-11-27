@@ -102,7 +102,6 @@ function carregaPublicacoesFeed(){
 
         btn.appendChild(btnApagarPost);
 
-
         // Montagem do post
         post.appendChild(titulo);
         post.appendChild(conteudo);
@@ -131,7 +130,7 @@ function carregaPerfilUtilizador(){
 
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
-    document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes_pessoais.length;
+    document.getElementById(NUMERO_POSTS).textContent = "Publicações: " + publicacoes_pessoais.length;
 
     carregaPlantasUtilizador();
 }

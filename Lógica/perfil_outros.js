@@ -84,7 +84,7 @@ function carregaPerfilOutro(){
 
     document.getElementById(SPAN_SEGUIDORES).textContent = seguidores_count;
     document.getElementById(SPAN_SEGUIDOS).textContent = seguidos_count;
-    document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes.length;
+    document.getElementById(NUMERO_POSTS).textContent = "Publicações: " + publicacoes.length;
 }
 
 //função que carrega plantas de um determinado utilizador
