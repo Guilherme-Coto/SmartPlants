@@ -1,13 +1,12 @@
 
 .definicoes {
-    display: grid;
-    grid-template-columns: 50% 50%;
+
     width: 90%;
     margin: auto;
-    gap: 1%;
+
 }
 
-.geral, .rega {
+.rega {
     background-color: #182c25;
     color: white;
     padding: 1% 3%;
