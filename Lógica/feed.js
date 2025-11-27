@@ -41,6 +41,8 @@ function carregaFeed(){
         const div_tags = document.createElement("div");
         div_tags.classList.add("tags"); // para CSS
         let tags = publicacoes_outros[i].tag || [];
+        tags.sort();
+        
         for(let j = 0; j < tags.length; j++){
             const span = document.createElement("span");
             span.classList.add("tag");
