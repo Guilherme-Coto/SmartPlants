@@ -31,3 +31,8 @@
 
 #submit:hover{    
     background-color: #1f3f34;}
+
+legend input {
+  margin: 0.4rem;
+}
+

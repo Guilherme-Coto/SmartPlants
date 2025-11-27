@@ -36,10 +36,12 @@ function mostraUtilizadores(utilizadores_pesquisar){
             const img = document.createElement("img");
             img.src = "../Imagens/ImagemPerfil/" + utilizadores_pesquisar[i].foto + ".jpg";
             const btnSeguir = document.createElement("button");
+            btnSeguir.classList.add("btnSeguir")
 
             
             if(seguidores.find(s => s.id_seguido == utilizadores_pesquisar[i].id && s.id_seguidor == user_atual.id)){
                 btnSeguir.textContent = "Deixar de seguir";
+                
                 //evento de parar de seguir utilizador
                 btnSeguir.addEventListener("click", function() { 
                     deixaDeSeguirUtilizador(utilizadores_pesquisar[i].id)

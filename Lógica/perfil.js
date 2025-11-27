@@ -3,6 +3,8 @@
 "use strict";
 
 import { Publicacao } from "../Modelos/Publicacao.js";
+import { Comentario } from "../Modelos/Comentario.js";
+import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
 /* IDs dos elementos do HTML */
 const POSTS_PESSOAIS = "posts_pessoais";    
@@ -19,6 +21,16 @@ const SPAN_SEGUIDORES = "spn_seguidores";
 const DIALOG_ELIMINAR_PUBLICACAO = "dialog_eliminar_publicacao";
 const BTN_APAGAR_PUBLICACAO = "btnApagar";
 const BTN_CANCELAR = "btnCancelar";
+const BTN_GERIR_FAVORITOS = "btn_gerir_favoritos";
+const DIALOG_GERIR_FAVORITOS = "dialog_gerir_favoritos";
+const DIV_FAVORITOS = "div_favoritos";
+const DIALOG_ERRO = "dialog_erro";
+const P_ERRO = "p_erro";
+const BTN_FECHAR = "btn_fechar";
+const DIV_PLANTAS_PROPRIO = "plantas_proprio";
+const DIALOG_IDEIAS = "dialog_dicas"
+const DIALOG_VER_POST = "dialog_verpost";
+const TXT_COMENTARIO = "txt_comentario";
 
 let imagemSelecionada;
 
@@ -27,6 +39,8 @@ document.addEventListener("DOMContentLoaded", function(){
     carregaPerfilUtilizador();
     document.getElementById(BTN_EDITAR_CONTA).addEventListener("click", abrirDialogEditar)
     document.getElementById(FORM_EDITAR_CONTA).addEventListener("submit", editarConta);
+    document.getElementById(BTN_GERIR_FAVORITOS).addEventListener("click", abrirDialogGerirPlantas);
+    document.getElementById(BTN_FECHAR).addEventListener("click", fechaDialogErro);
 });
 
 //Função que carrega as publicações no feed pessoal
@@ -35,29 +49,64 @@ function carregaPublicacoesFeed(){
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
 
-    let feed = document.getElementById(POSTS_PESSOAIS);
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
 
-    for(let i = 0; i < publicacoes_pessoais.length;i++){
+
+    let feed = document.getElementById(POSTS_PESSOAIS);
+    for (let i = 0; i < publicacoes_pessoais.length; i++) {
         const post = document.createElement("div");
         post.classList.add("post");
-
+        // Título
         const titulo = document.createElement("h4");
+        titulo.classList.add("titulo");
         titulo.textContent = publicacoes_pessoais[i].titulo;
-        const hr = document.createElement("hr");
+        // Conteúdo
         const conteudo = document.createElement("p");
+        conteudo.classList.add("texto");
         conteudo.textContent = publicacoes_pessoais[i].conteudo;
+
+        // Botões
+        const btns = document.createElement("div");
+        btns.classList.add("btns");
+        const btn = document.createElement("div");
+        btn.classList.add("btn");
 
         const btnApagarPost = document.createElement("button");
         btnApagarPost.textContent = "Eliminar";
-        btnApagarPost.addEventListener("click", function(){
-            apagarPublicacaoDialog(publicacoes_pessoais[i].id); //função para apagar a publicação
+        btnApagarPost.addEventListener("click", function() {
+            apagarPublicacaoDialog(publicacoes_pessoais[i].id);
         });
 
 
+        let count_like = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_pessoais[i].id && rld.like).length;
+        let count_dislike = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_pessoais[i].id && rld.dislike).length;
+        let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_pessoais[i].id).length;
+
+
+        btns.innerHTML = `<p>
+        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
+        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
+        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
+        </p>`;
+
+        btns.querySelector(".like_btn").addEventListener("click", function(){
+            like(publicacoes_pessoais[i].id);
+        });
+        btns.querySelector(".dislike_btn").addEventListener("click", function(){
+            dislike(publicacoes_pessoais[i].id);
+        });
+        btns.querySelector(".comentarios_btn").addEventListener("click", function(){
+            verComentarios(publicacoes_pessoais[i].id);
+        });
+
+        btn.appendChild(btnApagarPost);
+
+        // Montagem do post
         post.appendChild(titulo);
-        post.appendChild(hr);
         post.appendChild(conteudo);
-        post.appendChild(btnApagarPost);
+        post.appendChild(btns);
+        post.appendChild(btn);
 
         feed.appendChild(post);
     }
@@ -81,12 +130,15 @@ function carregaPerfilUtilizador(){
 
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let publicacoes_pessoais = publicacoes.filter(p => p.id_utilizador == user_atual.id); //filtra as publicações através do utilizador atual
-    document.getElementById(NUMERO_POSTS).textContent = "Posts: " + publicacoes_pessoais.length;
+    document.getElementById(NUMERO_POSTS).textContent = "Publicações: " + publicacoes_pessoais.length;
+
+    carregaPlantasUtilizador();
 }
 
 //Função responsável por abrir a dialog de editar o perfil
 function abrirDialogEditar(){
     const dialog = document.getElementById(DIALOG_EDITAR_CONTA);
+    adicionaBotaoFechar(dialog);
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //vai buscar o utilizador atual
 
     document.getElementById(TXT_EDITAR).value = user_atual.nome;
@@ -181,4 +233,414 @@ function substituiBotoes(){
     const btnCancelar = document.getElementById(BTN_CANCELAR);
     const novoBtn2 = btnApagar.cloneNode(true);
     btnCancelar.parentNode.replaceChild(novoBtn2, btnCancelar);
+}
+
+//função abrir dialog para adicionar plantas aos favoritos
+function abrirDialogGerirPlantas(){
+    fechaDialogGerirPlantas();
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let plantas_user = (JSON.parse(localStorage.getItem("plantas")) || []).filter(p => p.id_utilizador == user_atual.id);
+    const dialog = document.getElementById(DIALOG_GERIR_FAVORITOS);
+    adicionaBotaoFechar(dialog);
+    const div_favoritos = document.getElementById(DIV_FAVORITOS);
+
+    if(plantas_user.length > 0){
+        div_favoritos.innerHTML = "";
+        const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+            
+        for (let i = 0; i < plantas_user.length; i++) {
+            const planta = plantas_user[i];
+            const div = document.createElement("div");
+            const fotoPlanta = document.createElement("img");
+            fotoPlanta.src = `../Imagens/Plantas/${planta.foto}`;
+
+            const info = document.createElement("div");
+            info.classList.add("info-planta");
+
+            const nomePlanta = document.createElement("span");
+            nomePlanta.textContent = "Nome: " + planta.nome;
+
+            const especiePlanta = document.createElement("span");
+            especiePlanta.textContent = "Espécie: " + planta.especie;
+
+            const btnFavorito = document.createElement("button");
+
+            const favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+            const isFavorita = favoritos.find(f => f.id_utilizador == user_atual.id)?.plantas.some(p => p.id == planta.id);
+
+            if (isFavorita) {
+                btnFavorito.textContent = "Favorita";
+                btnFavorito.disabled = true;
+
+                const btnRemover = document.createElement("button");
+                btnRemover.textContent = "Remover dos Favoritos";
+                btnRemover.addEventListener("click", function() {
+                    removeDosFavoritos(planta.id);
+                });
+                info.appendChild(btnRemover);
+            } else {
+                btnFavorito.textContent = "Adicionar aos Favoritos";
+                btnFavorito.addEventListener("click", function() {
+                    colocaNosFavoritos(planta.id);
+                });
+            }
+
+            info.appendChild(nomePlanta);
+            info.appendChild(especiePlanta);
+            info.appendChild(btnFavorito);
+            div.appendChild(fotoPlanta);
+            div.appendChild(info);
+            div_favoritos.appendChild(div);
+        }
+    }   
+    else{
+        const p = document.createElement("p");
+        p.textContent = "Não tem nenhuma planta adicionada no momento. Adicione primeiro uma planta."
+        div_favoritos.appendChild(p);
+    }
+    document.getElementById(DIALOG_GERIR_FAVORITOS).showModal();
+}
+
+//função que fecha a dialog de gerir favoritos
+function fechaDialogGerirPlantas(){
+    const div_favoritos = document.getElementById(DIV_FAVORITOS);
+
+    let ultimoFilho = div_favoritos.lastElementChild;
+
+    while(ultimoFilho){
+        div_favoritos.removeChild(ultimoFilho);
+        ultimoFilho = div_favoritos.lastElementChild;
+    }
+
+    document.getElementById(DIALOG_GERIR_FAVORITOS).close();
+}
+
+//função que coloca uma planta nos favoritos
+function colocaNosFavoritos(id){
+    let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+
+    let planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id); 
+
+    let favorito_user = favoritos.find(f => f.id_utilizador == user_atual.id); //vai buscar a entrada
+    if(!favorito_user){
+        favoritos.push({"id_utilizador" : user_atual.id, "plantas": []}); //cria a nova entrada caso não exista
+    }
+
+    favoritos.find(f => f.id_utilizador == user_atual.id).plantas.push(planta);
+    localStorage.setItem("favoritos", JSON.stringify(favoritos));
+
+    fechaDialogGerirPlantas();
+    carregaPlantasUtilizador();
+    abrirDialogGerirPlantas();
+}
+
+//função que remove uma planta dos favoritos
+function removeDosFavoritos(id){
+    let favoritos = JSON.parse(localStorage.getItem("favoritos")) || [];
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+
+    let id_remover =  favoritos.find(f => f.id_utilizador == user_atual.id).plantas.findIndex(p => p.id == id);
+
+    console.log(id_remover);
+
+    favoritos.find(f => f.id_utilizador == user_atual.id).plantas.splice(id_remover, 1);
+    localStorage.setItem("favoritos", JSON.stringify(favoritos));
+
+    fechaDialogGerirPlantas();
+    carregaPlantasUtilizador();
+    abrirDialogGerirPlantas();
+}
+
+//função que abre uma dialog de erro
+function abreDialogErro(erro){
+    document.getElementById(P_ERRO).textContent = erro;
+    document.getElementById(DIALOG_ERRO).showModal();
+}
+
+//função que fecha a dialog de erro
+function fechaDialogErro(){
+    document.getElementById(DIALOG_ERRO).close();
+}
+
+//função que carrega as plantas favoritas do utilizador
+function carregaPlantasUtilizador(){
+    descarregaPlantasUtilizador();
+
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let plantas_favoritas = (JSON.parse(localStorage.getItem("favoritos")) || []).find(f => f.id_utilizador == user_atual.id);
+   
+    if(plantas_favoritas){
+        plantas_favoritas = plantas_favoritas.plantas;
+        const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
+
+        //vai percorrer as plantas do outro utilizador
+        for(let i = 0; i < plantas_favoritas.length; i++){
+            const div = document.createElement("div");
+            div.classList.add("plantas_utilizador");
+            const nome = document.createElement("p");
+            nome.textContent = plantas_favoritas[i].nome;
+            const img = document.createElement("img");
+            img.src = `../Imagens/Plantas/${plantas_favoritas[i].foto}`;
+            const btnIdeias = document.createElement("button");
+            btnIdeias.textContent = "Ideias";
+            btnIdeias.addEventListener("click", function(){
+                carregaIdeias(plantas_favoritas[i].id);
+            });
+
+            div.appendChild(nome);
+            div.appendChild(img);
+            div.appendChild(btnIdeias);
+            div_plantas.appendChild(div);
+        }
+    }
+}
+
+//função que retira as plantas
+function descarregaPlantasUtilizador(){
+    const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
+    
+    let ultimoFilho = div_plantas.lastElementChild;
+
+    while(ultimoFilho){
+        div_plantas.removeChild(ultimoFilho);
+        ultimoFilho = div_plantas.lastElementChild;
+    }
+}
+
+function carregaIdeias(id){
+    descarregaDicas();
+
+    const dicas_planta = (JSON.parse(localStorage.getItem("dicas")) || []).filter(d => d.id_planta == id); //vai buscar as dicas desta planta
+    const planta = JSON.parse(localStorage.getItem("plantas")).find(p => p.id == id); //vai buscar a planta associada a estas dicas
+    const utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar os utilizadores
+
+    const dialog_dicas = document.getElementById(DIALOG_IDEIAS);
+
+    dialog_dicas.classList.add("dicas");
+    const divInfosPlanta = document.createElement("div");
+
+    adicionaBotaoFechar(dialog_dicas);
+
+    const planta_p = document.createElement("p");
+    const especie_p = document.createElement("p");
+    planta_p.textContent = planta.nome;
+    especie_p.textContent = planta.especie;
+
+    divInfosPlanta.appendChild(planta_p);
+    divInfosPlanta.appendChild(especie_p);
+
+    const divDicas = document.createElement("div");
+    
+    for(let i = 0; i < dicas_planta.length; i++){
+        const divDica = document.createElement("div");
+        const nome_utilizador = document.createElement("p");
+        nome_utilizador.textContent = utilizadores.find(u => u.id == dicas_planta[i].id_utilizador).nome;
+        const conteudo = document.createElement("p");
+        conteudo.textContent = dicas_planta[i].conteudo;
+
+        divDica.appendChild(nome_utilizador);
+        divDica.appendChild(conteudo);
+        divDicas.appendChild(divDica);
+    }
+
+    dialog_dicas.appendChild(divInfosPlanta);
+    dialog_dicas.appendChild(divDicas);
+    dialog_dicas.showModal();
+}
+
+//função que fecha a dialog das dicas
+function descarregaDicas(){
+    const dialog = document.getElementById(DIALOG_IDEIAS);   
+    let ultimoFilho = dialog.lastElementChild;
+
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+
+    dialog.close();
+}
+
+
+function adicionaBotaoFechar(dialog) {
+    if(dialog.querySelector(".dialog-fechar")) return;
+
+    const btnFechar = document.createElement("button");
+    btnFechar.textContent = "×"; // Símbolo de X
+    btnFechar.classList.add("dialog-fechar");
+    btnFechar.addEventListener("click", () => dialog.close());
+
+    dialog.appendChild(btnFechar);
+}
+
+//Função responsável por mostrar um dado post
+function verComentarios(id){
+    const dialog = document.getElementById(DIALOG_VER_POST);
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar a lista de utilizadores ao localhost
+
+    let publicaco_atual = publicacoes.find(p => p.id == id); //encontra a publicação atual
+
+    const divPost = document.createElement("div");
+
+    const user = document.createElement("p");
+    user.textContent = utilizadores.find(u => u.id == publicaco_atual.id_utilizador).nome; //atribui o nome do utilizador
+    const titulo = document.createElement("p");
+    titulo.textContent = publicaco_atual.titulo;
+    const conteudo = document.createElement("p");
+    conteudo.textContent = publicaco_atual.conteudo;
+
+    //estrutura de mostrar o post
+    divPost.appendChild(user);
+    divPost.appendChild(titulo);
+    divPost.appendChild(conteudo);
+
+    const divComentarios = document.createElement("div");
+
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+    //vai buscar os comentários deste post
+    let comentarios_post = comentarios.filter(c => c.id_publicacao == publicaco_atual.id);
+
+    for(let i = 0; i < comentarios_post.length; i++){
+        const user = utilizadores.find(u => u.id == comentarios_post[i].id_utilizador);
+
+        const divComentario = document.createElement("div");
+        divComentario.classList.add("comentario");
+        const spanUser = document.createElement("span");
+        spanUser.textContent = user.nome;
+        const imgUser = document.createElement("img");
+        imgUser.src = "../Imagens/ImagemPerfil/" + user.foto + ".jpg";
+        const comentario = document.createElement("p");
+        comentario.textContent = comentarios_post[i].conteudo;
+
+        divComentario.appendChild(spanUser);
+        divComentario.appendChild(comentario);
+        divComentarios.appendChild(divComentario);
+    }
+
+    const txtComentario = document.createElement("input");
+    txtComentario.type = "text";
+    txtComentario.id = TXT_COMENTARIO;
+    const btnEnviarComentario = document.createElement("button");
+    btnEnviarComentario.textContent = "Enviar comentário";
+    btnEnviarComentario.addEventListener("click", function(){
+        enviarComentario(publicaco_atual.id)
+    });
+    
+    //botão de fechar
+    const btnFechar = document.createElement("button");
+    btnFechar.textContent = "Voltar";
+    btnFechar.addEventListener("click", fechaDialogVerPost);
+
+    divComentarios.appendChild(txtComentario);
+    divComentarios.appendChild(btnEnviarComentario);
+    divComentarios.appendChild(btnFechar);
+
+    dialog.appendChild(divPost);
+    dialog.appendChild(divComentarios);
+    dialog.showModal();
+}
+
+//Função responsável por enviar comentário
+function enviarComentario(id_post){
+    let texto = document.getElementById(TXT_COMENTARIO).value;
+    
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+    let id = comentarios.length > 0 ? comentarios[comentarios.length - 1].id + 1 : 0; //cálculo do id
+
+    let comentario = new Comentario(id, user_atual.id, id_post, texto);
+    comentarios.push(comentario); //adiciona o novo comentário à lista
+    localStorage.setItem("comentarios", JSON.stringify(comentarios)); //salva no localstorage
+
+    fechaDialogVerPost();
+    destroiFeed();
+    carregaPublicacoesFeed();
+    verComentarios(id_post);
+}
+
+//Função que fecha a dialog
+function fechaDialogVerPost(){
+    const dialog = document.getElementById(DIALOG_VER_POST);
+    let ultimoFilho = dialog.lastElementChild;
+
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+    dialog.close();
+}
+
+//Função que dá like
+function like(id_post){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
+
+    if(index != -1){
+        if(relacoes_like_dislike[index].like == false){
+            relacoes_like_dislike[index].like = true;
+            relacoes_like_dislike[index].dislike = false;
+        }
+        else{
+            relacoes_like_dislike[index].like = false;
+        }
+    }
+    else{
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, true, false);
+        relacoes_like_dislike.push(nova_relacao);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
+
+    destroiFeed();
+    carregaPublicacoesFeed();
+}
+
+//Função que dá like
+function dislike(id_post){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let publicacoes = JSON.parse(localStorage.getItem("publicacoes"));
+
+    let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
+    let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
+
+    console.log(index);
+
+    if(index != -1){
+        if(relacoes_like_dislike[index].dislike == false){
+            relacoes_like_dislike[index].dislike = true;
+            relacoes_like_dislike[index].like = false;
+        }
+        else{
+            relacoes_like_dislike[index].dislike = false;
+        }
+    }
+    else{
+        let id = publicacoes.length > 0 ? publicacoes[publicacoes.length - 1].id + 1 : 0;
+        let nova_relacao = new Like_Dislike(id, user_atual.id, id_post, false, true);
+        relacoes_like_dislike.push(nova_relacao);
+    }
+
+    localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
+
+    destroiFeed();
+    carregaPublicacoesFeed();
+}
+
+
+//Função que carrega as publicações no feed pessoal
+function destroiFeed(){
+    let feed = document.getElementById(POSTS_PESSOAIS);
+    let ultimoFilho = feed.lastElementChild;
+
+    while(ultimoFilho){
+        feed.removeChild(ultimoFilho);
+        ultimoFilho = feed.lastElementChild;
+    }
 }

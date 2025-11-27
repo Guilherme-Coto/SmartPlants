@@ -1,10 +1,19 @@
 .utilizador_pesquisa{
     border: solid black 2px;
+    margin: auto;
     margin-bottom: 1vh;
+    width: 60%;
+    
 }
 
 .utilizador_pesquisa img{
     width: 5vh;
     height: 5vh;
     border-radius: 5vh;
+}
+
+.btnSeguir{
+    background-color: #325c4d;
+    color: white;
+    right: 0;
 }

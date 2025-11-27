@@ -1,9 +1,8 @@
 import { Notificacao } from '../Modelos/Notificacao.js'; 
 
 const CHAVE_UTILIZADOR_OBJETO = "user_atual"; 
-const MAX_NOTIFICATIONS = 5;
+const MAX_NOTIFICATIONS = 20;
 
-// Funções de Utilizador/Armazenamento
 function getUserIdLogado() {
     const rawUser = localStorage.getItem(CHAVE_UTILIZADOR_OBJETO);
     if (!rawUser) return null; 
@@ -31,17 +30,26 @@ function salvarNotificacoes(lista) {
     localStorage.setItem(key, JSON.stringify(lista));
 }
 
+// Popup corrigido
+function mostrarPopupNotificacao(mensagem) {
+    const popup = document.getElementById("popupNotificacao");
+    if (!popup) return;
+    popup.textContent = mensagem;
+    popup.classList.add("mostrar");
+
+    setTimeout(() => {
+        popup.classList.remove("mostrar");
+    }, 3000); // desaparece após 3 segundos
+}
+
 export function adicionarNotificacao(titulo, corpo) {
     if (!getUserIdLogado()) return;
     
     const lista = getNotificacoes();
-    
-    // Geração de ID ÚNICO e chamada do novo construtor com o ID
     const uniqueId = Date.now() + Math.random(); 
     const novaNotif = new Notificacao(uniqueId, titulo, corpo); 
 
     lista.unshift(novaNotif);
-
     if (lista.length > MAX_NOTIFICATIONS) {
         lista.pop();
     }
@@ -51,6 +59,8 @@ export function adicionarNotificacao(titulo, corpo) {
     if (window.atualizarInterfaceNotif) {
         window.atualizarInterfaceNotif();
     }
+
+    mostrarPopupNotificacao("‼️ Recebeste uma nova notificação");
 }
 
 export function marcarTodasComoLidas() {
@@ -64,3 +74,5 @@ export function marcarTodasComoLidas() {
         window.atualizarInterfaceNotif();
     }
 }
+
+window.adicionarNotificacao = adicionarNotificacao;

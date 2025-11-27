@@ -5,7 +5,6 @@ body{
 
 }
 
-
 nav{
     position:  fixed;
     top: 0;
@@ -15,7 +14,7 @@ nav{
 
     margin: 0;
     display: grid;
-    grid-template-columns: 12% 12% 41% 10% 5% 5% 5% 5% 5%;
+    grid-template-columns: 12% 12% 12% 24% 10% 5% 5% 5% 5% 5% 5%;
     z-index: 5;
     background-color: #182c25;
     color: white;
@@ -24,7 +23,13 @@ nav{
 
 }
 
-nav a{
+nav img{
+    max-width: 4.5vh;
+    max-height: 4.5vh;
+    min-width: 2vh;
+    min-height: 2vh;
+}
+nav a,.notificacao-container{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -53,6 +58,7 @@ i{
     margin: 0;
     padding: 0;
 }
+
 
 
 .pesquisa{
@@ -138,4 +144,195 @@ i{
     font-size: 1rem;
     border: 2px solid rgb(177, 192, 165);
     border-radius: 8px;
+}
+
+/* Card das plantas */
+#plantas_outros, #plantas_proprio{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+
+.plantas_utilizador{
+    border: solid black 2px;
+}
+
+.plantas_utilizador p{
+    text-align: center;
+}
+
+.plantas_utilizador img{
+    width: 10vh;
+    height: 10vh;
+}
+
+
+/*Botões de Like, Dislike e Comentários*/
+.like_btn,.dislike_btn,.comentarios_btn{
+  border: 1px solid #b7d3b0;
+  background-color: white;
+  height: 3.5vh;
+  box-sizing: border-box;
+  border-radius: 8px;
+  transition: 0.2s;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+
+
+.like_btn,.dislike_btn,.comentarios_btn{
+    border: 1px solid #3b6b3b;
+    background-color: white;
+    height: 3vh;
+    box-sizing: border-box;
+    transition:0.2s;
+    margin-left: 2vh;
+
+
+}
+.like_btn:hover,.dislike_btn:hover,.comentarios_btn:hover{
+    background-color: rgb(223, 236, 224);
+}
+
+
+
+.like_btn img,.dislike_btn img, .comentarios_btn img {
+    width: 100%; 
+    height: 100%;
+}
+
+.like_btn .active{
+  background-color: #2d4739;
+}
+
+.dislike_btn .active{
+  background-color: #2d4739;
+}
+
+/*Estilo dos comentários*/
+
+.comentario{
+    border: solid black 2px;
+    margin-bottom: 1vh;
+}
+
+.comentario span{
+    margin: 1vh;
+}
+
+.comentario p{
+    margin: 1vh;
+}
+
+.header_post {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: calc(100% - 2*3vh);
+    padding: 0 1.5vh;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+}
+
+.tag {
+    background-color: #b7d3b0;
+    color: #2d4739;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+h3{
+    margin-left: 6%;
+    color:#2d4739;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.8em;
+    margin-top: 20px;
+}
+
+
+#dialog_verpost {
+  width: 60%;
+  max-width: 75vh;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 25px;
+  border: none;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
+  max-height: 70vh;
+  font-family: "Poppins", sans-serif;
+}
+
+
+
+
+/* Estrutura interna */
+#dialog_verpost div:first-child {
+  border-bottom: 2px solid #dce9d2;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+#dialog_verpost p {
+  margin: 5px 0;
+}
+
+#dialog_verpost p:first-child {
+  font-weight: 600;
+  color: #2d4739;
+}
+
+#dialog_verpost p:nth-child(2) {
+  font-size: 1.3em;
+  color: #3b6b3b;
+  margin-top: 8px;
+}
+
+#dialog_verpost p:nth-child(3) {
+  color: #555;
+  line-height: 1.5;
+}
+#dialog_verpost::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+.comentario {
+  border: 1px solid #b7d3b0;
+  border-radius: 10px;
+  background-color: #f6fbf4;
+  margin-bottom: 1vh;
+  padding: 10px;
+}
+
+/*  username do comentario  */
+.comentario span {
+  margin: 1vh;
+  font-weight: 600;
+  color: #3b6b3b;
+}
+
+/*  cor do texto comentario  */
+.comentario p {
+  margin: 0 1vh 1vh;
+  color: #444;
+}
+
+input[type="text"] {
+  width: calc(100% - 20px);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #b7d3b0;
+  margin-top: 10px;
+  font-size: 1em;
+  background-color: white;
+}
+
+.checkboxs {
+    display: flex;
+    gap: 1vh;
 }

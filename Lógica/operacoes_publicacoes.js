@@ -8,6 +8,7 @@ import { Publicacao } from "../Modelos/Publicacao.js";
 const FORM_PUBLICACAO = "form_publicacao";
 const TITULO_PUBLICACAO = "titulo_publicacao"
 const CONTEUDO_PUBLICACAO = "conteudo_publicacao";
+const TAGS_PUBLICACAO = "tags_publicacao";
 
 const POSTS_PESSOAIS = "feed";    
 
@@ -21,24 +22,6 @@ if(document.getElementById(FORM_PUBLICACAO)){
 //Só faz este evento caso esteja na página de perfil
 if(document.getElementById(POSTS_PESSOAIS)){
     document.addEventListener("DOMContentLoaded", carregaPublicacoesFeed);
-}
-
-//Função que adiciona uma publicação de um determinado utilizador
-function adicionarPublicacao(){
-    event.preventDefault();
-
-    let titulo  = document.getElementById(TITULO_PUBLICACAO).value;
-    let conteudo = document.getElementById(CONTEUDO_PUBLICACAO).value;
-
-    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
-
-    let publicacao = new Publicacao(0, user_atual.id, titulo, conteudo);
-
-    let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || [];
-    publicacoes.push(publicacao);
-    localStorage.setItem("publicacoes", JSON.stringify(publicacoes));
-
-    window.location.href = "../Paginas/social_perfil_pessoal.html";
 }
 
 //Função que carrega as publicações no feed pessoal
