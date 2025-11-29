@@ -20,31 +20,30 @@
 </head>
 <body>
     <nav> 
-            <a href="casa.html" > Smart Plants </a>
-            <a href="social_casa.html"> Social Plants </a>
-            <a href="meu_jardim.html" > Meu Jardim </a>
-            <div></div>
-            <a href="social_publicar.html"> Nova Publicação </a>
-            <a href="social_pesquisa.html"><i class="fa-solid fa-magnifying-glass"></i></a>
-            <a href="social_mensagens.html">  <img src="../Imagens/Icons/mensagens.png"></a>
-            <a href="social_perfil_pessoal.html"> <img src="../Imagens/Icons/user.png"> </a>
-            <div class="notificacao-container">
-                <a id="notif-btn">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notif-badge" class="badge">0</span>
-                </a>
-                <div id="notif-popup" class="notif-popup hidden">
-                    <div class="notif-header">
-                    <h4>Notificações</h4>
-                    <span id="mark-all-read">Marcar todas como lidas</span>
-                    </div>
-                    <ul id="notif-list"></ul>
+        <a href="casa.html" > Smart Plants </a>
+        <a href="social_casa.html"> Social Plants </a>
+        <a href="meu_jardim.html" > Meu Jardim </a>
+        <div></div>
+        <a href="social_publicar.html"> Nova Publicação </a>
+        <a href="social_pesquisa.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="social_mensagens.html">  <img src="../Imagens/Icons/mensagens.png"></a>
+        <a href="social_perfil_pessoal.html"> <img src="../Imagens/Icons/user.png"> </a>
+        <div class="notificacao-container">
+            <a id="notif-btn">
+                <i class="fa-regular fa-bell"></i>
+                <span id="notif-badge" class="badge">0</span>
+            </a>
+            <div id="notif-popup" class="notif-popup hidden">
+                <div class="notif-header">
+                <h4>Notificações</h4>
+                <span id="mark-all-read">Marcar todas como lidas</span>
                 </div>
+                <ul id="notif-list"></ul>
             </div>
-            <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
-            <a href="rega.html"><img src="../Imagens/Icons/rega.png" class="active"></a>
+        </div>
+        <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
+        <a href="rega.html"><img src="../Imagens/Icons/rega.png" class="active"></a>
     </nav>
-    
     <div class="definicoes">
         <section class="rega">
             <h2>Rega Automática</h2>
@@ -58,41 +57,41 @@
             <p><button id="btn_nova_rega" disabled>Adicionar Nova Rega</button></p>
         </section>
 
-            <dialog id="dialog_rega">
-                <form id="form_rega">
-                    <h2>Nova Rega Automática</h2>
+        <dialog id="dialog_rega">
+            <form id="form_rega">
+                <h2>Nova Rega Automática</h2>
 
-                    <label for="nome_rega"><h4>Nome da Rega: </h4></label>
-                    <input type="text" id="nome_rega" name="nome_rega" required>
+                <label for="nome_rega"><h4>Nome da Rega: </h4></label>
+                <input type="text" id="nome_rega" name="nome_rega" required>
 
-                    <section> <label> <h4>Seleciona as plantas: </h4></label>
-                        <p>(para selecionar mais que uma planta, mantém a tecla Ctrl pressionada)</p>
-                        <select id="plantas_opcoes_rega" multiple required>
-                        </select>
-                    </section>
+                <section> <label> <h4>Seleciona as plantas: </h4></label>
+                    <p>(para selecionar mais que uma planta, mantém a tecla Ctrl pressionada)</p>
+                    <select id="plantas_opcoes_rega" multiple required>
+                    </select>
+                </section>
 
-                    <section>
-                        <label> <h4>Dias da semana:</h4></label>
-                        <label><input type="checkbox" value="Segunda"> Segunda</label>
-                        <label><input type="checkbox" value="Terça"> Terça</label>
-                        <label><input type="checkbox" value="Quarta"> Quarta</label>
-                        <label><input type="checkbox" value="Quinta"> Quinta</label>
-                        <label><input type="checkbox" value="Sexta"> Sexta</label>
-                        <label><input type="checkbox" value="Sábado"> Sábado</label>
-                        <label><input type="checkbox" value="Domingo"> Domingo</label>
-                    </section>
+                <section>
+                    <label> <h4>Dias da semana:</h4></label>
+                    <label><input type="checkbox" value="Segunda"> Segunda</label>
+                    <label><input type="checkbox" value="Terça"> Terça</label>
+                    <label><input type="checkbox" value="Quarta"> Quarta</label>
+                    <label><input type="checkbox" value="Quinta"> Quinta</label>
+                    <label><input type="checkbox" value="Sexta"> Sexta</label>
+                    <label><input type="checkbox" value="Sábado"> Sábado</label>
+                    <label><input type="checkbox" value="Domingo"> Domingo</label>
+                </section>
 
-                    <section>
-                        <label>Hora:</label>
-                        <input type="time" id="hora_rega" required>
-                    </section>
+                <section>
+                    <label>Hora:</label>
+                    <input type="time" id="hora_rega" required>
+                </section>
 
-                    <menu>
-                        <button id="btn_guardar_rega" type="submit">Guardar</button>
-                        <button id="btn_cancelar_rega" type="button">Cancelar</button>
-                    </menu>
-                </form>
-            </dialog>
+                <menu>
+                    <button id="btn_guardar_rega" type="submit">Guardar</button>
+                    <button id="btn_cancelar_rega" type="button">Cancelar</button>
+                </menu>
+            </form>
+        </dialog>
             
             <dialog id="dialog_eliminar_rega">
                  <p>Tem a certeza que quer eliminar esta rega?</p>

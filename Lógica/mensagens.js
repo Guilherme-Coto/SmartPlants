@@ -13,6 +13,8 @@ const MENSAGENS_ENVIADAS = "mensagens_enviadas";
 /* Eventos */
 document.addEventListener("DOMContentLoaded", carregarUtilizadoresMensagens);
 
+
+//carrega os utilizadores com mensagens
 function carregarUtilizadoresMensagens(){    
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
     let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
@@ -36,7 +38,6 @@ function carregarUtilizadoresMensagens(){
             div.classList.add("user");
 
 
-
             div.addEventListener("click", function(){
                 //vai remover a classe active user de todos
                 document.querySelectorAll(".user").forEach(u => {
@@ -51,6 +52,10 @@ function carregarUtilizadoresMensagens(){
             const p_nome = document.createElement("p");
             p_nome.textContent = utilizadores_amigos[i].nome;
 
+            img.addEventListener("click", function(){
+                entrarPerfilOutro(utilizadores_amigos[i].id); //adiciona um evento para aceder ao perfil da outra pessoa
+            });
+ 
             div.appendChild(img);
             div.appendChild(p_nome);
 
@@ -122,4 +127,10 @@ function enviaMensagem(id){
 
         carregarMensagensDosUtilizadores(id);
     }  
+}
+
+//Função que abre o perfil de outro utilizador
+function entrarPerfilOutro(id){
+    localStorage.setItem("perfil_pesquisado", id);
+    window.location.href = "../Paginas/social_perfil_outros.html";
 }
