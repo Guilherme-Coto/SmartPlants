@@ -11,8 +11,9 @@ const TXT_MENSAGEM = "mensagem_input";
 const MENSAGENS_ENVIADAS = "mensagens_enviadas";
 
 /* Eventos */
-document.addEventListener("DOMContentLoaded", carregarUtilizadoresMensagens);
-
+document.addEventListener("DOMContentLoaded", function() {
+    carregarUtilizadoresMensagens();
+});
 
 //carrega os utilizadores com mensagens
 function carregarUtilizadoresMensagens(){    
