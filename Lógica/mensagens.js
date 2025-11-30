@@ -34,7 +34,8 @@ function carregarUtilizadoresMensagens(){
     let primeiraVez = true;
 
     let chats = (JSON.parse(localStorage.getItem("chats")) || []).filter(c => c.ids_utilizador.includes(user_atual.id));
-    chats.sort((a, b) => new Date(b.data) - new Date(a.data));
+    chats.sort((a, b) => b.data - a.data);
+    chats.reverse();
 
     let utilizadores_chats = [];
     
@@ -48,7 +49,6 @@ function carregarUtilizadoresMensagens(){
         }
     });
 
-    console.log(utilizadores_chats);
 
     for(let i = 0; i < chats.length; i++){
         if(chats[i].id != user_atual.id){
@@ -181,7 +181,6 @@ function enviaMensagemAleatoria(){
 
     let utilizadores_viaveis = [];
 
-    console.log(seguidores_pessoais);
 
     utilizadores.forEach(u => {
         if(!(seguidores_pessoais.find(s => s.id_seguidor == u.id))){
@@ -189,7 +188,6 @@ function enviaMensagemAleatoria(){
         }
     });
 
-    console.log(utilizadores_viaveis);
 
     if (utilizadores_viaveis.length === 0) return; //caso seja 0 retorna a função
 
@@ -251,9 +249,12 @@ function abreDialogAmigos(){
             iniciaNovaConversa(utilizadores_amigos[i].id);
         });
 
+        btnIniciarNovoChat.textContent = "Iniciar uma nova conversa";
+
         div.appendChild(img);
         div.appendChild(p_nome);
         div.appendChild(btnIniciarNovoChat);
+        div.classList.add("utilizador_elemento");
 
         dialog.appendChild(div);
     }
@@ -263,5 +264,30 @@ function abreDialogAmigos(){
 
 //Função que inicia uma nova conversa
 function iniciaNovaConversa(id){
+    fecharDialogAmigos();
+    const user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
 
+    let chats = JSON.parse(localStorage.getItem("chats")) || [];
+    let id_c = chats.length > 0 ? chats[chats.length - 1].id + 1 : 0;
+    let novo_chat = new Chat(id_c, [user_atual.id, id]);
+    chats.push(novo_chat);
+
+    //salva alterações no localstorage
+    localStorage.setItem("chats", JSON.stringify(chats));
+
+    fecharDialogAmigos();
+    location.reload();
+}
+
+//Função que fecha a dialog da nova conversa
+function fecharDialogAmigos(){
+    const dialog = document.getElementById(DIALOG_AMIGOS);
+
+    let ultimoFilho = dialog.lastElementChild;
+    while(ultimoFilho){
+        dialog.removeChild(ultimoFilho);
+        ultimoFilho = dialog.lastElementChild;
+    }
+
+    dialog.close();
 }
