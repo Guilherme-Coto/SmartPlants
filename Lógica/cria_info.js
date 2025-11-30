@@ -140,7 +140,7 @@ async function carregaSeguidoresIniciais(){
     let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
 
     for(let i = 0; i < seguidores_db.length; i++){
-        let id = seguidores_db.length > 0 ? seguidores_db[seguidores_db.length - 1].id + 1 : 0;
+        let id = seguidores.length > 0 ? seguidores[seguidores.length - 1].id + 1 : 0;
         const seguidor = new Seguidor(id, seguidores_db[i].id_seguido, seguidores_db[i].id_seguidor);
         seguidores.push(seguidor);
     }
@@ -184,4 +184,6 @@ async function carregaMensagensPre(){
     }
 
     localStorage.setItem("mensagens_pre", JSON.stringify(mensagens_pre));
+
+    localStorage.setItem("mensagem_enviada", false); //flag para saber se posso mandar mensagem ou não 
 }

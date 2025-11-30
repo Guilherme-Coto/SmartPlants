@@ -35,6 +35,8 @@ const TXT_COMENTARIO = "txt_comentario";
 let imagemSelecionada;
 
 document.addEventListener("DOMContentLoaded", function(){
+    localStorage.setItem("mensagem_enviada", false); //renicia a variável
+
     carregaPublicacoesFeed();
     carregaPerfilUtilizador();
     document.getElementById(BTN_EDITAR_CONTA).addEventListener("click", abrirDialogEditar)
