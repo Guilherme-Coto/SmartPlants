@@ -17,14 +17,14 @@ function diminuiEstadoDasPlantas(percentagem_rega, percentagem_fertilizante){
     for (let i = 0; i < plantas.length; i++) {
         if (plantas[i].id_utilizador == user_atual.id) {
 
-            // REGA
+            //estado da rega da planta
             if (plantas[i].estado_rega > 0) {
                 plantas[i].estado_rega -= percentagem_rega;
                 if (plantas[i].estado_rega < 0) plantas[i].estado_rega = 0;
             }
             verificarLimiar("Água", plantas[i], "estado_rega");
 
-            // FERTILIZANTE
+            //estado do fertilizante da planta
             if (plantas[i].estado_fertilizante > 0) {
                 plantas[i].estado_fertilizante -= percentagem_fertilizante;
                 if (plantas[i].estado_fertilizante < 0) plantas[i].estado_fertilizante = 0;

@@ -9,6 +9,7 @@ const DIALOG_EDITAR = "dialog_editar";
 const BTN_EDITAR = "btnEditarPlanta";
 const BTN_CANCELAR_EDITAR = "btnCancelarEditar";
 const TXT_EDITAR_NOME = "txtEditarNome"
+const SLC_EDITAR_ESPECIE = "slcEditarEspecie";
 //informações da dialog de informações
 const DIALOG_INFORMACOES = "dialog_info";
 const IMG_INFO = "info_img";
@@ -21,11 +22,13 @@ const BTN_FECHAR_INFO = "btnFecharInfo";
 const BTN_REGAR = "btnRegar";
 const BTN_FERTILIZAR = "btnFertilizar";
 
+let plantas_db = [];
+
 /* Eventos */
 
 //Evento do carregamento da página
 document.addEventListener("DOMContentLoaded", function(){
-    carregaPlantas();
+    configuracoesInicias();
     setInterval(function(){
         destroiCarregamento();
         carregaPlantas();
@@ -33,6 +36,33 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 document.getElementById(BTN_FECHAR_INFO).addEventListener("click", fechaDialogDetalhes);
+
+/* Carrega as plantas do ficheiro JSON */
+
+//Algoritmo para ordenar os dados do ficheiro JSON
+function compareStrings(a, b) {
+
+  a = a.toLowerCase();
+  b = b.toLowerCase();
+
+  return (a < b) ? -1 : (a > b) ? 1 : 0;
+}
+
+//função assicrona que carrega as plantas do JSON 
+async function carregarPlantas() {
+    const resposta = await fetch('../Conteudos/plantas.json');
+    plantas_db = await resposta.json();
+    //ordena as plantas do ficheiro JSON
+    plantas_db.sort(function(a, b) {
+        return compareStrings(a["especie"], b["especie"]);
+    })
+}
+
+async function configuracoesInicias(){
+    await carregarPlantas(); //espera que as plantas sejam carregadas
+    carregaPlantas();
+}
+
 
 //Função que carrega as plantas todas que estão guardadas no localstorage
 function carregaPlantas(){
@@ -50,7 +80,6 @@ function carregaPlantas(){
         });
 
         //cria os elementos com as informações da planta
-    
         const nomePlanta = document.createElement("span");
         nomePlanta.textContent = "Nome: " + plantas_user[i].nome;
         const fotoPlanta = document.createElement("img");
@@ -127,7 +156,7 @@ function mostrarDialogParaEliminar(id){
     //Aqui não é feita a criação de uma nova lista, porque para a chamada desta função deve existir uma entrada no localstorage
     let plantas = JSON.parse(localStorage.getItem("plantas"));
 
-    let planta = plantas.findIndex(p => p.id == id);
+    let planta = plantas.find(p => p.id == id);
 
     let spanMensagem = document.createElement("span");
     spanMensagem.textContent = "Tem a certeza que quer eliminar " + planta.nome + "?"; 
@@ -159,12 +188,23 @@ function mostrarDialogParaEditar(id){
     let btnEditar = document.getElementById(BTN_EDITAR);
     let plantas = JSON.parse(localStorage.getItem("plantas"));
 
+    let slc_especie = document.getElementById(SLC_EDITAR_ESPECIE);
 
     let id_editar = plantas.findIndex(p => p.id == id)
 
     btnEditar.addEventListener("click", function(){
         editarPlanta(id_editar);
     });
+
+
+
+    for(let i = 0; i < plantas_db.length; i++) {
+        const option = document.createElement("option");
+        option.value = plantas_db[i].especie;
+        option.textContent = plantas_db[i].especie;
+        slc_especie.appendChild(option)
+    }
+
     let btnCancelarEditar = document.getElementById(BTN_CANCELAR_EDITAR);  
     btnCancelarEditar.addEventListener("click", fecharDialogEditar);
 
