@@ -167,16 +167,7 @@ i{
 
 
 /*Botões de Like, Dislike e Comentários*/
-.like_btn,.dislike_btn,.comentarios_btn{
-  border: 1px solid #b7d3b0;
-  background-color: white;
-  height: 3.5vh;
-  box-sizing: border-box;
-  border-radius: 8px;
-  transition: 0.2s;
-  cursor: pointer;
-  padding: 4px 8px;
-}
+
 
 
 
@@ -187,18 +178,24 @@ i{
     box-sizing: border-box;
     transition:0.2s;
     margin-left: 2vh;
-
+    padding:1.8vw 2vh;
+    cursor: pointer;
+    
 
 }
 .like_btn:hover,.dislike_btn:hover,.comentarios_btn:hover{
     background-color: rgb(223, 236, 224);
 }
 
+.like_btn:active,.dislike_btn:active{
+    background-color:#b7d3b0;
+}
+
+
 
 
 .like_btn img,.dislike_btn img, .comentarios_btn img {
-    width: 100%; 
-    height: 100%;
+    width: 2vw; 
 }
 
 .like_btn .active{
