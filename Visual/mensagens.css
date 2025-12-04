@@ -18,6 +18,22 @@ body{
 
 }
 
+#btn_conversa_nova{
+    margin-left: 10px;
+    padding: 2% 3%;
+    border: none;
+    background-color: #325c4d;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;   
+
+}
+
+
+#btn_conversa_nova:hover{   
+    background-color: #1f3f34;
+}
+
 
 h2{
     padding: 2vh;
