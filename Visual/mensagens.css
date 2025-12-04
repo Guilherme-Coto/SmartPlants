@@ -151,3 +151,13 @@ h2{
     margin-bottom: 1%;
 
 }
+
+.utilizador_elemento{
+    border: solid black 2px;
+    display: flex;
+    gap: 1vh;
+}
+
+.utilizador_elemento img{
+    width: 5vh;
+}

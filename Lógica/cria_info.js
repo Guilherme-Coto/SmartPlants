@@ -6,12 +6,13 @@ import { Seguidor } from "../Modelos/Seguidor.js";
 import { Comentario } from "../Modelos/Comentario.js";
 import { Like_Dislike } from "../Modelos/Like_Dislike.js";
 
-let users_db = []
-let posts_db = []
-let comentarios_db = []
-let likes_db = []
-let seguidores_db = []
-let plantas_users_db = []
+let users_db = [];
+let posts_db = [];
+let comentarios_db = [];
+let likes_db = [];
+let seguidores_db = [];
+let plantas_users_db = [];
+let mensagens_pre_db = [];
 
 document.addEventListener("DOMContentLoaded", function(){
     if(!localStorage.getItem("inicio")){
@@ -21,6 +22,7 @@ document.addEventListener("DOMContentLoaded", function(){
         carregaLikesDislikesIniciais();
         carregaSeguidoresIniciais();
         carregaPlantasUtilizadores();
+        carregaMensagensPre();
         localStorage.setItem("inicio", false);
     }
 });
@@ -61,6 +63,12 @@ async function carregaSeguidoresJSON(){
 async function carregaPlantasUtilizadoresJSON(){
     const resposta = await fetch('../Conteudos/plantas_iniciais.json');
     plantas_users_db = await resposta.json();
+}
+
+//função assicrona que carrega uma série de mensagens pre-definidas do JSON
+async function carregaMensagensPreJSON() {
+    const resposta = await fetch('../Conteudos/mensagens_pre.json');
+    mensagens_pre_db = await resposta.json();
 }
 
 /* Funções que adicionam contéudos ao localstorage */
@@ -132,7 +140,7 @@ async function carregaSeguidoresIniciais(){
     let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
 
     for(let i = 0; i < seguidores_db.length; i++){
-        let id = seguidores_db.length > 0 ? seguidores_db[seguidores_db.length - 1].id + 1 : 0;
+        let id = seguidores.length > 0 ? seguidores[seguidores.length - 1].id + 1 : 0;
         const seguidor = new Seguidor(id, seguidores_db[i].id_seguido, seguidores_db[i].id_seguidor);
         seguidores.push(seguidor);
     }
@@ -163,4 +171,19 @@ async function carregaPlantasUtilizadores(){
 
     localStorage.setItem("plantas", JSON.stringify(plantas));
     localStorage.setItem("favoritos", JSON.stringify(favoritos));
+}
+
+//função assicrona que coloca as mensagens pré definidas no localstorage
+async function carregaMensagensPre(){
+    await carregaMensagensPreJSON();
+
+    let mensagens_pre = JSON.parse(localStorage.getItem("mensagens_pre")) || [];
+
+    for(let i = 0; i < mensagens_pre_db.length; i++){
+        mensagens_pre.push(mensagens_pre_db[i]);
+    }
+
+    localStorage.setItem("mensagens_pre", JSON.stringify(mensagens_pre));
+
+    localStorage.setItem("mensagem_enviada", false); //flag para saber se posso mandar mensagem ou não 
 }
