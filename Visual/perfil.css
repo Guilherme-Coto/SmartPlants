@@ -43,7 +43,26 @@ h2{
     padding: 4%;
     
 }
+.btns {
+    display: flex;              /* Ativa o alinhamento lado a lado */
+    align-items: center;        /* Alinha verticalmente ao centro */
+    gap: 20px;                  /* Espaço entre o grupo de Like, Dislike e Comentários */
+    margin-top: 10px;           /* Espacinho para separar do texto do post */
+}
 
+/* O grupo individual (ex: Botão Like + Número) */
+.acao-grupo {
+    display: flex;              /* Alinha o botão ao lado do número */
+    align-items: center;        /* Centra o número verticalmente com o botão */
+    gap: 5px;                   /* Espaço pequenino entre o botão e o número */
+}
+
+/* Opcional: Estilo para o número ficar bonito */
+.acao-grupo span {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: bold;
+}
 /* Tem as plantas do utilizador */
 #div_plantas {
     display: flex;

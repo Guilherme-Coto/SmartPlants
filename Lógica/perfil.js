@@ -54,7 +54,6 @@ function carregaPublicacoesFeed(){
     let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
 
-
     let feed = document.getElementById(POSTS_PESSOAIS);
     for (let i = 0; i < publicacoes_pessoais.length; i++) {
         const post = document.createElement("div");
@@ -86,11 +85,22 @@ function carregaPublicacoesFeed(){
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_pessoais[i].id).length;
 
 
-        btns.innerHTML = `<p>
-        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
-        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
-        </p>`;
+        btns.innerHTML =`
+    <div class="acao-grupo">
+        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> 
+        <span>${count_like}</span>
+    </div>
+
+    <div class="acao-grupo">
+        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> 
+        <span>${count_dislike}</span>
+    </div>
+
+    <div class="acao-grupo">
+        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> 
+        <span>${count_comentario}</span>
+    </div>
+`;
 
         btns.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes_pessoais[i].id);
@@ -479,6 +489,7 @@ function adicionaBotaoFechar(dialog) {
 //Função responsável por mostrar um dado post
 function verComentarios(id){
     const dialog = document.getElementById(DIALOG_VER_POST);
+    dialog.innerHTML = "";
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")); //vai buscar a lista de utilizadores ao localhost
