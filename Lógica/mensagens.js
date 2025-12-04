@@ -214,7 +214,9 @@ function enviaMensagemAleatoria(){
 
 //Função que abre a dialog com os amigos
 function abreDialogAmigos(){
+    
     const dialog = document.getElementById(DIALOG_AMIGOS);
+    dialog.innerHTML = "";
 
     let procura = true;
 
@@ -239,12 +241,14 @@ function abreDialogAmigos(){
 
     for(let i = 0; i < utilizadores_amigos.length; i++){
         const div = document.createElement("div");
+        div.classList.add("divUserNovoChat")
         const img = document.createElement("img");
         img.src = "../Imagens/ImagemPerfil/" + utilizadores_amigos[i].foto + ".jpg";
         const p_nome = document.createElement("p");
         p_nome.textContent = utilizadores_amigos[i].nome;
     
         const btnIniciarNovoChat = document.createElement("button");
+        btnIniciarNovoChat.classList.add("btnIniciarNovoChat");
         btnIniciarNovoChat.addEventListener("click", function(){
             iniciaNovaConversa(utilizadores_amigos[i].id);
         });

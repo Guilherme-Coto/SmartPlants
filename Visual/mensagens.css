@@ -12,10 +12,62 @@ body{
     padding: 1vh;
     display: grid;
     grid-template-columns: 30% 70%;
-    
 
-    
+}
 
+
+.divUserNovoChat {
+    display: flex;              
+    align-items: center;        
+    justify-content: space-between; 
+    
+    background-color: #fff;     
+    padding: 1vw;              
+    margin-bottom: 1vh;        
+    border-radius: 12px;       
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+    transition: transform 0.2s, background-color 0.2s;
+    border: 1px solid #e0e0e0;
+}
+
+.divUserNovoChat:hover {
+    background-color: #f9fdf9; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* --- Estilo da Imagem de Perfil --- */
+.divUserNovoChat img {
+    width: 6vh;               
+    height: 6vh;               
+    object-fit: cover;        
+    margin-right: 15px;         
+}
+
+/* --- Estilo do Nome --- */
+.divUserNovoChat p {
+    font-family: sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    flex-grow: 1;              
+}
+
+/* --- Estilo do Botão (Aproveitando a tua classe existente) --- */
+.btnIniciarNovoChat {
+    background-color: #325c4d;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;        
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;       
+}
+
+.btnIniciarNovoChat:hover {
+    background-color: #26463a;  /* Tom mais escuro no hover */
 }
 
 #btn_conversa_nova{
@@ -33,6 +85,23 @@ body{
 #btn_conversa_nova:hover{   
     background-color: #1f3f34;
 }
+
+
+
+.btnIniciarNovoChat{
+    margin-left: 10px;
+    padding: 2% 3%;
+    border: none;
+    background-color: #325c4d;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;   
+}
+.btnIniciarNovoChat:hover{   
+    background-color: #1f3f34;
+}
+
+
 
 
 h2{
