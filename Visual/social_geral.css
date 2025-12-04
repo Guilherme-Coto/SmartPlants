@@ -172,13 +172,16 @@ i{
 
 
 .like_btn,.dislike_btn,.comentarios_btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     border: 1px solid #3b6b3b;
     background-color: white;
-    height: 3vh;
     box-sizing: border-box;
     transition:0.2s;
     margin-left: 2vh;
-    padding:1.8vw 2vh;
+    padding:0.5vw 1vh;
     cursor: pointer;
     
 
