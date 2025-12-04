@@ -175,7 +175,7 @@ h3{color: white;}
     padding: 10px 20px;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
+    transition: 0.2s, box-shadow 0.2s;
 }
 
 #btn_nova_tarefa:hover{
@@ -247,7 +247,8 @@ h3{color: white;}
 /* Data e hora */
 #lista_tarefa .tarefa_item span:nth-child(3),
 #lista_tarefa .tarefa_item span:nth-child(4),
-#lista_tarefa .tarefa_item span:nth-child(5) {
+#lista_tarefa .tarefa_item span:nth-child(5),
+#lista_tarefa .tarefa_item span:nth-child(6) {
     font-size: 0.85rem;
     color: #555;
     text-align: right;
@@ -268,7 +269,7 @@ h3{color: white;}
     border: none;
     cursor: pointer;
     font-weight: bold;
-    transition: background 0.2s;
+    transition:  0.2s;
 }
 
 #lista_tarefa .tarefa_item .btn_tarefa:first-child {
