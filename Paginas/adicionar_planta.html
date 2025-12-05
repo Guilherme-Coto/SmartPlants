@@ -33,8 +33,15 @@
                 </a>
                 <div id="notif-popup" class="notif-popup hidden">
                     <div class="notif-header">
-                    <h4>Notificações</h4>
-                    <span id="mark-all-read">Marcar todas como lidas</span>
+                        <h4>Notificações</h4>
+                        <div class="notif-header-buttons">
+                            <button id="mark-all-read" class="notif-icon-btn" title="Marcar todas como lidas">
+                                <i class="fa-regular fa-circle-check"></i>
+                            </button>
+                            <button id="delete-all-notif" class="notif-icon-btn" title="Eliminar todas">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
                     </div>
                     <ul id="notif-list"></ul>
                 </div>

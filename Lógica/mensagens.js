@@ -18,16 +18,17 @@ const DIALOG_AMIGOS = "dialog_amigos";
 document.addEventListener("DOMContentLoaded", function() {
     carregarUtilizadoresMensagens();
     document.getElementById(BTN_CONVERSA_NOVA).addEventListener("click", abreDialogAmigos);
+    
     if(!JSON.parse(localStorage.getItem("mensagem_enviada"))){
         localStorage.setItem("mensagem_enviada", true);
-        //enviaMensagemAleatoria();
+        enviaMensagemAleatoria();
     }
 });
 
 //carrega os utilizadores com mensagens
 function carregarUtilizadoresMensagens(){    
-    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
-    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; 
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); 
     let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
 
     const principal = document.getElementById(LISTA_MENSAGENS);
@@ -49,28 +50,26 @@ function carregarUtilizadoresMensagens(){
         }
     });
 
-
     for(let i = 0; i < chats.length; i++){
         if(chats[i].id != user_atual.id){
             const div = document.createElement("div");
             div.classList.add("user");
 
             div.addEventListener("click", function(){
-                //vai remover a classe active user de todos
                 document.querySelectorAll(".user").forEach(u => {
                     u.classList.remove("active_user");
                 });
-                div.classList.add("active_user"); //seleciona esta classe
+                div.classList.add("active_user");
                 carregarMensagensDosUtilizadores(utilizadores_chats[i].id)
             });
 
             const img = document.createElement("img");
-            img.src = "../Imagens/ImagemPerfil/" + utilizadores_chats[i].foto + ".jpg"; //coloca a imagem nas mensagens
+            img.src = "../Imagens/ImagemPerfil/" + utilizadores_chats[i].foto + ".jpg"; 
             const p_nome = document.createElement("p");
             p_nome.textContent = utilizadores_chats[i].nome;
 
             img.addEventListener("click", function(){
-                entrarPerfilOutro(utilizadores_chats[i].id); //adiciona um evento para aceder ao perfil da outra pessoa
+                entrarPerfilOutro(utilizadores_chats[i].id);
             });
  
             div.appendChild(img);
@@ -80,7 +79,7 @@ function carregarUtilizadoresMensagens(){
 
             if(primeiraVez){
                 div.classList.add("active_user")
-                div.click(); //seleciona alguem por default
+                div.click();
                 primeiraVez = false;
             }
         }
@@ -89,23 +88,20 @@ function carregarUtilizadoresMensagens(){
 
 function carregarMensagensDosUtilizadores(id){
     const btnEnviar =  document.getElementById(BTN_ENVIAR);
-    btnEnviar.replaceWith(btnEnviar.cloneNode(true)); //clona o botão mas sem os event listeners
+    btnEnviar.replaceWith(btnEnviar.cloneNode(true));
 
-    const novoBtn = document.getElementById(BTN_ENVIAR); //cria um novo botão uma vez que o antigo já foi apagado do dom
+    const novoBtn = document.getElementById(BTN_ENVIAR);
     novoBtn.addEventListener("click", function() {
         enviaMensagem(id);
     });
 
-    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || []; //vai buscar as mensagens no localstorage
+    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
-    //vai buscar todas as mensagens entre os dois utilizadores
     let mensagens_atuais = mensagens.filter(m => (m.id_utilizador === user_atual.id && m.id_recetor === id) || (m.id_utilizador === id && m.id_recetor === user_atual.id));
-    console.log(mensagens_atuais);
 
     const div_mensagens = document.getElementById(MENSAGENS_ENVIADAS);
 
-    //remove as mensagens anteriores da div
     let ultimoFilho = div_mensagens.lastElementChild;
 
     while(ultimoFilho){
@@ -113,12 +109,10 @@ function carregarMensagensDosUtilizadores(id){
         ultimoFilho = div_mensagens.lastElementChild;
     }
 
-    //vai percorrer as mensagens filtradas e adicionar à div
     for(let i = 0; i < mensagens_atuais.length; i++){
         const conteudo_mensagem = document.createElement("p");
-        conteudo_mensagem.textContent = mensagens_atuais[i].conteudo; //atribui o conteudo da mensagem
+        conteudo_mensagem.textContent = mensagens_atuais[i].conteudo;
 
-        //filtra as mensagens para aparecerem
         if(mensagens_atuais[i].id_utilizador == user_atual.id || mensagens_atuais[i].id_recetor == id){
             conteudo_mensagem.classList.add("mensagem_propria");
         }
@@ -129,6 +123,23 @@ function carregarMensagensDosUtilizadores(id){
         div_mensagens.appendChild(conteudo_mensagem);
     }
 }
+
+// Lista dos 50 utilizadores do JSON
+const UTILIZADORES_JSON = [
+    "João Carvalho", "Maria Matos", "Tiago Ribeiro", "Inês Figueiredo",
+    "Miguel Fonseca", "Ana Catarina Marques", "Diogo Pires", "Beatriz Lobo",
+    "Pedro Morais", "Sofia Almeida", "Ricardo Batista", "Margarida Sousa",
+    "André Correia", "Catarina Gonçalves", "Hugo Cardoso", "Leonor Ferreira",
+    "Vasco Pinto", "Carolina Neves", "Rui Barros", "Helena Dias",
+    "Álvaro Coelho", "Filipa Moreira", "Gonçalo Matias", "Rita Campos",
+    "Filipe Henriques", "Sara Ventura", "Eduardo Loureiro", "Marta Pacheco",
+    "Nuno Leite", "Cláudia Mendes", "Tomás Rocha", "Joana Esteves",
+    "Bruno Reis", "Luísa Craveiro", "Alexandre Freitas", "Daniela Coutinho",
+    "Fábio Amaral", "Vera Paiva", "Artur Teixeira", "Raquel Barreira",
+    "Henrique Serrano", "Diana Farinha", "Isac Monteiro", "Teresa Valente",
+    "Jorge Simões", "Patrícia Salgado", "Cristiano Abreu", "Mariana Belchior",
+    "Luís Tavares", "Daniela Faria"
+];
 
 function enviaMensagem(id){
     let texto = document.getElementById(TXT_MENSAGEM).value;
@@ -144,10 +155,10 @@ function enviaMensagem(id){
             chats.push(chat_atual);
         }
 
-        let mensagens = JSON.parse(localStorage.getItem("mensagens")) || []; //vai buscar as mensagens no localstorage
+        let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
         let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
         
-        let novaMensagem = new Mensagem(id_m, user_atual.id, id, texto); //cria uma nova mensagem
+        let novaMensagem = new Mensagem(id_m, user_atual.id, id, texto);
         mensagens.push(novaMensagem);
         
         chats.find(c => c.ids_utilizador.includes(id) && c.ids_utilizador.includes(user_atual.id)).mensagens.push(novaMensagem);
@@ -156,31 +167,79 @@ function enviaMensagem(id){
         localStorage.setItem("mensagens", JSON.stringify(mensagens));
         localStorage.setItem("chats", JSON.stringify(chats));
 
-        document.getElementById(TXT_MENSAGEM).value = ""; //limpa o campo de mensagen
+        document.getElementById(TXT_MENSAGEM).value = "";
 
         carregarMensagensDosUtilizadores(id);
+        
+        const utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
+        const utilizadorDestino = utilizadores.find(u => u.id === id);
+        
+        if (utilizadorDestino && UTILIZADORES_JSON.includes(utilizadorDestino.nome)) {
+            setTimeout(() => {
+                enviarRespostaAutomatica(id, user_atual.id, utilizadorDestino.nome);
+            }, 5000);
+        }
     }  
 }
 
-//Função que abre o perfil de outro utilizador
+function enviarRespostaAutomatica(utilizadorId, meuId, nomeUtilizador) {
+    const chats = JSON.parse(localStorage.getItem("chats")) || [];
+    const mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
+    const utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
+    
+    const respostas = [
+        "Obrigado pela mensagem!",
+        "Recebi a tua mensagem.",
+        "Olá! Como estás?",
+        "Interessante!",
+        "Percebi, obrigado!"
+    ];
+    
+    const respostaAleatoria = respostas[Math.floor(Math.random() * respostas.length)];
+    
+    const id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
+    const mensagemResposta = new Mensagem(id_m, utilizadorId, meuId, respostaAleatoria);
+    mensagens.push(mensagemResposta);
+    
+    const chat = chats.find(c => c.ids_utilizador.includes(utilizadorId) && c.ids_utilizador.includes(meuId));
+    if (chat) {
+        chat.mensagens.push(mensagemResposta);
+        chat.data = Date.now();
+    }
+    
+    localStorage.setItem("mensagens", JSON.stringify(mensagens));
+    localStorage.setItem("chats", JSON.stringify(chats));
+    
+    if (window.adicionarNotificacao) {
+        window.adicionarNotificacao(
+            nomeUtilizador + " respondeu",
+            respostaAleatoria,
+            'mensagem',
+            { idRemetente: utilizadorId }
+        );
+    }
+    
+    const elementoAtivo = document.querySelector('.active_user');
+    if (elementoAtivo) {
+        carregarMensagensDosUtilizadores(utilizadorId);
+    }
+}
+
 function entrarPerfilOutro(id){
     localStorage.setItem("perfil_pesquisado", id);
     window.location.href = "../Paginas/social_perfil_outros.html";
 }
 
-//Função responsável por tempos a tempos enviar uma mensagem ao utilizador
 function enviaMensagemAleatoria(){
     const user_atual = JSON.parse(localStorage.getItem("user_atual")); 
     const mensagens_pre = JSON.parse(localStorage.getItem("mensagens_pre"));
 
     let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
-    let seguidores_pessoais = seguidores.filter(s => s.id_seguido == user_atual.id); //filtra apenas os seguidores do utilizador atual
-    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")).filter(u => u.id >= 0 && u.id <= 49); //carrega os utilizadores pre carregados
-    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || []; //vai buscar as mensagens no localstorage
-
+    let seguidores_pessoais = seguidores.filter(s => s.id_seguido == user_atual.id);
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")).filter(u => UTILIZADORES_JSON.includes(u.nome));
+    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
 
     let utilizadores_viaveis = [];
-
 
     utilizadores.forEach(u => {
         if(!(seguidores_pessoais.find(s => s.id_seguidor == u.id))){
@@ -188,31 +247,34 @@ function enviaMensagemAleatoria(){
         }
     });
 
-
-    if (utilizadores_viaveis.length === 0) return; //caso seja 0 retorna a função
+    if (utilizadores_viaveis.length === 0) return;
 
     let aleatorioUser = utilizadores_viaveis[Math.floor(Math.random() * utilizadores_viaveis.length)];
 
-    //lógica de seguir o utilizador
     let id_s = seguidores.length > 0 ? seguidores[seguidores.length - 1].id + 1 : 0;
-    let seguimento = new Seguidor(id_s,user_atual.id, aleatorioUser.id);
+    let seguimento = new Seguidor(id_s, user_atual.id, aleatorioUser.id);
     seguidores.push(seguimento);
 
-    //lógica da mensagem
     let aleatorio_m = Math.floor(Math.random() * mensagens_pre.length);
     let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
     let mensagem = new Mensagem(id_m, aleatorioUser.id, user_atual.id, mensagens_pre[aleatorio_m].mensagem_inicial);
     mensagens.push(mensagem);
 
+    if (window.adicionarNotificacao) {
+        window.adicionarNotificacao(
+            "Nova mensagem de " + aleatorioUser.nome,
+            mensagens_pre[aleatorio_m].mensagem_inicial,
+            'mensagem',
+            { idRemetente: aleatorioUser.id }
+        );
+    }
 
-    //salva alterações no localstorage
     localStorage.setItem("seguidores", JSON.stringify(seguidores));
     localStorage.setItem("mensagens", JSON.stringify(mensagens));
 
     location.reload();
 }
 
-//Função que abre a dialog com os amigos
 function abreDialogAmigos(){
     
     const dialog = document.getElementById(DIALOG_AMIGOS);
@@ -220,10 +282,10 @@ function abreDialogAmigos(){
 
     let procura = true;
 
-    const user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
     let chats_atuais = (JSON.parse(localStorage.getItem("chats")) || []).filter(c => c.ids_utilizador.includes(user_atual.id));
-    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
     let seguidores = (JSON.parse(localStorage.getItem("seguidores")) || []);
 
     let utilizadores_amigos = utilizadores.filter(u => u.id !== user_atual.id).filter(u => {
@@ -266,24 +328,21 @@ function abreDialogAmigos(){
     dialog.showModal();
 }
 
-//Função que inicia uma nova conversa
 function iniciaNovaConversa(id){
     fecharDialogAmigos();
-    const user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
     let chats = JSON.parse(localStorage.getItem("chats")) || [];
     let id_c = chats.length > 0 ? chats[chats.length - 1].id + 1 : 0;
     let novo_chat = new Chat(id_c, [user_atual.id, id]);
     chats.push(novo_chat);
 
-    //salva alterações no localstorage
     localStorage.setItem("chats", JSON.stringify(chats));
 
     fecharDialogAmigos();
     location.reload();
 }
 
-//Função que fecha a dialog da nova conversa
 function fecharDialogAmigos(){
     const dialog = document.getElementById(DIALOG_AMIGOS);
 

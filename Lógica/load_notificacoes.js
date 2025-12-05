@@ -1,7 +1,6 @@
-import { marcarTodasComoLidas } from './notificacoes_logic.js';
+// Este ficheiro NÃO precisa de importar nada - usa as funções globais
 
 const CHAVE_UTILIZADOR_OBJETO = "user_atual"; 
-const UPDATE_INTERVAL = 60000; 
 
 document.addEventListener('DOMContentLoaded', () => {
     const notifBtn = document.getElementById('notif-btn');
@@ -36,7 +35,17 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const key = getStorageKey(userId);
         const raw = localStorage.getItem(key);
-        return JSON.parse(raw) || [];
+        const dados = JSON.parse(raw) || [];
+        
+        return dados.map(item => ({
+            id: item.id,
+            titulo: item.titulo || '',
+            corpo: item.corpo || '',
+            tipo: item.tipo || 'sistema',
+            dados: item.dados || null,
+            timestamp: item.timestamp || new Date().toISOString(),
+            lida: item.lida || false
+        }));
     }
     
     function salvarNotificacoes(lista) {
@@ -51,7 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const storageKey = getStorageKey(userId);
 
         if (localStorage.getItem(storageKey) === null) {
-            
             const agora = new Date();
             const haUmMin = new Date(agora.getTime() - 1 * 60000).toISOString();
             const haTresMin = new Date(agora.getTime() - 3 * 60000).toISOString();
@@ -89,6 +97,33 @@ document.addEventListener('DOMContentLoaded', () => {
         return "Agora mesmo";
     }
 
+    function navegarParaNotificacao(notificacao) {
+        console.log("Clicou na notificação:", notificacao);
+        
+        // Marca como lida
+        const lista = getNotificacoes();
+        const notifIndex = lista.findIndex(n => n.id === notificacao.id);
+        if (notifIndex !== -1) {
+            lista[notifIndex].lida = true;
+            salvarNotificacoes(lista);
+        }
+        
+        popup.classList.remove('mostrar');
+        
+        // REDIRECIONAMENTO FUNCIONAL
+        if (notificacao.tipo === 'mensagem') {
+            console.log("Redirecionando para social_mensagens.html");
+            window.location.href = 'social_mensagens.html';
+        } 
+        else if (notificacao.tipo === 'agua' || notificacao.tipo === 'fertilizante') {
+            console.log("Redirecionando para meu_jardim.html");
+            window.location.href = 'meu_jardim.html';
+        }
+        else {
+            console.log("Notificação do sistema - apenas fecha popup");
+        }
+    }
+
     function renderizar() {
         const lista = getNotificacoes(); 
         listEl.innerHTML = '';
@@ -109,10 +144,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="notif-body">${n.corpo}</span>
                 <span class="notif-time">${timeAgo(n.timestamp)}</span>
             `;
+            
+            // Botão eliminar individual
+            const btnEliminar = document.createElement('button');
+            btnEliminar.innerHTML = '×';
+            btnEliminar.className = 'notif-delete-btn';
+            btnEliminar.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (window.eliminarNotificacao) {
+                    window.eliminarNotificacao(n.id);
+                } else {
+                    console.error('eliminarNotificacao não está disponível!');
+                }
+            });
+            li.appendChild(btnEliminar);
+            
+            // Clique na notificação
+            li.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('notif-delete-btn') && 
+                    !e.target.parentElement.classList.contains('notif-delete-btn')) {
+                    console.log("Clique na notificação detectado");
+                    navegarParaNotificacao(n);
+                }
+            });
+            
+            li.style.cursor = 'pointer';
             listEl.appendChild(li);
         });
 
-        // Atualiza a badge
         const naoLidas = lista.filter(n => !n.lida).length;
         badge.style.display = naoLidas > 0 ? 'block' : 'none';
         badge.textContent = naoLidas;
@@ -120,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     window.atualizarInterfaceNotif = renderizar; 
 
-    // --- Eventos (mantidos) ---
+    // Eventos
     notifBtn.addEventListener('click', (e) => {
         e.preventDefault(); 
         e.stopPropagation();
@@ -130,7 +189,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (markAllBtn) {
         markAllBtn.addEventListener('click', () => {
-            marcarTodasComoLidas();
+            if (window.marcarTodasComoLidas) {
+                window.marcarTodasComoLidas();
+            } else {
+                console.error('marcarTodasComoLidas não está disponível!');
+            }
+        });
+    }
+
+    const deleteAllBtn = document.getElementById('delete-all-notif');
+    if (deleteAllBtn) {
+        deleteAllBtn.addEventListener('click', () => {
+            if (confirm("Tem a certeza que deseja eliminar TODAS as notificações?")) {
+                if (window.eliminarTodasNotificacoes) {
+                    window.eliminarTodasNotificacoes();
+                } else {
+                    console.error('eliminarTodasNotificacoes não está disponível!');
+                }
+            }
         });
     }
 
@@ -139,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
             popup.classList.remove('mostrar');
         }
     });
+    
     initDefaultData();
-    setInterval(renderizar, UPDATE_INTERVAL); 
     renderizar();
 });

@@ -24,15 +24,13 @@ const BTN_FERTILIZAR = "btnFertilizar";
 
 let plantas_db = [];
 
-/* Eventos */
-
 //Evento do carregamento da página
 document.addEventListener("DOMContentLoaded", function(){
     configuracoesInicias();
     setInterval(function(){
         destroiCarregamento();
         carregaPlantas();
-    }, 3000);
+    }, 30000);
 });
 
 document.getElementById(BTN_FECHAR_INFO).addEventListener("click", fechaDialogDetalhes);

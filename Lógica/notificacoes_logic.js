@@ -3,6 +3,14 @@ import { Notificacao } from '../Modelos/Notificacao.js';
 const CHAVE_UTILIZADOR_OBJETO = "user_atual"; 
 const MAX_NOTIFICATIONS = 20;
 
+// Exportar constantes para usar globalmente
+export const TIPOS_NOTIFICACAO = {
+    SISTEMA: 'sistema',
+    MENSAGEM: 'mensagem',
+    AGUA: 'agua',
+    FERTILIZANTE: 'fertilizante'
+};
+
 function getUserIdLogado() {
     const rawUser = localStorage.getItem(CHAVE_UTILIZADOR_OBJETO);
     if (!rawUser) return null; 
@@ -30,7 +38,6 @@ function salvarNotificacoes(lista) {
     localStorage.setItem(key, JSON.stringify(lista));
 }
 
-// Popup corrigido
 function mostrarPopupNotificacao(mensagem) {
     const popup = document.getElementById("popupNotificacao");
     if (!popup) return;
@@ -39,16 +46,25 @@ function mostrarPopupNotificacao(mensagem) {
 
     setTimeout(() => {
         popup.classList.remove("mostrar");
-    }, 3000); // desaparece após 3 segundos
+    }, 3000);
 }
 
-export function adicionarNotificacao(titulo, corpo) {
+export function adicionarNotificacao(titulo, corpo, tipo = 'sistema', dados = null) {
     if (!getUserIdLogado()) return;
     
     const lista = getNotificacoes();
     const uniqueId = Date.now() + Math.random(); 
-    const novaNotif = new Notificacao(uniqueId, titulo, corpo); 
-
+    
+    const novaNotif = {
+        id: uniqueId,
+        titulo: titulo,
+        corpo: corpo,
+        tipo: tipo,
+        dados: dados,
+        timestamp: new Date().toISOString(),
+        lida: false
+    };
+    
     lista.unshift(novaNotif);
     if (lista.length > MAX_NOTIFICATIONS) {
         lista.pop();
@@ -60,7 +76,19 @@ export function adicionarNotificacao(titulo, corpo) {
         window.atualizarInterfaceNotif();
     }
 
-    mostrarPopupNotificacao("‼️ Recebeste uma nova notificação");
+    mostrarPopupNotificacao(titulo);
+    return novaNotif;
+}
+
+export function adicionarNotificacaoMensagem(nomeRemetente, textoMensagem, idRemetente) {
+    console.log(`🔔 Criando notificação de mensagem de ${nomeRemetente}`);
+    
+    return adicionarNotificacao(
+        `💬 Nova mensagem de ${nomeRemetente}`,
+        textoMensagem,
+        'mensagem',
+        { idRemetente: idRemetente }
+    );
 }
 
 export function marcarTodasComoLidas() {
@@ -75,4 +103,36 @@ export function marcarTodasComoLidas() {
     }
 }
 
+export function eliminarNotificacao(id) {
+    const userId = getUserIdLogado();
+    if (!userId) return;
+
+    const lista = getNotificacoes();
+    const novasNotificacoes = lista.filter(n => n.id !== id);
+    
+    const key = `notificacoes_user_${userId}`;
+    localStorage.setItem(key, JSON.stringify(novasNotificacoes));
+    
+    if (window.atualizarInterfaceNotif) {
+        window.atualizarInterfaceNotif();
+    }
+}
+
+export function eliminarTodasNotificacoes() {
+    const userId = getUserIdLogado();
+    if (!userId) return;
+
+    const key = `notificacoes_user_${userId}`;
+    localStorage.setItem(key, JSON.stringify([]));
+    
+    if (window.atualizarInterfaceNotif) {
+        window.atualizarInterfaceNotif();
+    }
+}
+
 window.adicionarNotificacao = adicionarNotificacao;
+window.adicionarNotificacaoMensagem = adicionarNotificacaoMensagem;
+window.marcarTodasComoLidas = marcarTodasComoLidas;
+window.eliminarNotificacao = eliminarNotificacao;
+window.eliminarTodasNotificacoes = eliminarTodasNotificacoes;
+window.TIPOS_NOTIFICACAO = TIPOS_NOTIFICACAO;
