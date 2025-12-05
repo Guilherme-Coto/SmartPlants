@@ -1,4 +1,4 @@
-// Este ficheiro NÃO precisa de importar nada - usa as funções globais
+import { marcarTodasComoLidas, eliminarNotificacao, eliminarTodasNotificacoes } from './notificacoes_logic.js';
 
 const CHAVE_UTILIZADOR_OBJETO = "user_atual"; 
 
@@ -100,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function navegarParaNotificacao(notificacao) {
         console.log("Clicou na notificação:", notificacao);
         
-        // Marca como lida
         const lista = getNotificacoes();
         const notifIndex = lista.findIndex(n => n.id === notificacao.id);
         if (notifIndex !== -1) {
@@ -108,19 +107,23 @@ document.addEventListener('DOMContentLoaded', () => {
             salvarNotificacoes(lista);
         }
         
+        // ATUALIZA A INTERFACE
+        renderizar();
+        
+        // SISTEMA: NÃO faz nada mais (nem fecha popup nem redireciona)
+        if (notificacao.tipo === 'sistema') {
+            console.log("Notificação do sistema - mantém popup aberto");
+            return;
+        }
+        
+        // OUTRAS: fecha popup e redireciona
         popup.classList.remove('mostrar');
         
-        // REDIRECIONAMENTO FUNCIONAL
         if (notificacao.tipo === 'mensagem') {
-            console.log("Redirecionando para social_mensagens.html");
             window.location.href = 'social_mensagens.html';
         } 
         else if (notificacao.tipo === 'agua' || notificacao.tipo === 'fertilizante') {
-            console.log("Redirecionando para meu_jardim.html");
             window.location.href = 'meu_jardim.html';
-        }
-        else {
-            console.log("Notificação do sistema - apenas fecha popup");
         }
     }
 
@@ -145,25 +148,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="notif-time">${timeAgo(n.timestamp)}</span>
             `;
             
-            // Botão eliminar individual
             const btnEliminar = document.createElement('button');
             btnEliminar.innerHTML = '×';
             btnEliminar.className = 'notif-delete-btn';
             btnEliminar.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (window.eliminarNotificacao) {
-                    window.eliminarNotificacao(n.id);
-                } else {
-                    console.error('eliminarNotificacao não está disponível!');
-                }
+                eliminarNotificacao(n.id);
+                renderizar(); // Atualiza após eliminar
             });
             li.appendChild(btnEliminar);
             
-            // Clique na notificação
             li.addEventListener('click', function(e) {
+                e.stopPropagation(); // IMPEDE que o clique se propague para o documento
                 if (!e.target.classList.contains('notif-delete-btn') && 
                     !e.target.parentElement.classList.contains('notif-delete-btn')) {
-                    console.log("Clique na notificação detectado");
                     navegarParaNotificacao(n);
                 }
             });
@@ -179,7 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
     
     window.atualizarInterfaceNotif = renderizar; 
 
-    // Eventos
     notifBtn.addEventListener('click', (e) => {
         e.preventDefault(); 
         e.stopPropagation();
@@ -189,11 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (markAllBtn) {
         markAllBtn.addEventListener('click', () => {
-            if (window.marcarTodasComoLidas) {
-                window.marcarTodasComoLidas();
-            } else {
-                console.error('marcarTodasComoLidas não está disponível!');
-            }
+            marcarTodasComoLidas();
+            renderizar();
         });
     }
 
@@ -201,18 +195,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (deleteAllBtn) {
         deleteAllBtn.addEventListener('click', () => {
             if (confirm("Tem a certeza que deseja eliminar TODAS as notificações?")) {
-                if (window.eliminarTodasNotificacoes) {
-                    window.eliminarTodasNotificacoes();
-                } else {
-                    console.error('eliminarTodasNotificacoes não está disponível!');
-                }
+                eliminarTodasNotificacoes();
+                renderizar();
             }
         });
     }
 
+    // EVENTO PARA FECHAR POPUP QUANDO CLICA FORA - CORRIGIDO
     document.addEventListener('click', (e) => {
+        // Se clicou fora do popup E fora do botão de notificações
         if (!popup.contains(e.target) && !notifBtn.contains(e.target)) {
-            popup.classList.remove('mostrar');
+            // E se não clicou numa notificação individual (já tratado pelo e.stopPropagation())
+            if (!e.target.closest('.notif-item')) {
+                popup.classList.remove('mostrar');
+            }
         }
     });
     

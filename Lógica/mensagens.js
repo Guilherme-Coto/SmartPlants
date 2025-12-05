@@ -1,9 +1,6 @@
-//Este script gere as lógicas das mensagens
-
 "use strict";
 
 import { Mensagem } from "../Modelos/Mensagem.js";
-import { Seguidor } from "../Modelos/Seguidor.js";
 import { Chat } from "../Modelos/Chat.js";
 
 /* IDs dos elementos do HTML */
@@ -12,119 +9,12 @@ const BTN_ENVIAR = "enviar";
 const TXT_MENSAGEM = "mensagem_input";
 const MENSAGENS_ENVIADAS = "mensagens_enviadas";
 const BTN_CONVERSA_NOVA = "btn_conversa_nova";
-const DIALOG_AMIGOS = "dialog_amigos"; 
+const DIALOG_AMIGOS = "dialog_amigos";
 
-/* Eventos */
-document.addEventListener("DOMContentLoaded", function() {
-    carregarUtilizadoresMensagens();
-    document.getElementById(BTN_CONVERSA_NOVA).addEventListener("click", abreDialogAmigos);
-    
-    if(!JSON.parse(localStorage.getItem("mensagem_enviada"))){
-        localStorage.setItem("mensagem_enviada", true);
-        enviaMensagemAleatoria();
-    }
-});
+/* Variáveis globais */
+let currentChatId = null;
+let pollingInterval = null;
 
-//carrega os utilizadores com mensagens
-function carregarUtilizadoresMensagens(){    
-    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; 
-    let user_atual = JSON.parse(localStorage.getItem("user_atual")); 
-    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
-
-    const principal = document.getElementById(LISTA_MENSAGENS);
-    let primeiraVez = true;
-
-    let chats = (JSON.parse(localStorage.getItem("chats")) || []).filter(c => c.ids_utilizador.includes(user_atual.id));
-    chats.sort((a, b) => b.data - a.data);
-    chats.reverse();
-
-    let utilizadores_chats = [];
-    
-    utilizadores.forEach(u => {
-        if(u.id != user_atual.id){
-            chats.forEach(c =>{ 
-                if((c.ids_utilizador.includes(u.id))){
-                    utilizadores_chats.push(u);
-                }
-            });
-        }
-    });
-
-    for(let i = 0; i < chats.length; i++){
-        if(chats[i].id != user_atual.id){
-            const div = document.createElement("div");
-            div.classList.add("user");
-
-            div.addEventListener("click", function(){
-                document.querySelectorAll(".user").forEach(u => {
-                    u.classList.remove("active_user");
-                });
-                div.classList.add("active_user");
-                carregarMensagensDosUtilizadores(utilizadores_chats[i].id)
-            });
-
-            const img = document.createElement("img");
-            img.src = "../Imagens/ImagemPerfil/" + utilizadores_chats[i].foto + ".jpg"; 
-            const p_nome = document.createElement("p");
-            p_nome.textContent = utilizadores_chats[i].nome;
-
-            img.addEventListener("click", function(){
-                entrarPerfilOutro(utilizadores_chats[i].id);
-            });
- 
-            div.appendChild(img);
-            div.appendChild(p_nome);
-
-            principal.appendChild(div);
-
-            if(primeiraVez){
-                div.classList.add("active_user")
-                div.click();
-                primeiraVez = false;
-            }
-        }
-    }
-}
-
-function carregarMensagensDosUtilizadores(id){
-    const btnEnviar =  document.getElementById(BTN_ENVIAR);
-    btnEnviar.replaceWith(btnEnviar.cloneNode(true));
-
-    const novoBtn = document.getElementById(BTN_ENVIAR);
-    novoBtn.addEventListener("click", function() {
-        enviaMensagem(id);
-    });
-
-    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
-    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
-
-    let mensagens_atuais = mensagens.filter(m => (m.id_utilizador === user_atual.id && m.id_recetor === id) || (m.id_utilizador === id && m.id_recetor === user_atual.id));
-
-    const div_mensagens = document.getElementById(MENSAGENS_ENVIADAS);
-
-    let ultimoFilho = div_mensagens.lastElementChild;
-
-    while(ultimoFilho){
-        div_mensagens.removeChild(ultimoFilho);
-        ultimoFilho = div_mensagens.lastElementChild;
-    }
-
-    for(let i = 0; i < mensagens_atuais.length; i++){
-        const conteudo_mensagem = document.createElement("p");
-        conteudo_mensagem.textContent = mensagens_atuais[i].conteudo;
-
-        if(mensagens_atuais[i].id_utilizador == user_atual.id || mensagens_atuais[i].id_recetor == id){
-            conteudo_mensagem.classList.add("mensagem_propria");
-        }
-        else if(mensagens_atuais[i].id_utilizador == id || mensagens_atuais[i].id_recetor == user_atual.id){
-            conteudo_mensagem.classList.add("mensagem_outro");
-        }
-
-        div_mensagens.appendChild(conteudo_mensagem);
-    }
-}
-
-// Lista dos 50 utilizadores do JSON
 const UTILIZADORES_JSON = [
     "João Carvalho", "Maria Matos", "Tiago Ribeiro", "Inês Figueiredo",
     "Miguel Fonseca", "Ana Catarina Marques", "Diogo Pires", "Beatriz Lobo",
@@ -141,51 +31,269 @@ const UTILIZADORES_JSON = [
     "Luís Tavares", "Daniela Faria"
 ];
 
+/* Eventos */
+document.addEventListener("DOMContentLoaded", function() {
+    iniciarPaginaMensagens();
+});
+
+function iniciarPaginaMensagens() {
+    carregarUtilizadoresMensagens();
+    document.getElementById(BTN_CONVERSA_NOVA).addEventListener("click", abreDialogAmigos);
+    
+    // Configurar envio com Enter
+    document.getElementById(TXT_MENSAGEM).addEventListener("keypress", function(e) {
+        if (e.key === "Enter" && currentChatId) {
+            enviaMensagem(currentChatId);
+        }
+    });
+    
+    // Iniciar polling para verificar novas mensagens
+    iniciarPollingMensagens();
+}
+
+function iniciarPollingMensagens() {
+    // Verificar novas mensagens a cada 2 segundos
+    pollingInterval = setInterval(function() {
+        if (currentChatId) {
+            verificarNovasMensagensNoChatAtual();
+        }
+        verificarNovosChats();
+    }, 2000);
+}
+
+// ================== FUNÇÕES PRINCIPAIS ==================
+
+function carregarUtilizadoresMensagens() {    
+    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; 
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); 
+
+    const principal = document.getElementById(LISTA_MENSAGENS);
+    
+    // Limpar apenas os chats (mantendo o título e botão)
+    const elementosUser = principal.querySelectorAll('.user');
+    elementosUser.forEach(el => el.remove());
+    
+    let chats = (JSON.parse(localStorage.getItem("chats")) || [])
+        .filter(c => c.ids_utilizador.includes(user_atual.id))
+        .sort((a, b) => b.data - a.data);
+
+    for(let i = 0; i < chats.length; i++){
+        const outroId = chats[i].ids_utilizador.find(id => id !== user_atual.id);
+        const outroUtilizador = utilizadores.find(u => u.id === outroId);
+        
+        if (!outroUtilizador) continue;
+        
+        const div = document.createElement("div");
+        div.classList.add("user");
+        div.dataset.userId = outroUtilizador.id;
+
+        div.addEventListener("click", function(){
+            document.querySelectorAll(".user").forEach(u => {
+                u.classList.remove("active_user");
+            });
+            div.classList.add("active_user");
+            currentChatId = outroUtilizador.id;
+            carregarMensagensDosUtilizadores(outroUtilizador.id);
+        });
+
+        const img = document.createElement("img");
+        img.src = "../Imagens/ImagemPerfil/" + outroUtilizador.foto + ".jpg"; 
+        const p_nome = document.createElement("p");
+        p_nome.textContent = outroUtilizador.nome;
+
+        div.appendChild(img);
+        div.appendChild(p_nome);
+        principal.appendChild(div);
+
+        // Selecionar primeiro chat
+        if (i === 0 && !currentChatId) {
+            div.classList.add("active_user");
+            currentChatId = outroUtilizador.id;
+            setTimeout(() => carregarMensagensDosUtilizadores(outroUtilizador.id), 100);
+        }
+    }
+    
+    // Se não houver chats
+    if (chats.length === 0) {
+        const semChats = document.createElement("p");
+        semChats.textContent = "Sem conversas";
+        semChats.style.padding = "20px";
+        semChats.style.color = "#666";
+        principal.appendChild(semChats);
+    }
+}
+
+function carregarMensagensDosUtilizadores(id){
+    // Atualizar botão de enviar
+    const btnEnviar = document.getElementById(BTN_ENVIAR);
+    btnEnviar.onclick = function() { enviaMensagem(id); };
+    
+    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
+    let user_atual = JSON.parse(localStorage.getItem("user_atual"));
+
+    let mensagens_atuais = mensagens.filter(m => 
+        (m.id_utilizador === user_atual.id && m.id_recetor === id) || 
+        (m.id_utilizador === id && m.id_recetor === user_atual.id)
+    );
+
+    const div_mensagens = document.getElementById(MENSAGENS_ENVIADAS);
+    div_mensagens.innerHTML = "";
+
+    for(let i = 0; i < mensagens_atuais.length; i++){
+        const conteudo_mensagem = document.createElement("p");
+        conteudo_mensagem.textContent = mensagens_atuais[i].conteudo;
+
+        if(mensagens_atuais[i].id_utilizador == user_atual.id){
+            conteudo_mensagem.classList.add("mensagem_propria");
+        } else {
+            conteudo_mensagem.classList.add("mensagem_outro");
+        }
+
+        div_mensagens.appendChild(conteudo_mensagem);
+    }
+    
+    // Scroll para baixo
+    div_mensagens.scrollTop = div_mensagens.scrollHeight;
+}
+
 function enviaMensagem(id){
-    let texto = document.getElementById(TXT_MENSAGEM).value;
-    if(!texto.trim() == ""){
-        const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    let texto = document.getElementById(TXT_MENSAGEM).value.trim();
+    if(!texto) return;
+    
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
-        let chats = JSON.parse(localStorage.getItem("chats")) || [];
-        let chat_atual = chats.find(c => c.ids_utilizador.includes(id) && c.ids_utilizador.includes(user_atual.id))
+    let chats = JSON.parse(localStorage.getItem("chats")) || [];
+    let chat_atual = chats.find(c => c.ids_utilizador.includes(id) && c.ids_utilizador.includes(user_atual.id));
 
-        if(chat_atual == undefined){
-            let id_c = chats.length > 0 ? chats[chats.length - 1].id + 1 : 0;
-            chat_atual = new Chat(id_c, [user_atual.id, id]);
-            chats.push(chat_atual);
+    if(!chat_atual){
+        let id_c = chats.length > 0 ? chats[chats.length - 1].id + 1 : 0;
+        chat_atual = new Chat(id_c, [user_atual.id, id]);
+        chats.push(chat_atual);
+    }
+
+    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
+    let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
+    
+    let novaMensagem = new Mensagem(id_m, user_atual.id, id, texto);
+    mensagens.push(novaMensagem);
+    
+    if(!chat_atual.mensagens) chat_atual.mensagens = [];
+    chat_atual.mensagens.push(novaMensagem);
+    chat_atual.data = Date.now();
+    
+    localStorage.setItem("mensagens", JSON.stringify(mensagens));
+    localStorage.setItem("chats", JSON.stringify(chats));
+
+    document.getElementById(TXT_MENSAGEM).value = "";
+    carregarMensagensDosUtilizadores(id);
+    
+    // Agendar resposta automática
+    const utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
+    const utilizadorDestino = utilizadores.find(u => u.id === id);
+    
+    if (utilizadorDestino && UTILIZADORES_JSON.includes(utilizadorDestino.nome)) {
+        const respostaAgendada = {
+            idUtilizador: id,
+            meuId: user_atual.id,
+            nomeUtilizador: utilizadorDestino.nome,
+            timestamp: Date.now() + 3000,
+            processada: false
+        };
+        
+        let respostasPendentes = JSON.parse(localStorage.getItem("respostas_pendentes")) || [];
+        respostasPendentes.push(respostaAgendada);
+        localStorage.setItem("respostas_pendentes", JSON.stringify(respostasPendentes));
+    }
+}
+
+function verificarNovasMensagensNoChatAtual() {
+    if (!currentChatId) return;
+    
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    const mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
+    
+    // Ver quantas mensagens temos atualmente na UI
+    const div_mensagens = document.getElementById(MENSAGENS_ENVIADAS);
+    const mensagensNaUI = div_mensagens.querySelectorAll('p').length;
+    
+    // Ver quantas mensagens existem no storage para este chat
+    const mensagensNoStorage = mensagens.filter(m => 
+        (m.id_utilizador === user_atual.id && m.id_recetor === currentChatId) || 
+        (m.id_utilizador === currentChatId && m.id_recetor === user_atual.id)
+    ).length;
+    
+    // Se os números forem diferentes, atualizar
+    if (mensagensNaUI !== mensagensNoStorage) {
+        carregarMensagensDosUtilizadores(currentChatId);
+    }
+}
+
+function verificarNovosChats() {
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    const chats = JSON.parse(localStorage.getItem("chats")) || [];
+    
+    // Ver quantos chats temos na UI
+    const chatsNaUI = document.querySelectorAll('.user').length;
+    
+    // Ver quantos chats existem no storage
+    const meusChats = chats.filter(c => c.ids_utilizador.includes(user_atual.id)).length;
+    
+    // Se os números forem diferentes, recarregar lista
+    if (chatsNaUI !== meusChats) {
+        // Guardar chat atual antes de recarregar
+        const chatAtualAntes = currentChatId;
+        
+        // Recarregar lista
+        carregarUtilizadoresMensagens();
+        
+        // Restaurar chat selecionado se ainda existir
+        if (chatAtualAntes) {
+            const chatElement = document.querySelector(`.user[data-user-id="${chatAtualAntes}"]`);
+            if (chatElement) {
+                chatElement.classList.add("active_user");
+                currentChatId = chatAtualAntes;
+                carregarMensagensDosUtilizadores(chatAtualAntes);
+            }
         }
+    }
+    verificarRespostasPendentes();
+}
 
-        let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
-        let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
+function verificarRespostasPendentes() {
+    const agora = Date.now();
+    let respostasPendentes = JSON.parse(localStorage.getItem("respostas_pendentes")) || [];
+    
+    if (respostasPendentes.length === 0) return;
+    
+    const respostasParaProcessar = respostasPendentes.filter(r => 
+        r.timestamp <= agora && !r.processada
+    );
+    
+    if (respostasParaProcessar.length === 0) return;
+    
+    respostasParaProcessar.forEach(resposta => {
+        enviarRespostaAutomatica(resposta.idUtilizador, resposta.meuId, resposta.nomeUtilizador);
         
-        let novaMensagem = new Mensagem(id_m, user_atual.id, id, texto);
-        mensagens.push(novaMensagem);
+        const index = respostasPendentes.findIndex(r => 
+            r.idUtilizador === resposta.idUtilizador && 
+            r.timestamp === resposta.timestamp
+        );
         
-        chats.find(c => c.ids_utilizador.includes(id) && c.ids_utilizador.includes(user_atual.id)).mensagens.push(novaMensagem);
-        chats.find(c => c.ids_utilizador.includes(id) && c.ids_utilizador.includes(user_atual.id)).data = Date.now();
-        
-        localStorage.setItem("mensagens", JSON.stringify(mensagens));
-        localStorage.setItem("chats", JSON.stringify(chats));
-
-        document.getElementById(TXT_MENSAGEM).value = "";
-
-        carregarMensagensDosUtilizadores(id);
-        
-        const utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
-        const utilizadorDestino = utilizadores.find(u => u.id === id);
-        
-        if (utilizadorDestino && UTILIZADORES_JSON.includes(utilizadorDestino.nome)) {
-            setTimeout(() => {
-                enviarRespostaAutomatica(id, user_atual.id, utilizadorDestino.nome);
-            }, 5000);
+        if (index !== -1) {
+            respostasPendentes[index].processada = true;
         }
-    }  
+    });
+    
+    respostasPendentes = respostasPendentes.filter(r => 
+        !r.processada || (agora - r.timestamp) < 60000
+    );
+    
+    localStorage.setItem("respostas_pendentes", JSON.stringify(respostasPendentes));
 }
 
 function enviarRespostaAutomatica(utilizadorId, meuId, nomeUtilizador) {
     const chats = JSON.parse(localStorage.getItem("chats")) || [];
     const mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
-    const utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
     
     const respostas = [
         "Obrigado pela mensagem!",
@@ -203,6 +311,7 @@ function enviarRespostaAutomatica(utilizadorId, meuId, nomeUtilizador) {
     
     const chat = chats.find(c => c.ids_utilizador.includes(utilizadorId) && c.ids_utilizador.includes(meuId));
     if (chat) {
+        if (!chat.mensagens) chat.mensagens = [];
         chat.mensagens.push(mensagemResposta);
         chat.data = Date.now();
     }
@@ -210,77 +319,20 @@ function enviarRespostaAutomatica(utilizadorId, meuId, nomeUtilizador) {
     localStorage.setItem("mensagens", JSON.stringify(mensagens));
     localStorage.setItem("chats", JSON.stringify(chats));
     
-    if (window.adicionarNotificacao) {
-        window.adicionarNotificacao(
-            nomeUtilizador + " respondeu",
-            respostaAleatoria,
-            'mensagem',
-            { idRemetente: utilizadorId }
-        );
-    }
-    
-    const elementoAtivo = document.querySelector('.active_user');
-    if (elementoAtivo) {
+    if (currentChatId === utilizadorId) {
         carregarMensagensDosUtilizadores(utilizadorId);
     }
 }
+
 
 function entrarPerfilOutro(id){
     localStorage.setItem("perfil_pesquisado", id);
     window.location.href = "../Paginas/social_perfil_outros.html";
 }
 
-function enviaMensagemAleatoria(){
-    const user_atual = JSON.parse(localStorage.getItem("user_atual")); 
-    const mensagens_pre = JSON.parse(localStorage.getItem("mensagens_pre"));
-
-    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
-    let seguidores_pessoais = seguidores.filter(s => s.id_seguido == user_atual.id);
-    let utilizadores = JSON.parse(localStorage.getItem("utilizadores")).filter(u => UTILIZADORES_JSON.includes(u.nome));
-    let mensagens = JSON.parse(localStorage.getItem("mensagens")) || [];
-
-    let utilizadores_viaveis = [];
-
-    utilizadores.forEach(u => {
-        if(!(seguidores_pessoais.find(s => s.id_seguidor == u.id))){
-            utilizadores_viaveis.push(u);
-        }
-    });
-
-    if (utilizadores_viaveis.length === 0) return;
-
-    let aleatorioUser = utilizadores_viaveis[Math.floor(Math.random() * utilizadores_viaveis.length)];
-
-    let id_s = seguidores.length > 0 ? seguidores[seguidores.length - 1].id + 1 : 0;
-    let seguimento = new Seguidor(id_s, user_atual.id, aleatorioUser.id);
-    seguidores.push(seguimento);
-
-    let aleatorio_m = Math.floor(Math.random() * mensagens_pre.length);
-    let id_m = mensagens.length > 0 ? mensagens[mensagens.length - 1].id + 1 : 0;
-    let mensagem = new Mensagem(id_m, aleatorioUser.id, user_atual.id, mensagens_pre[aleatorio_m].mensagem_inicial);
-    mensagens.push(mensagem);
-
-    if (window.adicionarNotificacao) {
-        window.adicionarNotificacao(
-            "Nova mensagem de " + aleatorioUser.nome,
-            mensagens_pre[aleatorio_m].mensagem_inicial,
-            'mensagem',
-            { idRemetente: aleatorioUser.id }
-        );
-    }
-
-    localStorage.setItem("seguidores", JSON.stringify(seguidores));
-    localStorage.setItem("mensagens", JSON.stringify(mensagens));
-
-    location.reload();
-}
-
 function abreDialogAmigos(){
-    
     const dialog = document.getElementById(DIALOG_AMIGOS);
     dialog.innerHTML = "";
-
-    let procura = true;
 
     const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
@@ -303,7 +355,7 @@ function abreDialogAmigos(){
 
     for(let i = 0; i < utilizadores_amigos.length; i++){
         const div = document.createElement("div");
-        div.classList.add("divUserNovoChat")
+        div.classList.add("divUserNovoChat");
         const img = document.createElement("img");
         img.src = "../Imagens/ImagemPerfil/" + utilizadores_amigos[i].foto + ".jpg";
         const p_nome = document.createElement("p");
@@ -329,7 +381,6 @@ function abreDialogAmigos(){
 }
 
 function iniciaNovaConversa(id){
-    fecharDialogAmigos();
     const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
     let chats = JSON.parse(localStorage.getItem("chats")) || [];
@@ -345,12 +396,5 @@ function iniciaNovaConversa(id){
 
 function fecharDialogAmigos(){
     const dialog = document.getElementById(DIALOG_AMIGOS);
-
-    let ultimoFilho = dialog.lastElementChild;
-    while(ultimoFilho){
-        dialog.removeChild(ultimoFilho);
-        ultimoFilho = dialog.lastElementChild;
-    }
-
     dialog.close();
 }
