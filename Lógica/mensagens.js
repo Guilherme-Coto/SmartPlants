@@ -353,28 +353,42 @@ function abreDialogAmigos(){
         return !jaTemChat;
     });
 
-    for(let i = 0; i < utilizadores_amigos.length; i++){
-        const div = document.createElement("div");
-        div.classList.add("divUserNovoChat");
-        const img = document.createElement("img");
-        img.src = "../Imagens/ImagemPerfil/" + utilizadores_amigos[i].foto + ".jpg";
-        const p_nome = document.createElement("p");
-        p_nome.textContent = utilizadores_amigos[i].nome;
-    
-        const btnIniciarNovoChat = document.createElement("button");
-        btnIniciarNovoChat.classList.add("btnIniciarNovoChat");
-        btnIniciarNovoChat.addEventListener("click", function(){
-            iniciaNovaConversa(utilizadores_amigos[i].id);
+    if(utilizadores_amigos.length > 0){
+        for(let i = 0; i < utilizadores_amigos.length; i++){
+            const div = document.createElement("div");
+            div.classList.add("divUserNovoChat");
+            const img = document.createElement("img");
+            img.src = "../Imagens/ImagemPerfil/" + utilizadores_amigos[i].foto + ".jpg";
+            const p_nome = document.createElement("p");
+            p_nome.textContent = utilizadores_amigos[i].nome;
+        
+            const btnIniciarNovoChat = document.createElement("button");
+            btnIniciarNovoChat.classList.add("btnIniciarNovoChat");
+            btnIniciarNovoChat.addEventListener("click", function(){
+                iniciaNovaConversa(utilizadores_amigos[i].id);
+            });
+
+            btnIniciarNovoChat.textContent = "Iniciar uma nova conversa";
+
+            div.appendChild(img);
+            div.appendChild(p_nome);
+            div.appendChild(btnIniciarNovoChat);
+            div.classList.add("utilizador_elemento");
+
+            dialog.appendChild(div);
+        }
+    }
+    else{
+        const p = document.createElement("p");
+        p.textContent = "Não tem nenhum amigo para começar conversas, siga alguém para poder começar a conversar."
+        const button = document.createElement("button");
+        button.textContent = "Procurar novos amigos";
+        button.addEventListener("click", function(){
+            window.location.href = "../Paginas/social_pesquisa.html";
         });
 
-        btnIniciarNovoChat.textContent = "Iniciar uma nova conversa";
-
-        div.appendChild(img);
-        div.appendChild(p_nome);
-        div.appendChild(btnIniciarNovoChat);
-        div.classList.add("utilizador_elemento");
-
-        dialog.appendChild(div);
+        dialog.appendChild(p);
+        dialog.appendChild(button);
     }
 
     dialog.showModal();

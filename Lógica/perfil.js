@@ -308,7 +308,14 @@ function abrirDialogGerirPlantas(){
     else{
         const p = document.createElement("p");
         p.textContent = "Não tem nenhuma planta adicionada no momento. Adicione primeiro uma planta."
+        const button = document.createElement("button");
+        button.textContent = "Ir para o meu jardim";
+        button.addEventListener("click", function(){
+            window.location.href = "../Paginas/meu_jardim.html";
+        })
+
         div_favoritos.appendChild(p);
+        div_favoritos.appendChild(button);
     }
     document.getElementById(DIALOG_GERIR_FAVORITOS).showModal();
 }

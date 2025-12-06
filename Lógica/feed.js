@@ -116,6 +116,8 @@ function carregaFeed(tags_pesquisar){
 
 //Função responsável por mostrar um dado post
 function verComentarios(id){
+    fechaDialogVerPost();
+
     const dialog = document.getElementById(DIALOG_VER_POST);
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
