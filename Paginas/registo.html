@@ -11,6 +11,7 @@
     <script  type="module" src="../Lógica/cria_info.js"></script>
     <script type="module" src="../Lógica/notificacoes_logic.js"></script>
     <script type="module" src="../Lógica/load_notificacoes.js"></script>
+    <script type="module" src="../Lógica/verifica_respostas.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     
@@ -22,7 +23,7 @@
             <a href="social_casa.html"> Social Plants </a>
             <a href="meu_jardim.html" > Meu Jardim </a>
             <div></div>
-            <a href="social_publicar.html"> Novo Post </a>
+            <a href="social_publicar.html"> Nova Publicação </a>
             <a href="social_pesquisa.html"><i class="fa-solid fa-magnifying-glass"></i></a>
             <a href="social_mensagens.html">  <img src="../Imagens/Icons/mensagens.png"></a>
             <a href="social_perfil_pessoal.html"> <img src="../Imagens/Icons/user.png"> </a>
@@ -33,8 +34,15 @@
                 </a>
                 <div id="notif-popup" class="notif-popup hidden">
                     <div class="notif-header">
-                    <h4>Notificações</h4>
-                    <span id="mark-all-read">Marcar todas como lidas</span>
+                        <h4>Notificações</h4>
+                        <div class="notif-header-buttons">
+                            <button id="mark-all-read" class="notif-icon-btn" title="Marcar todas como lidas">
+                                <i class="fa-regular fa-circle-check"></i>
+                            </button>
+                            <button id="delete-all-notif" class="notif-icon-btn" title="Eliminar todas">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
                     </div>
                     <ul id="notif-list"></ul>
                 </div>

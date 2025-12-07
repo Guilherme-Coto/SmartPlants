@@ -11,18 +11,42 @@ const DIV_ESQUERDA = "esquerda";
 const DIV_DIREITA = "direita";
 const DIALOG_VER_POST = "dialog_verpost";
 const TXT_COMENTARIO = "txt_comentario";
+const CHECKBOX_TAGS = "tags_publicacao";
+const SLC_ORDERBY = "slc_orderby";
+
+let tags = [];
 
 /* Eventos */
-document.addEventListener("DOMContentLoaded", carregaFeed);
+document.addEventListener("DOMContentLoaded", function(){
+    carregaFeed(tags,"new");
+    inicializaCheckBoxs();
+    
+});
+
+document.getElementById(SLC_ORDERBY).addEventListener("change", orderby);
+
 
 //Função que carrega o feed do utilizador
-function carregaFeed(){
+function carregaFeed(tags_pesquisar, order){
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
+
+    console.log(tags_pesquisar);
+
+    if(tags.length > 0){
+        publicacoes = publicacoes.filter(p => tags_pesquisar.every(tag_p => p.tag.includes(tag_p)));
+    }
+
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let publicacoes_outros = publicacoes.filter(p => p.id_utilizador != user_atual.id); //filtra as publicações para não mostrar as do próprio
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || []; //vai buscar a lista de utilizadores ao localhost
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
 
+    if(order == "new"){
+        publicacoes_outros.sort((a, b) => b.data - a.data); //ordena por ordem 
+    }
+    else{
+        publicacoes_outros.sort((a, b) => a.data - b.data); //ordena por ordem 
+    }
 
     const div_esquerda = document.getElementById(DIV_ESQUERDA);
     const div_direita = document.getElementById(DIV_DIREITA);
@@ -41,6 +65,8 @@ function carregaFeed(){
         const div_tags = document.createElement("div");
         div_tags.classList.add("tags"); // para CSS
         let tags = publicacoes_outros[i].tag || [];
+        tags.sort();
+        
         for(let j = 0; j < tags.length; j++){
             const span = document.createElement("span");
             span.classList.add("tag");
@@ -61,6 +87,19 @@ function carregaFeed(){
         const p_texto = document.createElement("p");
         p_texto.textContent = publicacoes_outros[i].conteudo;
         div_texto.appendChild(p_texto);
+        const p_data = document.createElement("p");
+
+        //Formataçã da data
+        const data = new Date(publicacoes_outros[i].data);
+        const dia = String(data.getDate()).padStart(2, "0");
+        const mes = String(data.getMonth() + 1).padStart(2, "0");
+        const ano = data.getFullYear();
+        const hora = String(data.getHours()).padStart(2, "0");
+        const minuto = String(data.getMinutes()).padStart(2, "0");
+        const dataFormatada = `${dia}-${mes}-${ano} ${hora}:${minuto}`;
+
+        p_data.textContent = dataFormatada;
+        p_data.classList.add("data");
 
         const divBotoes = document.createElement("div");
         divBotoes.classList.add("btns");
@@ -89,6 +128,7 @@ function carregaFeed(){
         div.appendChild(titulo);
         div.appendChild(div_texto);
         div.appendChild(divBotoes);
+        div.appendChild(p_data);
 
         if(i % 2 == 0){
             div_esquerda.appendChild(div);
@@ -100,6 +140,8 @@ function carregaFeed(){
 
 //Função responsável por mostrar um dado post
 function verComentarios(id){
+    fechaDialogVerPost();
+
     const dialog = document.getElementById(DIALOG_VER_POST);
     let publicacoes = JSON.parse(localStorage.getItem("publicacoes")) || []; //vai buscar as publicações
     let user_atual = JSON.parse(localStorage.getItem("user_atual"));
@@ -273,4 +315,36 @@ function dislike(id_post){
 
     destroiFeed();
     carregaFeed();
+}
+
+//Atribui eventos de change na checkbox
+function inicializaCheckBoxs(){
+    let checkboxs = document.getElementById(CHECKBOX_TAGS).querySelectorAll("input");
+
+    for(let i = 0; i < checkboxs.length; i++){
+        checkboxs[i].addEventListener("change", filtra);
+    }
+}
+
+//Filtra as publicações por tag
+function filtra(){
+    let checkboxs = document.getElementById(CHECKBOX_TAGS).querySelectorAll("input");
+    tags = [];
+
+    for(let i = 0; i < checkboxs.length; i++){
+        if(checkboxs[i].checked){
+            tags.push(checkboxs[i].id);
+        }
+    }
+
+    destroiFeed();
+    carregaFeed(tags);
+}
+
+//Ordena por mais recentes ou antigas
+function orderby(){
+    const selectElement = document.getElementById(SLC_ORDERBY);
+    destroiFeed();
+    console.log(selectElement.value)
+    carregaFeed(tags, selectElement.value);
 }

@@ -11,38 +11,46 @@
     <script type="module" src="../Lógica/perfil.js"></script>
     <script type="module" src="../Lógica/notificacoes_logic.js"></script>
     <script type="module" src="../Lógica/load_notificacoes.js"></script>
+    <script type="module" src="../Lógica/verifica_respostas.js"></script>
     <script src="../Lógica/funcionalidade_nao_implementada.js"></script>
     <script src="../Lógica/estado_planta.js"></script>
-    <script src="../Lógica/operacoes_utilizadores.js"></script>
+    <script type="module" src="../Lógica/operacoes_utilizadores.js"></script>
     <script src="https://kit.fontawesome.com/d33d1abdcc.js" crossorigin="anonymous"></script>
     
     <title>Social Plants</title>
 </head>
 <body>
     <nav> 
-            <a href="casa.html" > Smart Plants </a>
-            <a href="social_casa.html"  > Social Plants </a>
-            <a href="meu_jardim.html" > Meu Jardim </a>
-            <div></div>
-            <a href="social_publicar.html"> Novo Post </a>
-            <a href="social_pesquisa.html"><i class="fa-solid fa-magnifying-glass"></i></a>
-            <a href="social_mensagens.html" >  <img src="../Imagens/Icons/mensagens.png"></a>
-            <a href="social_perfil_pessoal.html" class="active"> <img src="../Imagens/Icons/user.png"> </a>
-            <div class="notificacao-container">
-                <a id="notif-btn">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notif-badge" class="badge">0</span>
-                </a>
-                <div id="notif-popup" class="notif-popup hidden">
-                    <div class="notif-header">
+        <a href="casa.html" > Smart Plants </a>
+        <a href="social_casa.html"  > Social Plants </a>
+        <a href="meu_jardim.html" > Meu Jardim </a>
+        <div></div>
+        <a href="social_publicar.html"> Nova Publicação </a>
+        <a href="social_pesquisa.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="social_mensagens.html" >  <img src="../Imagens/Icons/mensagens.png"></a>
+        <a href="social_perfil_pessoal.html" class="active"> <img src="../Imagens/Icons/user.png"> </a>
+        <div class="notificacao-container">
+            <a id="notif-btn">
+                <i class="fa-regular fa-bell"></i>
+                <span id="notif-badge" class="badge">0</span>
+            </a>
+            <div id="notif-popup" class="notif-popup hidden">
+                <div class="notif-header">
                     <h4>Notificações</h4>
-                    <span id="mark-all-read">Marcar todas como lidas</span>
+                    <div class="notif-header-buttons">
+                        <button id="mark-all-read" class="notif-icon-btn" title="Marcar todas como lidas">
+                            <i class="fa-regular fa-circle-check"></i>
+                        </button>
+                        <button id="delete-all-notif" class="notif-icon-btn" title="Eliminar todas">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
                     </div>
-                    <ul id="notif-list"></ul>
                 </div>
+                <ul id="notif-list"></ul>
             </div>
-            <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
-            <a href="rega.html"><img src="../Imagens/Icons/rega.png"></a>
+        </div>
+        <a href="tutorial.html"><i class="fa-solid fa-question"></i></a>
+        <a href="rega.html"><img src="../Imagens/Icons/rega.png"></a>
     </nav>
     <div class="botoes">
         <button id="btn_editar_conta">Editar Perfil</button>
@@ -58,7 +66,7 @@
                 <h2 id="nome_perfil">Xx_miau_xX</h2>
                 <p>A seguir: <span id="spn_seguidos">[]</span></p>
                 <p>Seguidores: <span id="spn_seguidores">[]</span></p>
-                <p id="numero_posts">Posts: 3</p> 
+                <p id="numero_posts">Publicações: 3</p> 
             </div>
             <div class="p2" id="plantas_proprio"></div>
         </div>
@@ -93,9 +101,10 @@
             <button id="btnCancelar">Cancelar</button>
         </dialog>
     </section>
-    <section id="posts_pessoais"> 
-        <h2>Posts</h2>
-        <p></p>      
+    <section> 
+        <h2>Publicações</h2>
+        <br>
+        <div id="posts_pessoais"></div>
     </section>
     
     <dialog id="dialog_gerir_favoritos">
@@ -108,8 +117,8 @@
         <button id="btn_fechar"></button>
     </dialog>
     <div id="popupNotificacao"></div>
-    <dialog id="dialog_dicas">
-        
-    </dialog>
+    <dialog id="dialog_dicas"></dialog>
+    <dialog id="dialog_verpost"></dialog>
+
 </body>
 </html>

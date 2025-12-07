@@ -1,11 +1,9 @@
 "use strict";
 
-/* Eventos */
 document.addEventListener("DOMContentLoaded", function(){
-    // corre a cada 3 segundos
     setInterval(function(){
         diminuiEstadoDasPlantas(5, 2);
-    }, 3000);
+    }, 30000);
 });
 
 function diminuiEstadoDasPlantas(percentagem_rega, percentagem_fertilizante){
@@ -16,15 +14,12 @@ function diminuiEstadoDasPlantas(percentagem_rega, percentagem_fertilizante){
 
     for (let i = 0; i < plantas.length; i++) {
         if (plantas[i].id_utilizador == user_atual.id) {
-
-            // REGA
             if (plantas[i].estado_rega > 0) {
                 plantas[i].estado_rega -= percentagem_rega;
                 if (plantas[i].estado_rega < 0) plantas[i].estado_rega = 0;
             }
             verificarLimiar("Água", plantas[i], "estado_rega");
 
-            // FERTILIZANTE
             if (plantas[i].estado_fertilizante > 0) {
                 plantas[i].estado_fertilizante -= percentagem_fertilizante;
                 if (plantas[i].estado_fertilizante < 0) plantas[i].estado_fertilizante = 0;
@@ -36,7 +31,6 @@ function diminuiEstadoDasPlantas(percentagem_rega, percentagem_fertilizante){
     localStorage.setItem("plantas", JSON.stringify(plantas));
 }
 
-// Função auxiliar para disparar notificações nos limiares
 function verificarLimiar(tipo, planta, campo){
     const valor = planta[campo];
 
@@ -64,8 +58,21 @@ function verificarLimiar(tipo, planta, campo){
 function disparaNotificacao(tipo, nomePlanta, valor){
     let titulo = `⚠️ ${nomePlanta} necessita de ${tipo}`;
     let corpo = `${tipo} da planta "${nomePlanta}" atingiu ${valor}%.`;
+    
+    // Usa a constante global TIPOS_NOTIFICACAO
+    let tipoNotificacao;
+    
+    if (tipo === 'Água') {
+        tipoNotificacao = window.TIPOS_NOTIFICACAO ? window.TIPOS_NOTIFICACAO.AGUA : 'agua';
+    } else if (tipo === 'Fertilizante') {
+        tipoNotificacao = window.TIPOS_NOTIFICACAO ? window.TIPOS_NOTIFICACAO.FERTILIZANTE : 'fertilizante';
+    } else {
+        tipoNotificacao = 'sistema';
+    }
 
+    console.log(`🌱 Enviando notificação ${tipoNotificacao}: ${titulo}`);
+    
     if (window.adicionarNotificacao) {
-        window.adicionarNotificacao(titulo, corpo);
+        window.adicionarNotificacao(titulo, corpo, tipoNotificacao);
     }
 }
