@@ -144,6 +144,9 @@ function removerPlanta(id){
 function editarPlanta(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
     plantas[id].nome = document.getElementById(TXT_EDITAR_NOME).value;
+    plantas[id].especie = document.getElementById(SLC_EDITAR_ESPECIE).value;
+    plantas[id].foto = plantas_db.find(pd => plantas[id].especie == pd.especie).imagem;
+
     localStorage.setItem("plantas", JSON.stringify(plantas));
 }
 
