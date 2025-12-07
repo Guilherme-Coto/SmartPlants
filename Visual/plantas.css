@@ -69,10 +69,12 @@
 .planta span {
     display: block;
     margin-top: 0.8rem;
+    margin-left: 2vw;
     font-weight: bold;
     font-size: 1.1em;
     color: #eaf7e9;
     letter-spacing: 0.5px;
+    text-align: left;
 }
 
 .planta img {
@@ -139,7 +141,7 @@
     max-width: 90%;
     color: #eaf7e9;
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    text-align: center;
+    text-align: left;
     position: relative;
 }
 #dialog_info::backdrop {
@@ -147,10 +149,7 @@
     backdrop-filter: blur(2px);
 }
 .info_content {
-    text-align: center;
-}
-.info_content {
-    text-align: center;
+    text-align: left;
 }
 
 #btnFecharInfo {
