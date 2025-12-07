@@ -291,12 +291,59 @@ dialog::backdrop {
 }
 
 
+/* -- DIALOG DICAS PERFIL OUYROS -- */
+
+
+#dialog_dicas {
+    width: 30vw;
+    max-height: 70vh;
+    margin: auto;
+
+    background-color: #e8f5e9; 
+    border: 2px solid #182c25;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); 
+    color: #182c25;
+    
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: none; 
+    flex-direction: column;
+    gap: 15px;
+
+}
+#dialog_dicas[open] {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+}
+
+#txt_dica {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #b7d3b0;
+    border-radius: 20px;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+.btn_enviar {
+    background-color: #182c25;
+    color: white;
+    border-radius: 20px; 
+    width: auto;
+    height: 4vh;
+    min-height: 4vh;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
 
 
-
-
-
+.btn_enviar:hover {
+    background-color: #1f382f;
+    transform: scale(1.01);
+}
 /* -- DIALOG EDITAR CONTA -- */
 #dialog_editar_conta {
     width: 50vw;

@@ -188,6 +188,7 @@ function carregaDicas(id){
     const input = document.createElement("input");
     input.id = TXT_DICA;
     const button = document.createElement("button");
+    button.classList.add("btn_enviar");
     button.textContent = "Enviar";
     button.addEventListener("click", function(){
         adicionarDica(id);
