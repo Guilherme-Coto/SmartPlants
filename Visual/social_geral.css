@@ -338,3 +338,22 @@ input[type="text"] {
     display: flex;
     gap: 1vh;
 }
+
+#btn_seguir{
+    text-align: center;
+    width: 20vh;
+    height: 5vh;
+    margin-right: 10px;
+    margin-bottom: 1vh;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #325c4d;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+#btn_seguir:hover{
+    background-color: #3f6a55;
+}
