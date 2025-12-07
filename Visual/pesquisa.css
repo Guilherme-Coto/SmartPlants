@@ -120,3 +120,20 @@ dialog::backdrop {
     display: block;
     margin-top: 20px;
 }
+
+#dialog_adicionar {
+    border: none;
+    padding: 3vh;
+    border: 2px solid #182c25;
+    border-radius: 15px;
+    background: #c1ddcf;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    width: 450px;
+    max-width: 500px;
+    position: relative;
+}
+
+#dialog_adicionar::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
