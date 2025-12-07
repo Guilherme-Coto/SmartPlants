@@ -104,11 +104,11 @@ function carregarPublicacoes(){
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes[i].id).length;
 
 
-        btns.innerHTML = `<p>
+        btns.innerHTML = `
         <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
         <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
-        </p>`;
+        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}`;
+
 
         btns.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes[i].id);
