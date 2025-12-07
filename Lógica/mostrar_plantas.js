@@ -197,14 +197,14 @@ function mostrarDialogParaEditar(id){
         editarPlanta(id_editar);
     });
 
-
-
     for(let i = 0; i < plantas_db.length; i++) {
         const option = document.createElement("option");
         option.value = plantas_db[i].especie;
         option.textContent = plantas_db[i].especie;
         slc_especie.appendChild(option)
     }
+
+    slc_especie.value = plantas.find(p => p.id == id).especie;
 
     let btnCancelarEditar = document.getElementById(BTN_CANCELAR_EDITAR);  
     btnCancelarEditar.addEventListener("click", fecharDialogEditar);
