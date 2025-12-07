@@ -333,7 +333,7 @@ function filtra(){
 
     for(let i = 0; i < checkboxs.length; i++){
         if(checkboxs[i].checked){
-            tags.push(checkboxs[i].id);
+            tags.push(checkboxs[i].value);
         }
     }
 

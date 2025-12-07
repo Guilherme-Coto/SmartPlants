@@ -89,3 +89,89 @@ button:hover {
     padding: 0 3vh 1.5vh 3vh; 
     margin-top: 1vh;
 }
+
+
+/* Estilo do contentor de filtros */
+fieldset.fieldset {
+  width: 90%;
+  margin: 2vh auto; /* Centrado, tal como a .post_wall */
+  background-color: #f6fbf4; /* Mesma cor de fundo dos posts */
+  border: 1px solid #b7d3b0;
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Estilo da Legenda */
+.legend {
+    color: #3b6b3b; /* Verde escuro igual aos títulos */
+    font-weight: 600;
+    padding: 0 10px;
+    font-size: 1.1em;
+}
+
+/* Contentor das checkboxes */
+.checkboxs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; 
+}
+
+
+/* Esconder a caixa padrão do browser */
+.checkboxs input[type="checkbox"] {
+  display: none;
+}
+
+
+.checkboxs label {
+  display: inline-block;
+  background-color: white;
+  border: 1px solid #b7d3b0;
+  color: #555;
+  padding: 8px 16px;
+  border-radius: 8px; /* Igual aos teus botões */
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+  user-select: none; /* Impede seleção de texto ao clicar rápido */
+}
+
+.checkboxs label:hover {
+    border-color: #3b6b3b;
+    color: #3b6b3b;
+}
+
+.checkboxs input[type="checkbox"]:checked + label {
+    background-color: #3b6b3b; /* Fica verde sólido */
+    color: white;
+    border-color: #3b6b3b;
+    box-shadow: 0 2px 5px rgba(59, 107, 59, 0.2);
+}
+
+fieldset > label {
+    color: #2d4739;
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+#slc_orderby {
+    padding: 8px 12px;
+    border: 1px solid #b7d3b0;
+    border-radius: 8px;
+    background-color: white;
+    color: #555;
+    font-size: 0.95em;
+    outline: none;
+    cursor: pointer;
+    width: fit-content;
+    transition: border 0.3s;
+}
+
+#slc_orderby:hover, #slc_orderby:focus {
+    border-color: #3b6b3b;
+}
