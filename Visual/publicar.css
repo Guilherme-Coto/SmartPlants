@@ -1,38 +1,125 @@
-.publicacao{
+/* Contentor Principal (Estilo Cartão) */
+.publicacao {
     width: 90%;
-    margin: auto;
-    border: 2px solid black;
-    padding: 1%;
-
+    max-width: 800px; /* Limita a largura em ecrãs grandes */
+    margin: 4vh auto;
+    background-color: #f6fbf4; /* Fundo verde muito claro */
+    border: 1px solid #b7d3b0; /* Borda verde suave */
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra suave */
     box-sizing: border-box;
 }
 
-#titulo_publicacao,#conteudo_publicacao{
+/* Estilo das Labels dos Inputs (Título, Conteúdo) */
+form > label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #3b6b3b;
+    font-size: 1.1em;
+}
+
+/* Inputs de Texto e TextArea */
+#titulo_publicacao, 
+#conteudo_publicacao {
     width: 100%;
     box-sizing: border-box;
-    margin-bottom: 1%;
-    border: 1px solid black;
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid #b7d3b0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    background-color: white;
+    transition: border-color 0.3s;
 }
 
-#conteudo_publicacao{
-    resize: none;
-    min-height: 40vh;
+#titulo_publicacao:focus, 
+#conteudo_publicacao:focus {
+    outline: none;
+    border-color: #3b6b3b; /* Fica verde escuro ao escrever */
+    box-shadow: 0 0 0 3px rgba(59, 107, 59, 0.1);
 }
 
-#submit{
-    padding: 1% 1.5%;
-    border: none;
-    background-color: #325c4d;
-    color: white;
+#conteudo_publicacao {
+    resize: vertical; /* Permite redimensionar apenas na vertical */
+    min-height: 30vh;
+}
+
+
+
+fieldset {
+    border: none; 
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+legend {
+    font-weight: 600;
+    color: #3b6b3b;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+    display: block;
+}
+
+.checkboxs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Esconder a checkbox original */
+.checkboxs input[type="checkbox"] {
+    display: none;
+}
+
+.checkboxs label {
+    display: inline-block;
+    background-color: white;
+    border: 1px solid #b7d3b0;
+    color: #555;
+    padding: 8px 16px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: 0.2s;  
-
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    user-select: none;
 }
 
-#submit:hover{    
-    background-color: #1f3f34;}
-
-legend input {
-  margin: 0.4rem;
+.checkboxs label:hover {
+    border-color: #3b6b3b;
+    color: #3b6b3b;
 }
 
+/* Estado Selecionado (Quando se clica) */
+.checkboxs input[type="checkbox"]:checked + label {
+    background-color: #3b6b3b;
+    color: white;
+    border-color: #3b6b3b;
+    box-shadow: 0 2px 5px rgba(59, 107, 59, 0.2);
+}
+
+/* --- BOTÃO PUBLICAR --- */
+#submit {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3b6b3b;
+    color: white;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 10px;
+}
+
+#submit:hover {    
+    background-color: #2d4739;
+}
+
+#submit:active {
+    transform: scale(0.98);
+}
