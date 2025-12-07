@@ -85,22 +85,25 @@ function carregaPublicacoesFeed(){
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_pessoais[i].id).length;
 
 
-        btns.innerHTML =`
-    <div class="acao-grupo">
-        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> 
-        <span>${count_like}</span>
-    </div>
+        btns.innerHTML = "";
+        
 
-    <div class="acao-grupo">
-        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> 
-        <span>${count_dislike}</span>
-    </div>
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes_pessoais[i].id && rld.like && rld.id_utilizador == user_atual.id)){
+            btns.innerHTML += `<button class="like_btn active"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+        else{
+            btns.innerHTML += `<button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
 
-    <div class="acao-grupo">
-        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> 
-        <span>${count_comentario}</span>
-    </div>
-`;
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes_pessoais[i].id && rld.dislike && rld.id_utilizador == user_atual.id)){
+            btns.innerHTML += `<button class="dislike_btn active"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+        else{
+            btns.innerHTML += `<button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+
+        btns.innerHTML += `<button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}`;
+
 
         btns.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes_pessoais[i].id);
@@ -630,7 +633,6 @@ function dislike(id_post){
     let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
     let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
 
-    console.log(index);
 
     if(index != -1){
         if(relacoes_like_dislike[index].dislike == false){

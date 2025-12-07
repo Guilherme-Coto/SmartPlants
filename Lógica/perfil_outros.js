@@ -38,7 +38,6 @@ function carregaPerfilOutro(){
 
     //vai buscar as plantas de outro
     let plantas_outros = carregaPlantasOutroUtilizador(id);
-    console.log(plantas_outros);
     const div_plantas = document.getElementById(DIV_PLANTAS_OUTROS);
 
     //vai percorrer as plantas do outro utilizador
@@ -80,6 +79,7 @@ function carregarPublicacoes(){
     let feed = document.getElementById(POSTS_PESSOAIS);
     let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
     for(let i = 0; i < publicacoes.length;i++){
         const post = document.createElement("div");
@@ -104,11 +104,26 @@ function carregarPublicacoes(){
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes[i].id).length;
 
 
-        btns.innerHTML = `
-        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
-        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}`;
+        btns.innerHTML = "";
+        
 
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes[i].id && rld.like && rld.id_utilizador == user_atual.id)){
+            console.log("ola")
+
+            btns.innerHTML += `<button class="like_btn active"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+        else{
+            btns.innerHTML += `<button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes[i].id && rld.dislike && rld.id_utilizador == user_atual.id)){
+            btns.innerHTML += `<button class="dislike_btn active"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+        else{
+            btns.innerHTML += `<button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+
+        btns.innerHTML += `<button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}`;
 
         btns.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes[i].id);
