@@ -246,3 +246,214 @@ h2{
 .utilizador_elemento img{
     width: 5vh;
 }
+
+
+
+#dialog_amigos {
+    border: none;
+    padding: 4vh 3vw;
+    border-radius: 20px;
+    background: #c1ddcf;
+    border: 2px solid #182c25;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.25);
+    width: 50vw;
+    max-width: 600px;
+    position: relative;
+    animation: aparecer 0.2s ease-out;
+}
+
+#dialog_amigos::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* Botão X VERMELHO*/
+#dialog_amigos .dialog-fechar-amigos {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #be8888;
+    border: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000000;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+    z-index: 1000;
+}
+
+#dialog_amigos .dialog-fechar-amigos:hover {
+    background-color: #ac7373;
+}
+
+/* Conteúdo */
+#dialog_amigos .dialog-content-amigos {
+    padding: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    background-color: transparent;
+}
+
+/* Título*/
+#dialog_amigos .dialog-title-amigos {
+    color: #2d4739; 
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #182c25;
+    text-align: left;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* Lista de amigos */
+#dialog_amigos .dialog-user-item {
+    background-color: transparent; 
+    border: none; 
+    padding: 12px 0; 
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    transition: 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    border-bottom: 1px solid #a8d0bb; 
+}
+
+#dialog_amigos .dialog-user-item:last-child {
+    border-bottom: none;
+}
+
+#dialog_amigos .dialog-user-item:hover {
+    background-color: rgba(232, 244, 227, 0.3); 
+}
+
+#dialog_amigos .dialog-user-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 20px;
+    border: 2px solid #2a4939;
+    object-fit: cover;
+}
+
+#dialog_amigos .dialog-user-item p {
+    flex-grow: 1;
+    margin: 0;
+    font-weight: 600; 
+    color: #2d4739; 
+    font-size: 1.1rem;
+    text-align: left;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* Botão "Conversar"*/
+#dialog_amigos button.dialog-conversar-btn {
+    background-color: #325c4d;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+    min-width: 100px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1rem;
+    margin: 0;
+}
+
+#dialog_amigos button.dialog-conversar-btn:hover {
+    background-color: #3f6a55;
+}
+
+/* Quando não há amigos */
+#dialog_amigos .dialog-message-amigos {
+    text-align: center;
+    color: #2d4739; 
+    font-size: 1.1rem;
+    line-height: 1.6;
+    padding: 20px 0; 
+    background-color: transparent; 
+    border: none; 
+    font-weight: 600;
+    margin: 0 auto 30px auto;
+    width: 100%;
+    display: block;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border-bottom: 1px solid #a8d0bb; 
+}
+
+/* Container para botões*/
+#dialog_amigos .dialog-buttons-amigos {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 2px solid #182c25;
+}
+
+/* Botão Procurar */
+#dialog_amigos button.dialog-procurar-btn {
+    background-color: #325c4d;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+    min-width: 180px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1rem;
+}
+
+#dialog_amigos button.dialog-procurar-btn:hover {
+    background-color: #3f6a55;
+}
+
+/* Botão Cancelar*/
+#dialog_amigos button.dialog-cancelar-btn {
+    background-color: white;
+    color: #325c4d;
+    border: 2px solid #182c25;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    min-width: 120px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1rem;
+}
+
+#dialog_amigos button.dialog-cancelar-btn:hover {
+    background-color: #e8f4e3;
+    border-color: #2a4939;
+}
+
+/* Scrollbar */
+#dialog_amigos .dialog-content-amigos::-webkit-scrollbar {
+    width: 8px;
+}
+
+#dialog_amigos .dialog-content-amigos::-webkit-scrollbar-track {
+    background: #a8d0bb;
+    border-radius: 10px;
+}
+
+#dialog_amigos .dialog-content-amigos::-webkit-scrollbar-thumb {
+    background-color: #2a4939;
+    border-radius: 10px;
+}
+
+#dialog_amigos .dialog-content-amigos::-webkit-scrollbar-thumb:hover {
+    background-color: #3f6a55;
+}

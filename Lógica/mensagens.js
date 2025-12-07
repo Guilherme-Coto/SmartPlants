@@ -330,12 +330,33 @@ function entrarPerfilOutro(id){
     window.location.href = "../Paginas/social_perfil_outros.html";
 }
 
-function abreDialogAmigos(){
+function abreDialogAmigos() {
     const dialog = document.getElementById(DIALOG_AMIGOS);
     dialog.innerHTML = "";
 
-    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    // Header
+    const header = document.createElement("div");
+    header.classList.add("dialog-header-amigos");
+    
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Nova Conversa";
+    
+    header.appendChild(titulo);
+    
+    // Botão X DENTRO do header
+    const btnFechar = document.createElement("button");
+    btnFechar.classList.add("dialog-fechar-amigos");
+    btnFechar.innerHTML = "&times;";
+    btnFechar.addEventListener("click", fecharDialogAmigos);
+    header.appendChild(btnFechar);
+    
+    dialog.appendChild(header);
 
+    // Conteúdo
+    const content = document.createElement("div");
+    content.classList.add("dialog-content-amigos");
+    
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let chats_atuais = (JSON.parse(localStorage.getItem("chats")) || []).filter(c => c.ids_utilizador.includes(user_atual.id));
     let utilizadores = JSON.parse(localStorage.getItem("utilizadores")) || [];
     let seguidores = (JSON.parse(localStorage.getItem("seguidores")) || []);
@@ -356,41 +377,53 @@ function abreDialogAmigos(){
     if(utilizadores_amigos.length > 0){
         for(let i = 0; i < utilizadores_amigos.length; i++){
             const div = document.createElement("div");
-            div.classList.add("divUserNovoChat");
+            div.classList.add("dialog-user-item");
             const img = document.createElement("img");
             img.src = "../Imagens/ImagemPerfil/" + utilizadores_amigos[i].foto + ".jpg";
             const p_nome = document.createElement("p");
             p_nome.textContent = utilizadores_amigos[i].nome;
         
             const btnIniciarNovoChat = document.createElement("button");
-            btnIniciarNovoChat.classList.add("btnIniciarNovoChat");
+            btnIniciarNovoChat.classList.add("dialog-conversar-btn");
+            btnIniciarNovoChat.textContent = "Conversar";
             btnIniciarNovoChat.addEventListener("click", function(){
                 iniciaNovaConversa(utilizadores_amigos[i].id);
             });
 
-            btnIniciarNovoChat.textContent = "Iniciar uma nova conversa";
-
             div.appendChild(img);
             div.appendChild(p_nome);
             div.appendChild(btnIniciarNovoChat);
-            div.classList.add("utilizador_elemento");
-
-            dialog.appendChild(div);
+            content.appendChild(div);
         }
     }
     else{
         const p = document.createElement("p");
-        p.textContent = "Não tem nenhum amigo para começar conversas, siga alguém para poder começar a conversar."
+        p.textContent = "Não tem nenhum amigo para começar conversas, siga alguém para poder começar a conversar.";
+        p.classList.add("dialog-message-amigos");
+        
+        const btnContainer = document.createElement("div");
+        btnContainer.classList.add("dialog-buttons-amigos");
+        
         const button = document.createElement("button");
         button.textContent = "Procurar novos amigos";
+        button.classList.add("dialog-procurar-btn");
         button.addEventListener("click", function(){
             window.location.href = "../Paginas/social_pesquisa.html";
         });
 
-        dialog.appendChild(p);
-        dialog.appendChild(button);
+        const buttonCancelar = document.createElement("button");
+        buttonCancelar.textContent = "Cancelar";
+        buttonCancelar.classList.add("dialog-cancelar-btn");
+        buttonCancelar.addEventListener("click", fecharDialogAmigos);
+
+        btnContainer.appendChild(button);
+        btnContainer.appendChild(buttonCancelar);
+
+        content.appendChild(p);
+        content.appendChild(btnContainer);
     }
 
+    dialog.appendChild(content);
     dialog.showModal();
 }
 
