@@ -166,7 +166,7 @@ function carregaDicas(id){
     const planta_p = document.createElement("p");
     const especie_p = document.createElement("p");
     planta_p.textContent = planta.nome;
-    especie_p.textContent = planta.especie;
+    especie_p.textContent = "Espécie: " + planta.especie;
 
     divInfosPlanta.appendChild(planta_p);
     divInfosPlanta.appendChild(especie_p);
@@ -216,18 +216,21 @@ function descarregaDicas(){
 
 //função que adiciona uma "dica" às plantas
 function adicionarDica(id_planta){
-    const dicas = JSON.parse(localStorage.getItem("dicas")) || []
-
-    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
     const texto = document.getElementById(TXT_DICA).value;
 
-    const id = dicas.length > 0 ? dicas[dicas.length - 1].id + 1 : 0;
-    const dica = new Dica(id, user_atual.id, id_planta, texto);
-    dicas.push(dica);
+    if(texto.trim() != ""){
+        const dicas = JSON.parse(localStorage.getItem("dicas")) || []
 
-    localStorage.setItem("dicas", JSON.stringify(dicas));
+        const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
-    carregaDicas(id_planta);
+        const id = dicas.length > 0 ? dicas[dicas.length - 1].id + 1 : 0;
+        const dica = new Dica(id, user_atual.id, id_planta, texto);
+        dicas.push(dica);
+
+        localStorage.setItem("dicas", JSON.stringify(dicas));
+
+        carregaDicas(id_planta);
+    }
 }
 
 //Função responsável por mostrar um dado post
@@ -247,6 +250,7 @@ function verComentarios(id){
     titulo.textContent = publicaco_atual.titulo;
     const conteudo = document.createElement("p");
     conteudo.textContent = publicaco_atual.conteudo;
+    especie_p.textContent = "Espécie: " + planta.especie;
 
     //estrutura de mostrar o post
     divPost.appendChild(user);

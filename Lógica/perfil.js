@@ -60,13 +60,15 @@ function carregaPublicacoesFeed(){
         post.classList.add("post");
         // Título
         const titulo = document.createElement("h4");
-        titulo.classList.add("titulo");
+        titulo.classList.add("header_post");
         titulo.textContent = publicacoes_pessoais[i].titulo;
+        const divText = document.createElement("div");
         // Conteúdo
         const conteudo = document.createElement("p");
-        conteudo.classList.add("texto");
         conteudo.textContent = publicacoes_pessoais[i].conteudo;
-
+        divText.appendChild(conteudo);
+        divText.classList.add("texto_p");
+    
         // Botões
         const btns = document.createElement("div");
         btns.classList.add("btns");
@@ -119,7 +121,7 @@ function carregaPublicacoesFeed(){
 
         // Montagem do post
         post.appendChild(titulo);
-        post.appendChild(conteudo);
+        post.appendChild(divText);
         post.appendChild(btns);
         post.appendChild(btn);
 
@@ -391,19 +393,22 @@ function carregaPlantasUtilizador(){
 
     const user_atual = JSON.parse(localStorage.getItem("user_atual"));
     let plantas_favoritas = (JSON.parse(localStorage.getItem("favoritos")) || []).find(f => f.id_utilizador == user_atual.id);
-   
+    let plantas = (JSON.parse(localStorage.getItem("plantas")) || [])
+
     if(plantas_favoritas){
         plantas_favoritas = plantas_favoritas.plantas;
         const div_plantas = document.getElementById(DIV_PLANTAS_PROPRIO);
 
         //vai percorrer as plantas do outro utilizador
         for(let i = 0; i < plantas_favoritas.length; i++){
+            let planta = plantas.find(p => p.id == plantas_favoritas[i].id);
+
             const div = document.createElement("div");
             div.classList.add("plantas_utilizador");
             const nome = document.createElement("p");
-            nome.textContent = plantas_favoritas[i].nome;
+            nome.textContent = planta.nome;
             const img = document.createElement("img");
-            img.src = `../Imagens/Plantas/${plantas_favoritas[i].foto}`;
+            img.src = `../Imagens/Plantas/${planta.foto}`;
             const btnIdeias = document.createElement("button");
             btnIdeias.textContent = "Ideias";
             btnIdeias.addEventListener("click", function(){
@@ -447,7 +452,7 @@ function carregaIdeias(id){
     const planta_p = document.createElement("p");
     const especie_p = document.createElement("p");
     planta_p.textContent = planta.nome;
-    especie_p.textContent = planta.especie;
+    especie_p.textContent = "Espécie: " + planta.especie;
 
     divInfosPlanta.appendChild(planta_p);
     divInfosPlanta.appendChild(especie_p);

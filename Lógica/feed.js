@@ -311,8 +311,6 @@ function dislike(id_post){
     let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
     let index = relacoes_like_dislike.findIndex(rld => rld.id_utilizador == user_atual.id && rld.id_publicacao == id_post);
 
-    console.log(index);
-
     if(index != -1){
         if(relacoes_like_dislike[index].dislike == false){
             relacoes_like_dislike[index].dislike = true;
