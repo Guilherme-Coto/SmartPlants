@@ -2,7 +2,7 @@
 import { Dica } from "../Modelos/Dica.js";
 import { Comentario } from "../Modelos/Comentario.js";
 import { Like_Dislike } from "../Modelos/Like_Dislike.js";
-
+import { Seguidor } from "../Modelos/Seguidor.js";
 
 "use strict";
 
@@ -18,11 +18,13 @@ const DIALOG_IDEIAS = "dialog_dicas";
 const TXT_DICA = "txt_dica";
 const DIALOG_VER_POST = "dialog_verpost";
 const TXT_COMENTARIO = "txt_comentario";
+const BTN_SEGUIR = "btn_seguir";
 
 /* Eventos */ 
 document.addEventListener("DOMContentLoaded", () => {
     carregaPerfilOutro();
     carregarPublicacoes();
+    verificaBotaoSeguir();
 });
 
 //função que carrega o perfil do utilizador
@@ -36,7 +38,6 @@ function carregaPerfilOutro(){
 
     //vai buscar as plantas de outro
     let plantas_outros = carregaPlantasOutroUtilizador(id);
-    console.log(plantas_outros);
     const div_plantas = document.getElementById(DIV_PLANTAS_OUTROS);
 
     //vai percorrer as plantas do outro utilizador
@@ -78,6 +79,7 @@ function carregarPublicacoes(){
     let feed = document.getElementById(POSTS_PESSOAIS);
     let relacoes_like_dislike = JSON.parse(localStorage.getItem("relacoes_like_dislike")) || [];
     let comentarios = JSON.parse(localStorage.getItem("comentarios")) || []; //vai buscar os comentarios
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
 
     for(let i = 0; i < publicacoes.length;i++){
         const post = document.createElement("div");
@@ -102,11 +104,26 @@ function carregarPublicacoes(){
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes[i].id).length;
 
 
-        btns.innerHTML = `<p>
-        <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
-        <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-        <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
-        </p>`;
+        btns.innerHTML = "";
+        
+
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes[i].id && rld.like && rld.id_utilizador == user_atual.id)){
+            console.log("ola")
+
+            btns.innerHTML += `<button class="like_btn active"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+        else{
+            btns.innerHTML += `<button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes[i].id && rld.dislike && rld.id_utilizador == user_atual.id)){
+            btns.innerHTML += `<button class="dislike_btn active"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+        else{
+            btns.innerHTML += `<button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+
+        btns.innerHTML += `<button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}`;
 
         btns.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes[i].id);
@@ -381,4 +398,51 @@ function destroiFeed(){
         feed.removeChild(ultimoFilho);
         ultimoFilho = feed.lastElementChild;
     }
+}
+
+//Função que verifica o botão de seguir
+function verificaBotaoSeguir(){
+    const btnSeguir = document.getElementById(BTN_SEGUIR);
+    const user_atual = JSON.parse(localStorage.getItem("user_atual"));
+    const seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
+    
+    let id = JSON.parse(localStorage.getItem("perfil_pesquisado"));
+
+    if(seguidores.find(s => s.id_seguido === id && s.id_seguidor === user_atual.id)){
+        btnSeguir.textContent = "Deixar de seguir"
+        btnSeguir.removeEventListener('click', segueUtilizador);
+        btnSeguir.addEventListener('click', deixaDeSeguirUtilizador);
+    }
+    else{
+        btnSeguir.textContent = "Seguir"
+        btnSeguir.removeEventListener('click', deixaDeSeguirUtilizador);
+        btnSeguir.addEventListener('click', segueUtilizador);
+    }
+} 
+
+//Função que faz o utilizador atual seguir o outro
+function segueUtilizador(){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
+
+    const id_seguido = JSON.parse(localStorage.getItem("perfil_pesquisado"));
+
+    let id = seguidores.length > 0 ? seguidores[seguidores.length - 1].id + 1 : 0;
+    let seguidor = new Seguidor(id, id_seguido, user_atual.id);
+    seguidores.push(seguidor);
+    localStorage.setItem("seguidores", JSON.stringify(seguidores)); //guarda no localstorage
+
+    verificaBotaoSeguir();
+}
+
+//Função que faz o utilizador parar de seguir o outro
+function deixaDeSeguirUtilizador(){
+    let user_atual = JSON.parse(localStorage.getItem("user_atual")); //utilizador com a sessão iniciada
+    let seguidores = JSON.parse(localStorage.getItem("seguidores")) || [];
+    const id_seguido = JSON.parse(localStorage.getItem("perfil_pesquisado"));
+
+    seguidores = seguidores.filter(s => !(s.id_seguido == id_seguido && s.id_seguidor == user_atual.id));
+    localStorage.setItem("seguidores", JSON.stringify(seguidores)); //guarda no localstorage
+
+    verificaBotaoSeguir();
 }

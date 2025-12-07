@@ -15,6 +15,7 @@ const CHECKBOX_TAGS = "tags_publicacao";
 const SLC_ORDERBY = "slc_orderby";
 
 let tags = [];
+let ordem = "new";
 
 /* Eventos */
 document.addEventListener("DOMContentLoaded", function(){
@@ -107,20 +108,36 @@ function carregaFeed(tags_pesquisar, order){
         let count_like = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.like).length;
         let count_dislike = relacoes_like_dislike.filter(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.dislike).length;
         let count_comentario = comentarios.filter(c => c.id_publicacao == publicacoes_outros[i].id).length;
+       
 
-        divBotoes.innerHTML = `<p>
-            <button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}
-            <button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike} 
-            <button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}
-        </p>`;
+        const p = document.createElement("p");
+        divBotoes.appendChild(p);
 
-        divBotoes.querySelector(".like_btn").addEventListener("click", function(){
+
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.like && rld.id_utilizador == user_atual.id)){
+            p.innerHTML += `<button class="like_btn active"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+        else{
+            p.innerHTML += `<button class="like_btn"><img src="../Imagens/Icons/like_off.svg"></button> ${count_like}`;
+        }
+
+        if(relacoes_like_dislike.find(rld => rld.id_publicacao == publicacoes_outros[i].id && rld.dislike && rld.id_utilizador == user_atual.id)){
+            p.innerHTML += `<button class="dislike_btn active"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+        else{
+            p.innerHTML += `<button class="dislike_btn"><img src="../Imagens/Icons/dislike_off.svg"></button> ${count_dislike}`;
+        }
+
+        p.innerHTML += `<button class="comentarios_btn"><img src="../Imagens/Icons/comentarios.svg"></button> ${count_comentario}`;
+
+
+        p.querySelector(".like_btn").addEventListener("click", function(){
             like(publicacoes_outros[i].id);
         });
-        divBotoes.querySelector(".dislike_btn").addEventListener("click", function(){
+        p.querySelector(".dislike_btn").addEventListener("click", function(){
             dislike(publicacoes_outros[i].id);
         });
-        divBotoes.querySelector(".comentarios_btn").addEventListener("click", function(){
+        p.querySelector(".comentarios_btn").addEventListener("click", function(){
             verComentarios(publicacoes_outros[i].id);
         });
 
@@ -223,7 +240,7 @@ function enviarComentario(id_post){
 
     fechaDialogVerPost();
     destroiFeed();
-    carregaFeed();
+    carregaFeed(tags, ordem);
     verComentarios(id_post);
 }
 
@@ -283,7 +300,7 @@ function like(id_post){
     localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
 
     destroiFeed();
-    carregaFeed();
+    carregaFeed(tags, ordem);
 }
 
 //Função que dá like
@@ -314,7 +331,7 @@ function dislike(id_post){
     localStorage.setItem("relacoes_like_dislike", JSON.stringify(relacoes_like_dislike));
 
     destroiFeed();
-    carregaFeed();
+    carregaFeed(tags, ordem);
 }
 
 //Atribui eventos de change na checkbox
@@ -338,13 +355,13 @@ function filtra(){
     }
 
     destroiFeed();
-    carregaFeed(tags);
+    carregaFeed(tags, ordem);
 }
 
 //Ordena por mais recentes ou antigas
 function orderby(){
     const selectElement = document.getElementById(SLC_ORDERBY);
+    ordem = selectElement.value
     destroiFeed();
-    console.log(selectElement.value)
-    carregaFeed(tags, selectElement.value);
+    carregaFeed(tags, ordem);
 }

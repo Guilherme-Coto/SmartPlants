@@ -70,8 +70,6 @@ function disparaNotificacao(tipo, nomePlanta, valor){
         tipoNotificacao = 'sistema';
     }
 
-    console.log(`🌱 Enviando notificação ${tipoNotificacao}: ${titulo}`);
-    
     if (window.adicionarNotificacao) {
         window.adicionarNotificacao(titulo, corpo, tipoNotificacao);
     }

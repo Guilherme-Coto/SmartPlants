@@ -167,10 +167,6 @@ i{
 
 
 /*Botões de Like, Dislike e Comentários*/
-
-
-
-
 .like_btn,.dislike_btn,.comentarios_btn{
     display: flex;
     justify-content: center;
@@ -194,18 +190,20 @@ i{
     background-color:#b7d3b0;
 }
 
-
+.outro{
+    display: inline;
+}
 
 
 .like_btn img,.dislike_btn img, .comentarios_btn img {
     width: 2vw; 
 }
 
-.like_btn .active{
+.like_btn.active{
   background-color: #2d4739;
 }
 
-.dislike_btn .active{
+.dislike_btn.active{
   background-color: #2d4739;
 }
 
@@ -269,8 +267,6 @@ h3{
 }
 
 
-
-
 /* Estrutura interna */
 #dialog_verpost div:first-child {
   border-bottom: 2px solid #dce9d2;
@@ -297,11 +293,29 @@ h3{
   color: #555;
   line-height: 1.5;
 }
+
+
 #dialog_verpost::backdrop {
     background: rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(2px);
 }
 
+#dialog_verpost button {
+  margin-top: 10px;
+  margin-right: 10px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #3b6b3b;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+#dialog_verpost button:hover {
+  background: #2d4739;
+}
 
 .comentario {
   border: 1px solid #b7d3b0;
@@ -337,4 +351,23 @@ input[type="text"] {
 .checkboxs {
     display: flex;
     gap: 1vh;
+}
+
+#btn_seguir{
+    text-align: center;
+    width: 20vh;
+    height: 5vh;
+    margin-right: 10px;
+    margin-bottom: 1vh;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #325c4d;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+#btn_seguir:hover{
+    background-color: #3f6a55;
 }
