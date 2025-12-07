@@ -167,10 +167,6 @@ i{
 
 
 /*Botões de Like, Dislike e Comentários*/
-
-
-
-
 .like_btn,.dislike_btn,.comentarios_btn{
     display: flex;
     justify-content: center;
@@ -194,7 +190,9 @@ i{
     background-color:#b7d3b0;
 }
 
-
+.outro{
+    display: inline;
+}
 
 
 .like_btn img,.dislike_btn img, .comentarios_btn img {
@@ -337,4 +335,23 @@ input[type="text"] {
 .checkboxs {
     display: flex;
     gap: 1vh;
+}
+
+#btn_seguir{
+    text-align: center;
+    width: 20vh;
+    height: 5vh;
+    margin-right: 10px;
+    margin-bottom: 1vh;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #325c4d;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+#btn_seguir:hover{
+    background-color: #3f6a55;
 }
