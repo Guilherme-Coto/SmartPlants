@@ -144,6 +144,9 @@ function removerPlanta(id){
 function editarPlanta(id){
     let plantas = JSON.parse(localStorage.getItem("plantas"));
     plantas[id].nome = document.getElementById(TXT_EDITAR_NOME).value;
+    plantas[id].especie = document.getElementById(SLC_EDITAR_ESPECIE).value;
+    plantas[id].foto = plantas_db.find(pd => plantas[id].especie == pd.especie).imagem;
+
     localStorage.setItem("plantas", JSON.stringify(plantas));
 }
 
@@ -194,14 +197,14 @@ function mostrarDialogParaEditar(id){
         editarPlanta(id_editar);
     });
 
-
-
     for(let i = 0; i < plantas_db.length; i++) {
         const option = document.createElement("option");
         option.value = plantas_db[i].especie;
         option.textContent = plantas_db[i].especie;
         slc_especie.appendChild(option)
     }
+
+    slc_especie.value = plantas.find(p => p.id == id).especie;
 
     let btnCancelarEditar = document.getElementById(BTN_CANCELAR_EDITAR);  
     btnCancelarEditar.addEventListener("click", fecharDialogEditar);
